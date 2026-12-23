@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<meta name="description" content="One yard to walk and fight in, and sixteen ways of seeing it: from ink wash to microvoxels. Runs in the browser on WebGPU.">
+<link rel="icon" href="data:,">
+<title>Thrum</title>
+<style>
+  :root { --ink: #14161a; --bone: #f4efe4; --edge: max(22px, env(safe-area-inset-left)); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--ink); }
+  html, body { margin: 0; height: 100%; color: var(--bone); font: 500 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { min-height: 100dvh; display: grid; align-items: end; overflow-x: hidden; }
+
+  /* One picture in strips, every strip in another look. They line up because each holds the whole. */
+  #strips { position: fixed; inset: 0; z-index: -2; display: flex; }
+  .strip { position: relative; flex: 1; overflow: hidden; }
+  .strip img { position: absolute; top: 0; left: calc(var(--i) * -100%); width: calc(var(--n) * 100%); height: 74%; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity .7s ease; }
+  .strip img.on { opacity: 1; }
+  #shade { position: fixed; inset: 0; z-index: -1; background: linear-gradient(to top, var(--ink) 27%, rgba(20, 22, 26, .86) 40%, rgba(20, 22, 26, 0) 60%); }
+
+  main { width: min(100%, 560px); padding: 40px var(--edge) calc(env(safe-area-inset-bottom) + 22px); }
+  h1 { margin: 0; font-size: clamp(64px, 21vw, 132px); line-height: .84; font-weight: 850; letter-spacing: -.045em; }
+  .line { margin: 14px 0 26px; font-size: 18px; max-width: 30ch; }
+  nav { display: grid; }
+  nav a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; padding: 16px 0; color: inherit; text-decoration: none; border-top: 1px solid rgba(244, 239, 228, .28); }
+  nav a:last-child { border-bottom: 1px solid rgba(244, 239, 228, .28); }
+  nav b { font-size: 25px; font-weight: 750; letter-spacing: -.02em; }
+  nav span { grid-column: 1; opacity: .82; font-size: 15px; }
+  nav i { grid-row: 1 / 3; grid-column: 2; width: 14px; height: 14px; border: solid currentColor; border-width: 3px 3px 0 0; rotate: 45deg; transition: translate .18s ease; }
+  nav a:hover i, nav a:focus-visible i { translate: 7px 0; }
+  a:focus-visible { outline: 3px solid var(--bone); outline-offset: 4px; }
+  #sorry { margin: 0 0 20px; padding: 12px 14px; background: #7a1f12; }
+  footer { margin-top: 18px; font-size: 13px; opacity: .8; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  footer a { color: inherit; padding: 6px 0; }
+  [hidden] { display: none !important; }
+
+  /* Wide, or a phone on its side: the words take the left, the figure keeps the rest. */
+  @media (min-aspect-ratio: 11/10) {
+    main { width: min(44vw, 500px); padding-right: 0; padding-bottom: calc(env(safe-area-inset-bottom) + 40px); padding-left: max(5vw, var(--edge)); }
+    #shade { background: linear-gradient(to right, rgba(12, 13, 16, .95) 20%, rgba(12, 13, 16, .78) 40%, rgba(12, 13, 16, 0) 60%); }
+    .strip img { height: 100%; object-position: 50% 45%; left: calc(var(--i) * -100% + var(--n) * 12%); }
+  }
+  @media (max-height: 520px) { h1 { font-size: 60px; } .line { margin: 8px 0 12px; } nav a { padding: 9px 0; } main { padding-top: 14px; padding-bottom: 12px; } footer { margin-top: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .strip img, nav i { transition: none; } }
+</style>
+</head>
+<body>
+<div id="strips" aria-hidden="true"></div>
+<div id="shade"></div>
+<main>
+  <h1>Thrum</h1>
+  <p class="line">One yard to walk and fight in, and sixteen ways of seeing it.</p>
+  <p id="sorry" hidden>This browser has no WebGPU, which both of these need. Try an up-to-date Chrome on Android 12 or newer, Safari on iOS 26 or newer, or Chrome or Edge on a computer.</p>
+  <nav aria-label="Menu">
+    <a href="play.html"><b>The yard</b><span>Run about, fight, and change how it all looks</span><i></i></a>
+    <a href="wardrobe.html"><b>Wardrobe</b><span>Dress your character and try all 75 moves</span><i></i></a>
+  </nav>
+  <footer><a href="https://github.com/BriceKrispies/thrum">Source on GitHub</a><a href="https://quaternius.com">Characters and animation by Quaternius</a></footer>
+</main>
+<script type="module">
+  if (!navigator.gpu) document.getElementById("sorry").hidden = false;
+  const LOOKS = ["painted", "woodcut", "moebius", "noir", "glass", "voxel", "ink", "paper", "ps1", "tapestry", "cartoon", "game_boy", "clay", "storybook", "grim", "plain"];
+  const box = document.getElementById("strips");
+  const picture = (look) => { const i = new Image(); i.alt = ""; i.src = `posters/${look}.webp`; return i; };
+  let strips = [];
+  const lay = () => {
+    const n = innerWidth > innerHeight * 1.1 ? 8 : 5;
+    if (strips.length === n) return;
+    strips = Array.from({ length: n }, (_, k) => {
+      const s = document.createElement("div");
+      s.className = "strip";
+      s.style.setProperty("--i", k);
+      s.style.setProperty("--n", n);
+      const p = picture(LOOKS[k]);
+      p.className = "on";
+      s.append(p);
+      return { s, look: LOOKS[k] };
+    });
+    box.replaceChildren(...strips.map((x) => x.s));
+  };
+  lay();
+  addEventListener("resize", lay);
+  // Now and then a strip turns to a look that none of the others has.
+  let next = 8, turn = 0;
+  const change = async () => {
+    if (document.hidden) return;
+    const shown = new Set(strips.map((x) => x.look));
+    while (shown.has(LOOKS[next % LOOKS.length])) next++;
+    const look = LOOKS[next++ % LOOKS.length];
+    turn = (turn + 3) % strips.length;
+    const strip = strips[turn], p = picture(look);
+    try { await p.decode(); } catch { return; }
+    strip.s.append(p);
+    strip.look = look;
+    p.getBoundingClientRect();
+    p.className = "on";
+    setTimeout(() => { while (strip.s.children.length > 1) strip.s.firstChild.remove(); }, 900);
+  };
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(change, 1500);
+</script>
+</body>
+</html>
