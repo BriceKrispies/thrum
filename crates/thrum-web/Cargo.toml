@@ -7,12 +7,19 @@ license.workspace = true
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+# The creatures bring their whole workshop along, several times the size of the rest, so only their
+# page gets it: scripts/web.py builds the crate once without this and once with.
+[features]
+creatures = ["dep:thrum-sim", "dep:thrum-mind"]
+
 # Everything here is for the browser; on other targets the crate is empty.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 thrum-core.workspace = true
 thrum-render.workspace = true
 thrum-gltf.workspace = true
 thrum-stage.workspace = true
+thrum-sim = { workspace = true, optional = true }
+thrum-mind = { workspace = true, optional = true }
 serde_json.workspace = true
 bytemuck.workspace = true
 image.workspace = true

@@ -6,12 +6,12 @@ use serde::Serialize;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::time::Instant;
 use thrum_core::blueprint::{Blueprint, Issue, Severity};
+use thrum_core::clock::Instant;
 use thrum_core::def::{CreatureDef, ParamInfo};
 use thrum_core::intent::{BodyFeedback, MotorIntent};
 use thrum_core::math::Xf;
-use thrum_core::mesh::{SkinnedMesh, KIND_BODY};
+use thrum_core::mesh::{SkinnedMesh, Vertex, KIND_BODY};
 use thrum_core::skeleton::{EyePose, Pose, Skeleton};
 use thrum_core::world::Terrain;
 use thrum_core::{Mat4, Vec3};
@@ -118,8 +118,60 @@ impl CreatureAssets {
             physics_cache: std::sync::OnceLock::new(),
         };
         assets.repaint(def, timings);
-        assets.attach_physics(def, timings);
+        // A browser grows its creatures while someone waits, so it leaves out the physical body unless
+        // the gait asks for one.
+        if cfg!(not(target_arch = "wasm32")) || def.motor.params.get("physics").is_some_and(|p| *p > 0.0) {
+            assets.attach_physics(def, timings);
+        }
         Ok(assets)
+    }
+
+    /// The body as bytes, to grow it on one thread and give it to a creature on another: a browser
+    /// can share nothing else between two. Only for creatures made of parts.
+    pub fn to_bytes(&self) -> Result<Vec<u8>, String> {
+        let head = serde_json::to_vec(&(&self.blueprint, &self.skeleton, &self.mesh.parts, self.mesh.vertices.len(), self.mesh.indices.len()))
+            .map_err(|e| e.to_string())?;
+        let mut out = (head.len() as u32).to_le_bytes().to_vec();
+        out.extend(head);
+        out.extend(bytemuck::cast_slice::<Vertex, u8>(&self.mesh.vertices));
+        out.extend(bytemuck::cast_slice::<u32, u8>(&self.mesh.indices));
+        out.extend(bytemuck::cast_slice::<f32, u8>(&self.mesh.vertex_u));
+        out.extend(bytemuck::cast_slice::<u16, u8>(&self.mesh.vertex_part));
+        Ok(out)
+    }
+
+    /// A body out of the bytes [`CreatureAssets::to_bytes`] made of it, for the definition it was grown from.
+    pub fn from_bytes(def: &CreatureDef, bytes: &[u8]) -> Result<CreatureAssets, String> {
+        let mut rest = bytes;
+        let mut take = |n: usize| {
+            let (a, b) = rest.split_at_checked(n).ok_or("the body is cut short")?;
+            rest = b;
+            Ok::<_, String>(a)
+        };
+        let len = u32::from_le_bytes(take(4)?.try_into().map_err(|_| "the body is cut short")?) as usize;
+        let (blueprint, skeleton, parts, vertices, indices): (Blueprint, Skeleton, Vec<String>, usize, usize) =
+            serde_json::from_slice(take(len)?).map_err(|e| e.to_string())?;
+        let mesh = SkinnedMesh {
+            vertices: bytemuck::pod_collect_to_vec(take(vertices * std::mem::size_of::<Vertex>())?),
+            indices: bytemuck::pod_collect_to_vec(take(indices * 4)?),
+            vertex_u: bytemuck::pod_collect_to_vec(take(vertices * 4)?),
+            vertex_part: bytemuck::pod_collect_to_vec(take(vertices * 2)?),
+            parts,
+        };
+        thrum_rig::check_binding(&skeleton, &mesh)?;
+        Ok(CreatureAssets {
+            decals: thrum_morph::resolve_decals(def, &blueprint),
+            lid_color: lid_color(&mesh, &blueprint),
+            blueprint,
+            mesh,
+            skeleton,
+            stats: MeshStats::default(),
+            textures: None,
+            face: None,
+            gen_diagnostics: Vec::new(),
+            physics: None,
+            physics_cache: std::sync::OnceLock::new(),
+        })
     }
 
     /// Build the physical body description of a part-based creature from its mesh and skeleton.
@@ -233,9 +285,16 @@ impl Creature {
 
     /// Build a creature, resolving the generator's relative paths against `asset_root`.
     pub fn new_in(def: CreatureDef, pos: Vec3, yaw: f32, asset_root: &Path) -> Result<Creature, ApplyError> {
+        Self::with_body(def, pos, yaw, asset_root, None)
+    }
+
+    /// Build a creature around a body grown elsewhere, when there is one.
+    pub fn with_body(def: CreatureDef, pos: Vec3, yaw: f32, asset_root: &Path, body: Option<CreatureAssets>) -> Result<Creature, ApplyError> {
         validate_def(&def)?;
         let mut timings = BTreeMap::new();
-        let (assets, gen) = if def.generator.is_some() {
+        let (assets, gen) = if let Some(body) = body {
+            (body, None)
+        } else if def.generator.is_some() {
             let (state, assets, gen_timings) = generated::create(&def, asset_root)?;
             timings = gen_timings;
             (assets, Some(state))
@@ -347,6 +406,18 @@ impl Creature {
     /// artifacts are built before anything becomes live. On failure the running
     /// revision is untouched and the candidate is kept for inspection.
     pub fn apply_def(&mut self, candidate: CreatureDef, message: &str, author: &str, paths: Vec<String>) -> Result<ApplyReport, ApplyError> {
+        self.apply_with_body(candidate, message, author, paths, None)
+    }
+
+    /// The same edit with the body it leads to, when that was grown elsewhere.
+    pub fn apply_with_body(
+        &mut self,
+        candidate: CreatureDef,
+        message: &str,
+        author: &str,
+        paths: Vec<String>,
+        body: Option<CreatureAssets>,
+    ) -> Result<ApplyReport, ApplyError> {
         if candidate.generator.is_some() || self.def.generator.is_some() {
             return self.apply_generated(candidate, message, author, paths);
         }
@@ -384,7 +455,7 @@ impl Creature {
             errors.extend(e.errors);
         }
         if errors.is_empty() && changed.contains(&"def.morphology") {
-            match CreatureAssets::build(&candidate, &mut timings) {
+            match body.map_or_else(|| CreatureAssets::build(&candidate, &mut timings), Ok) {
                 Ok(a) => {
                     if let Err(e) = thrum_motor::MotorRig::new(&a.skeleton) {
                         errors.push(format!("motor rig: {e}"));

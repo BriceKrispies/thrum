@@ -42,17 +42,21 @@ def build():
     # sccache cannot start web-sys's very long compiler command line on Windows.
     # Error messages in the program name source files: keep this computer's folders out of them.
     homes = {str(Path(os.environ.get("CARGO_HOME") or Path.home() / ".cargo")): "cargo", str(ROOT): "thrum", str(Path.home()): "home"}
-    flags = "\x1f".join(f"--remap-path-prefix={a}={b}" for a, b in sorted(homes.items(), key=lambda x: len(x[0])))
+    flags = "\x1f".join(["-Ctarget-feature=+simd128", *(f"--remap-path-prefix={a}={b}" for a, b in sorted(homes.items(), key=lambda x: len(x[0])))])
     env = {**os.environ, "RUSTC_WRAPPER": "", "CARGO_BUILD_RUSTC_WRAPPER": "", "CARGO_ENCODED_RUSTFLAGS": flags}
-    subprocess.run(["cargo", "build", "--release", "-p", "thrum-web", "--target", "wasm32-unknown-unknown"], cwd=ROOT, env=env, check=True)
     local = ROOT / "out" / "tools" / "bin" / "wasm-bindgen.exe"
     tool = str(local) if local.exists() else "wasm-bindgen"
     SITE.mkdir(parents=True, exist_ok=True)
     wasm = ROOT / "target" / "wasm32-unknown-unknown" / "release" / "thrum_web.wasm"
-    subprocess.run([tool, "--target", "web", "--no-typescript", "--remove-name-section", "--remove-producers-section", "--out-dir", str(SITE / "pkg"), str(wasm)], check=True)
+    for name, features in (("thrum_web", []), ("thrum_creatures", ["--features", "creatures"])):
+        subprocess.run(["cargo", "build", "--release", "-p", "thrum-web", "--target", "wasm32-unknown-unknown", *features], cwd=ROOT, env=env, check=True)
+        subprocess.run([tool, "--target", "web", "--no-typescript", "--remove-name-section", "--remove-producers-section", "--out-name", name, "--out-dir", str(SITE / "pkg"), str(wasm)], check=True)
     shutil.copytree(ROOT / "crates" / "thrum-web" / "www", SITE, dirs_exist_ok=True)
     publish_characters()
     shutil.copytree(ROOT / "crates" / "thrum-stage" / "scenes", SITE / "scenes", dirs_exist_ok=True)
+    (SITE / "creatures").mkdir(exist_ok=True)
+    for name in ("quill", "tansy_parts"):
+        shutil.copy2(ROOT / "creatures" / f"{name}.json", SITE / "creatures" / f"{name}.json")
     squeeze(SITE)
 
 

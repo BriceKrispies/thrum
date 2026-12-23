@@ -4312,6 +4312,7 @@ dependencies = [
 name = "thrum-sim"
 version = "0.1.0"
 dependencies = [
+ "bytemuck",
  "proptest",
  "serde",
  "serde_json",
@@ -4404,7 +4405,9 @@ dependencies = [
  "serde_json",
  "thrum-core",
  "thrum-gltf",
+ "thrum-mind",
  "thrum-render",
+ "thrum-sim",
  "thrum-stage",
  "wasm-bindgen",
  "wasm-bindgen-futures",

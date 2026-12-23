@@ -7,6 +7,7 @@
 
 pub mod blueprint;
 pub mod camera;
+pub mod clock;
 pub mod def;
 pub mod directive;
 pub mod graph;

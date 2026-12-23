@@ -7,6 +7,8 @@
 //! `scripts/web.py` builds and serves the page.
 #![cfg(target_arch = "wasm32")]
 mod clip;
+#[cfg(feature = "creatures")]
+mod nursery;
 mod performer;
 mod scenery;
 mod screen;

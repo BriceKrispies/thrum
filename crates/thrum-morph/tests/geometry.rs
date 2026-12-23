@@ -8,7 +8,7 @@ use thrum_core::mesh::KIND_BODY;
 use thrum_core::Vec3;
 use thrum_morph::{build_surface, check_mesh, paint, resolve, Field};
 
-const TANSY: &str = include_str!("../../../creatures/tansy.json");
+const TANSY: &str = include_str!("../../../creatures/tansy_parts.json");
 
 fn shipped() -> CreatureDef {
     serde_json::from_str(TANSY).expect("shipped creature parses")

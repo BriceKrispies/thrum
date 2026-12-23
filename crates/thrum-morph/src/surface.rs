@@ -5,7 +5,7 @@
 //! isosurface and take their normals from the field gradient, so shading is continuous
 //! across anatomical transitions. Eyes and nose pads are explicit analytic meshes.
 use rayon::prelude::*;
-use thrum_core::blueprint::{Blueprint, Layer, Prim};
+use thrum_core::blueprint::{Blueprint, Layer, Prim, Shape};
 use thrum_core::mesh::{SkinnedMesh, Vertex, KIND_BODY, KIND_EYE, KIND_GLOSS};
 use thrum_core::{Quat, Vec3};
 
@@ -29,6 +29,76 @@ pub struct Field<'a> {
     pub prims: &'a [Prim],
 }
 
+/// The primitives that have a say about the surface near a point. The others are so far off that the
+/// smooth minimum passes them over, so leaving them out changes no bit of the answer.
+struct Near<'a> {
+    prims: &'a [Prim],
+    boxes: &'a [(Vec3, Vec3)],
+    ours: Vec<usize>,
+}
+
+impl<'a> Near<'a> {
+    /// Boxes that hold every point a primitive matters to, for surfaces no further than `slack` away.
+    fn boxes(prims: &[Prim], slack: f32) -> Vec<(Vec3, Vec3)> {
+        // Beyond its blend and every other's a distance is only ever compared, and loses.
+        let most = prims.iter().map(|p| p.blend).fold(0.0, f32::max);
+        let far = most * 1.5 + slack;
+        let of = |p: &Prim| match p.shape {
+            // The distance to an ellipsoid is an estimate, and short for thin ones: it is at least
+            // `least * (|q| / largest - 1)`, so this is how far off it surely reads `far`.
+            Shape::Ellipsoid { center, radii, .. } => {
+                let r = Vec3::splat(radii.max_element() * (1.0 + far / radii.min_element().max(1e-6)));
+                (center - r, center + r)
+            }
+            Shape::RoundCone { .. } => {
+                let (a, b) = p.shape.bounds();
+                (a - Vec3::splat(far), b + Vec3::splat(far))
+            }
+        };
+        prims.iter().map(of).collect()
+    }
+
+    fn at(&mut self, p: Vec3) {
+        self.ours.clear();
+        self.ours.extend((0..self.prims.len()).filter(|i| p.cmpge(self.boxes[*i].0).all() && p.cmple(self.boxes[*i].1).all()));
+    }
+
+    fn eval(&self, p: Vec3) -> f32 {
+        self.ours.iter().map(|i| &self.prims[*i]).fold(1.0e3, |acc, prim| combine(acc, prim.shape.dist(p).0, prim))
+    }
+
+    fn gradient(&self, p: Vec3, h: f32) -> Vec3 {
+        gradient(|q| self.eval(q), p, h)
+    }
+
+    fn owner(&self, p: Vec3) -> (usize, f32) {
+        owner(self.ours.iter().map(|i| (*i, &self.prims[*i])), p)
+    }
+}
+
+/// Tetrahedral differences: four evaluations.
+fn gradient(eval: impl Fn(Vec3) -> f32, p: Vec3, h: f32) -> Vec3 {
+    let k0 = Vec3::new(1.0, -1.0, -1.0);
+    let k1 = Vec3::new(-1.0, -1.0, 1.0);
+    let k2 = Vec3::new(-1.0, 1.0, -1.0);
+    let k3 = Vec3::new(1.0, 1.0, 1.0);
+    k0 * eval(p + k0 * h) + k1 * eval(p + k1 * h) + k2 * eval(p + k2 * h) + k3 * eval(p + k3 * h)
+}
+
+fn owner<'p>(prims: impl Iterator<Item = (usize, &'p Prim)>, p: Vec3) -> (usize, f32) {
+    let mut best = (0usize, f32::MAX, 0.0f32);
+    for (i, prim) in prims {
+        if prim.layer != Layer::Body {
+            continue;
+        }
+        let (d, t) = prim.shape.dist(p);
+        if d < best.1 {
+            best = (i, d, prim.u0 + (prim.u1 - prim.u0) * t);
+        }
+    }
+    (best.0, best.2)
+}
+
 impl<'a> Field<'a> {
     pub fn new(bp: &'a Blueprint) -> Self {
         Self { prims: &bp.prims }
@@ -43,28 +113,13 @@ impl<'a> Field<'a> {
     }
 
     pub fn gradient(&self, p: Vec3, h: f32) -> Vec3 {
-        // Tetrahedral differences: four evaluations.
-        let k0 = Vec3::new(1.0, -1.0, -1.0);
-        let k1 = Vec3::new(-1.0, -1.0, 1.0);
-        let k2 = Vec3::new(-1.0, 1.0, -1.0);
-        let k3 = Vec3::new(1.0, 1.0, 1.0);
-        k0 * self.eval(p + k0 * h) + k1 * self.eval(p + k1 * h) + k2 * self.eval(p + k2 * h) + k3 * self.eval(p + k3 * h)
+        gradient(|q| self.eval(q), p, h)
     }
 
     /// The body primitive owning `p`: index of the primitive with the smallest
     /// distance, and the part-axis parameter there.
     pub fn owner(&self, p: Vec3) -> (usize, f32) {
-        let mut best = (0usize, f32::MAX, 0.0f32);
-        for (i, prim) in self.prims.iter().enumerate() {
-            if prim.layer != Layer::Body {
-                continue;
-            }
-            let (d, t) = prim.shape.dist(p);
-            if d < best.1 {
-                best = (i, d, prim.u0 + (prim.u1 - prim.u0) * t);
-            }
-        }
-        (best.0, best.2)
+        owner(self.prims.iter().enumerate(), p)
     }
 }
 
@@ -81,8 +136,7 @@ pub struct MeshStats {
 /// Mesh the blueprint's body surface. Colours and skin weights are left at defaults;
 /// `paint` and the rig binder fill them in.
 pub fn mesh_body(bp: &Blueprint, cell: f32) -> (SkinnedMesh, MeshStats) {
-    let t0 = std::time::Instant::now();
-    let field = Field::new(bp);
+    let t0 = thrum_core::clock::Instant::now();
     let (lo, hi) = bp.bounds();
     // Smooth blending bulges the surface outwards by up to a quarter of the blend radius.
     let pad = cell * 2.5 + bp.prims.iter().map(|p| p.blend * 0.25).fold(0.0, f32::max);
@@ -124,7 +178,7 @@ pub fn mesh_body(bp: &Blueprint, cell: f32) -> (SkinnedMesh, MeshStats) {
         }
     });
     let field_ms = t0.elapsed().as_secs_f32() * 1e3;
-    let t1 = std::time::Instant::now();
+    let t1 = thrum_core::clock::Instant::now();
 
     // Surface nets: one vertex per cell that straddles the surface.
     let g = |i: usize, j: usize, k: usize| grid[(k * ny + j) * nx + i];
@@ -196,25 +250,31 @@ pub fn mesh_body(bp: &Blueprint, cell: f32) -> (SkinnedMesh, MeshStats) {
 
     // Project onto the exact isosurface, take normals from the gradient, label parts.
     let h = cell * 0.35;
+    // A vertex starts within a cell of the surface and may move three on its way there.
+    let boxes = Near::boxes(&bp.prims, cell * 6.0);
     let verts: Vec<(Vec3, Vec3, usize, f32)> = positions
         .par_iter()
-        .map(|&p0| {
-            let mut p = p0;
-            for _ in 0..3 {
-                let d = field.eval(p);
-                let gr = field.gradient(p, h);
-                let l2 = gr.length_squared();
-                if l2 < 1e-12 {
-                    break;
+        .map_init(
+            || Near { prims: &bp.prims, boxes: &boxes, ours: Vec::new() },
+            |near, &p0| {
+                near.at(p0);
+                let mut p = p0;
+                for _ in 0..3 {
+                    let d = near.eval(p);
+                    let gr = near.gradient(p, h);
+                    let l2 = gr.length_squared();
+                    if l2 < 1e-12 {
+                        break;
+                    }
+                    // The tetrahedral gradient is scaled by 4h.
+                    let step = gr * (d * 4.0 * h / l2);
+                    p -= step.clamp_length_max(cell);
                 }
-                // The tetrahedral gradient is scaled by 4h.
-                let step = gr * (d * 4.0 * h / l2);
-                p -= step.clamp_length_max(cell);
-            }
-            let n = field.gradient(p, h).normalize_or(Vec3::Y);
-            let (prim, u) = field.owner(p);
-            (p, n, prim, u)
-        })
+                let n = near.gradient(p, h).normalize_or(Vec3::Y);
+                let (prim, u) = near.owner(p);
+                (p, n, prim, u)
+            },
+        )
         .collect();
 
     // Orientation: make triangle winding agree with the outward gradient.

@@ -1,6 +1,6 @@
 # Thrum
 
-Thrum is a Rust system for synthesising creatures. A creature is one JSON definition. From it Thrum derives a procedural body (an implicit-surface mesh, a skeleton, skin weights and paint), a deterministic mind (perception, internal state and a behaviour policy written as an expression graph) and a motor controller that composes continuous movement without animation clips. A fixed-timestep simulation runs the creature in a small world, a Vulkan renderer draws it, and one tool registry exposes every operation to the native studio, the headless `thrum` command and a JSON-RPC server. Creatures can be exported as glTF, round-tripped through Blender, and compared with reference images.
+Thrum is a Rust engine for characters and creatures: characters with artist-made bodies and animation that can take any part in a scene, and creatures grown from code. The rest of this page is about the creatures. A creature is one JSON definition. From it Thrum derives a procedural body (an implicit-surface mesh, a skeleton, skin weights and paint), a deterministic mind (perception, internal state and a behaviour policy written as an expression graph) and a motor controller that composes continuous movement without animation clips. A fixed-timestep simulation runs the creature in a small world, a Vulkan renderer draws it, and one tool registry exposes every operation to the native studio, the headless `thrum` command and a JSON-RPC server. Creatures can be exported as glTF, round-tripped through Blender, and compared with reference images.
 
 ## Requirements
 
@@ -59,6 +59,7 @@ target\debug\thrum.exe --url http://127.0.0.1:7878/rpc call creature.inspect "{\
 ![The same moment in Moebius, woodcut and microvoxels](examples/looks.webp)
 
 * **The yard**: walk, run, jump, roll and chain sword blows among people with errands of their own. Anyone can be given another body, another job, or be steered. The whole scene can be drawn in sixteen looks, from ink wash to microvoxels.
+* **Creatures**: grow a bird or a puppy from numbers. There is no model and no animation in it: body, skeleton, skin, mind and gait are made from its definition, again at every move of a slider. Give it a nature, throw it a ball, tell it to sneak up on it.
 * **Wardrobe**: dress a human and try every move.
 
 What happens in the yard is decided in `crates/thrum-stage`, which knows nothing of drawing; `crates/thrum-web` shows it, with the looks in `assets/shaders`. `python scripts/web.py` builds the pages and serves them over HTTPS to devices on the local network. It needs the `wasm32-unknown-unknown` target, a `wasm-bindgen` matching `Cargo.lock`, and `openssl`. The bodies, clothes, props and animations are by [Quaternius](https://quaternius.com) (CC0); `scripts/characters/prepare.py` lists the downloads and converts them. `scripts/characters/kit.py` makes a Blender file to start a character of your own from, and `own.py` puts it in the yard.
