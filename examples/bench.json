@@ -1,0 +1,127 @@
+{
+  "adapter": "NVIDIA GeForce GTX 1080 Ti",
+  "backend": "Vulkan",
+  "build": {
+    "colour_edit_ms": 5.283299922943115,
+    "colour_edit_rebuilt": [
+      [
+        "paint",
+        4.000199794769287
+      ],
+      [
+        "look",
+        0.7700999975204468
+      ],
+      [
+        "gpu_mesh",
+        0.0
+      ]
+    ],
+    "full_rebuild_ms": 124.893798828125,
+    "full_rebuild_stages": [
+      [
+        "blueprint",
+        0.03129999712109566
+      ],
+      [
+        "look",
+        0.6717000007629395
+      ],
+      [
+        "motor_rig",
+        0.017799999564886093
+      ],
+      [
+        "paint",
+        4.20829963684082
+      ],
+      [
+        "skeleton",
+        0.01589999906718731
+      ],
+      [
+        "skin_weights",
+        26.17020034790039
+      ],
+      [
+        "surface",
+        93.16300201416016
+      ]
+    ],
+    "morphology_edit_ms": 126.76900482177734,
+    "morphology_edit_rebuilt": [
+      [
+        "blueprint",
+        0.030899999663233757
+      ],
+      [
+        "surface",
+        94.39710235595703
+      ],
+      [
+        "skeleton",
+        0.016600001603364944
+      ],
+      [
+        "skin_weights",
+        26.435400009155273
+      ],
+      [
+        "paint",
+        4.269000053405762
+      ],
+      [
+        "look",
+        0.6358000040054321
+      ],
+      [
+        "gpu_mesh",
+        0.0
+      ],
+      [
+        "motor_rig",
+        0.015400000847876072
+      ]
+    ],
+    "personality_edit_ms": 0.4499000012874603,
+    "personality_edit_rebuilt": [
+      [
+        "mind_config",
+        0.00020000000949949026
+      ]
+    ]
+  },
+  "creature": {
+    "bones": 27,
+    "id": "tansy",
+    "triangles": 59760,
+    "vertices": 30008
+  },
+  "note": "measured on this machine in this run; headless render timings include the GPU-to-CPU readback of every frame",
+  "render": [
+    {
+      "frames": 100,
+      "height": 640,
+      "ms_per_frame_with_readback": 1.4017759561538696,
+      "width": 640
+    },
+    {
+      "frames": 100,
+      "height": 720,
+      "ms_per_frame_with_readback": 2.3862128257751465,
+      "width": 1280
+    },
+    {
+      "frames": 100,
+      "height": 1080,
+      "ms_per_frame_with_readback": 4.562788009643555,
+      "width": 1920
+    }
+  ],
+  "simulation": {
+    "realtime_factor": 1113.4344777212896,
+    "ticks": 3000,
+    "total_ms": 44.906097412109375,
+    "us_per_tick": 14.9687
+  }
+}

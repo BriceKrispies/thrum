@@ -1,0 +1,1377 @@
+{
+  "schema": "ontogen.species/1",
+  "id": "avian.pippet",
+  "revision": 1,
+  "name": "Pippet",
+  "family": "avian",
+  "description": "A round bird: wings folded at its sides, thin scaled legs on three forward toes and a rear toe with talons, a short neck and a fan tail. A body-plan proof.",
+  "traits": {
+    "body_size": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "morphology",
+      "heritability": 0.8,
+      "description": "Overall adult size potential."
+    },
+    "torso_length": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "morphology",
+      "heritability": 0.8,
+      "description": "Pelvis-to-shoulder length relative to size."
+    },
+    "girth": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "morphology",
+      "heritability": 0.75,
+      "description": "Roundness of the body potential."
+    },
+    "muscularity": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "morphology",
+      "heritability": 0.6,
+      "description": "How much muscle the adult carries."
+    },
+    "leg_length": {
+      "min": 0,
+      "max": 1,
+      "distribution": "uniform",
+      "category": "morphology",
+      "heritability": 0.85,
+      "description": "Leg length potential; 0 is stumpy, 1 is long-shanked."
+    },
+    "foot_size": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "morphology",
+      "heritability": 0.85,
+      "description": "Foot length and width potential."
+    },
+    "arm_length": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "morphology",
+      "heritability": 0.8,
+      "description": "Arm length potential."
+    },
+    "head_size": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "morphology",
+      "heritability": 0.8,
+      "description": "Cranium size potential."
+    },
+    "muzzle_length": {
+      "min": 0,
+      "max": 1,
+      "distribution": "skew_low",
+      "category": "morphology",
+      "heritability": 0.85,
+      "description": "Muzzle length potential; 0 is flat-faced, 1 is a short snout."
+    },
+    "ear_size": {
+      "min": 0,
+      "max": 1,
+      "distribution": "uniform",
+      "category": "morphology",
+      "heritability": 0.9,
+      "description": "Ear length potential."
+    },
+    "ear_tuft": {
+      "min": 0,
+      "max": 1,
+      "distribution": "skew_low",
+      "category": "morphology",
+      "heritability": 0.9,
+      "description": "0 is rounded ears and a bare tail, 1 is pointed tufted ears and a tufted tail tip."
+    },
+    "tail_length": {
+      "min": 0,
+      "max": 1,
+      "distribution": "uniform",
+      "category": "morphology",
+      "heritability": 0.85,
+      "description": "Tail length potential."
+    },
+    "horn_potential": {
+      "min": 0,
+      "max": 1,
+      "distribution": "skew_low",
+      "category": "morphology",
+      "heritability": 0.9,
+      "description": "Potential for brow horns. Only mature individuals above the threshold grow them."
+    },
+    "scale_sheen": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "appearance",
+      "heritability": 0.7,
+      "description": "Inherited glossiness of the scales."
+    },
+    "marking_intensity": {
+      "min": 0,
+      "max": 1,
+      "distribution": "uniform",
+      "category": "appearance",
+      "heritability": 0.6,
+      "description": "Scales the chance and contrast of marking programs."
+    },
+    "boldness": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "behavior",
+      "heritability": 0.5,
+      "description": "Tendency toward an upright, chest-out posture."
+    },
+    "energy": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "behavior",
+      "heritability": 0.5,
+      "description": "Liveliness of movement; bouncier steps."
+    },
+    "curiosity": {
+      "min": 0,
+      "max": 1,
+      "distribution": "bell",
+      "category": "behavior",
+      "heritability": 0.5,
+      "description": "Head carriage and ear activity."
+    },
+    "cold_response": {
+      "min": 0.4,
+      "max": 1.6,
+      "distribution": "bell",
+      "category": "response",
+      "heritability": 0.8,
+      "description": "How strongly cold exposure builds fat padding."
+    },
+    "heat_response": {
+      "min": 0.4,
+      "max": 1.6,
+      "distribution": "bell",
+      "category": "response",
+      "heritability": 0.8,
+      "description": "How strongly heat exposure slims the body and enlarges the ears."
+    },
+    "aquatic_response": {
+      "min": 0.4,
+      "max": 1.6,
+      "distribution": "bell",
+      "category": "response",
+      "heritability": 0.8,
+      "description": "How strongly swimming webs the feet and flattens the tail."
+    },
+    "athletic_response": {
+      "min": 0.4,
+      "max": 1.6,
+      "distribution": "bell",
+      "category": "response",
+      "heritability": 0.8,
+      "description": "How strongly jumping, running and climbing develop the limbs."
+    }
+  },
+  "correlations": [
+    {
+      "from": "leg_length",
+      "to": "foot_size",
+      "strength": 0.5
+    },
+    {
+      "from": "body_size",
+      "to": "head_size",
+      "strength": -0.3
+    },
+    {
+      "from": "ear_size",
+      "to": "ear_tuft",
+      "strength": 0.3
+    },
+    {
+      "from": "girth",
+      "to": "arm_length",
+      "strength": -0.2
+    },
+    {
+      "from": "girth",
+      "to": "muscularity",
+      "strength": 0.2
+    }
+  ],
+  "trait_constraints": [
+    {
+      "trait": "foot_size",
+      "min": "trait.leg_length - 0.5",
+      "description": "Long legs stand on big feet to keep the upright body balanced."
+    },
+    {
+      "trait": "ear_tuft",
+      "max": "0.3 + 0.7 * trait.ear_size",
+      "description": "Only long ears carry full tufts."
+    },
+    {
+      "trait": "horn_potential",
+      "max": "0.45 + 0.55 * trait.head_size",
+      "description": "A small head does not carry the largest horns."
+    }
+  ],
+  "life_stages": [
+    {
+      "id": "infant",
+      "from_tick": 0,
+      "sensitivity": 1.4
+    },
+    {
+      "id": "juvenile",
+      "from_tick": 200,
+      "sensitivity": 1.25
+    },
+    {
+      "id": "adolescent",
+      "from_tick": 500,
+      "sensitivity": 1.0
+    },
+    {
+      "id": "adult",
+      "from_tick": 1000,
+      "sensitivity": 0.6
+    },
+    {
+      "id": "elder",
+      "from_tick": 3000,
+      "sensitivity": 0.3
+    }
+  ],
+  "growth": {
+    "maturity_tick": 1200,
+    "elder_tick": 3000,
+    "elder_span": 1500,
+    "curve": "smooth",
+    "nutrition_weight": 0.5,
+    "nutrition_recovery": 0.012
+  },
+  "responses": [
+    {
+      "id": "cold_fat",
+      "event": "environment",
+      "key": "cold",
+      "target": "insulation",
+      "rate": 0.006,
+      "threshold": 4,
+      "saturation": 1,
+      "inertia": 0.01,
+      "decay": 0.02,
+      "sensitivity": "trait.cold_response",
+      "regression": 0.0002,
+      "description": "Sustained cold builds fat padding, rounding the body, shrinking the ears and tail and slowing the gait."
+    },
+    {
+      "id": "heat_slim",
+      "event": "environment",
+      "key": "heat",
+      "target": "heat",
+      "rate": 0.005,
+      "threshold": 4,
+      "saturation": 1,
+      "inertia": 0.01,
+      "decay": 0.02,
+      "sensitivity": "trait.heat_response",
+      "regression": 0.0002,
+      "description": "Sustained heat slims the padding and enlarges and splays the ears."
+    },
+    {
+      "id": "sun_pigment",
+      "event": "environment",
+      "key": "sun",
+      "target": "pigment",
+      "rate": 0.004,
+      "threshold": 4,
+      "saturation": 1,
+      "inertia": 0.01,
+      "decay": 0.02,
+      "regression": 0.0003,
+      "description": "Sun exposure darkens the scales."
+    },
+    {
+      "id": "swim_body",
+      "event": "activity",
+      "key": "swimming",
+      "target": "aquatic",
+      "rate": 0.006,
+      "threshold": 5,
+      "saturation": 1,
+      "inertia": 0.008,
+      "decay": 0.02,
+      "sensitivity": "trait.aquatic_response",
+      "description": "Extensive swimming webs and widens the feet into paddles, flukes and lengthens the tail, raises the nostrils, sets the ears back and eventually raises a dorsal ridge."
+    },
+    {
+      "id": "jump_legs",
+      "event": "activity",
+      "key": "jumping",
+      "target": "spring",
+      "rate": 0.006,
+      "threshold": 5,
+      "saturation": 1,
+      "inertia": 0.008,
+      "decay": 0.02,
+      "sensitivity": "trait.athletic_response",
+      "description": "Repeated jumping lengthens the legs, thickens the thighs and enlarges the feet."
+    },
+    {
+      "id": "run_legs",
+      "event": "activity",
+      "key": "running",
+      "target": "cursorial",
+      "rate": 0.005,
+      "threshold": 5,
+      "saturation": 1,
+      "inertia": 0.008,
+      "decay": 0.02,
+      "sensitivity": "trait.athletic_response",
+      "description": "Running lengthens the legs and slims the belly."
+    },
+    {
+      "id": "climb_arms",
+      "event": "activity",
+      "key": "climbing",
+      "target": "climbing",
+      "rate": 0.005,
+      "threshold": 5,
+      "saturation": 1,
+      "inertia": 0.008,
+      "decay": 0.02,
+      "sensitivity": "trait.athletic_response",
+      "description": "Climbing lengthens and thickens the arms, broadens the chest and lengthens the claws."
+    }
+  ],
+  "features": [
+    {
+      "id": "weaning",
+      "min_stage": "juvenile",
+      "condition": "growth - 0.15",
+      "milestone": true,
+      "description": "Weaned; muscle starts to develop."
+    },
+    {
+      "id": "puberty",
+      "min_stage": "adolescent",
+      "condition": "growth - 0.55",
+      "milestone": true,
+      "description": "Secondary characteristics: ear tufts, brow horns, a fuller crest."
+    },
+    {
+      "id": "maturity",
+      "min_stage": "adult",
+      "condition": "growth - 0.9",
+      "milestone": true,
+      "description": "Full adult proportions."
+    },
+    {
+      "id": "senescence",
+      "min_stage": "elder",
+      "condition": "elder - 0.05",
+      "milestone": true,
+      "description": "Ageing: stoop and greying."
+    }
+  ],
+  "phenotype": [
+    {
+      "id": "size",
+      "expr": "lerp(0.45, 1, growth) * (0.88 + 0.24 * trait.body_size) * (1 + 0.06 * adapt.nourishment)",
+      "min": 0.3,
+      "max": 1.3,
+      "description": "Overall scale factor."
+    },
+    {
+      "id": "mature",
+      "expr": "sat(0.5 * feature.puberty + 0.5 * smoothstep(0.55, 1, growth))",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "padding",
+      "expr": "sat(0.3 + 0.4 * trait.girth + 0.4 * adapt.insulation + 0.2 * adapt.aquatic - 0.25 * adapt.heat - 0.2 * adapt.cursorial + 0.15 * (1 - growth))",
+      "min": 0,
+      "max": 1,
+      "description": "Fat padding under the scales."
+    },
+    {
+      "id": "muscle",
+      "expr": "sat(0.15 + 0.15 * smoothstep(0.3, 1, growth) + 0.4 * trait.muscularity * smoothstep(0.25, 1, growth) + 0.2 * adapt.spring + 0.2 * adapt.climbing + 0.15 * adapt.cursorial - 0.2 * elder)",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "roundness",
+      "expr": "1 + 0.15 * p.padding",
+      "min": 1,
+      "max": 1.15,
+      "description": "Silhouette inflation from the padding."
+    },
+    {
+      "id": "body_length",
+      "expr": "p.size * (0.3 + 0.08 * trait.torso_length) * lerp(0.85, 1, growth)",
+      "min": 0.08,
+      "max": 0.6,
+      "unit": "m",
+      "description": "Pelvis-to-shoulder spine length."
+    },
+    {
+      "id": "girth",
+      "expr": "p.size * (0.26 + 0.07 * trait.girth) * (1 - 0.1 * adapt.cursorial) * (1 + 0.1 * adapt.nourishment)",
+      "min": 0.06,
+      "max": 0.6,
+      "unit": "m",
+      "description": "Body diameter before the padding."
+    },
+    {
+      "id": "chest_width",
+      "expr": "p.girth * (0.92 + 0.12 * adapt.climbing) * p.roundness",
+      "min": 0.05,
+      "max": 0.7,
+      "unit": "m"
+    },
+    {
+      "id": "chest_depth",
+      "expr": "p.girth * 0.82 * p.roundness",
+      "min": 0.05,
+      "max": 0.7,
+      "unit": "m"
+    },
+    {
+      "id": "belly_width",
+      "expr": "p.girth * 1.06 * p.roundness",
+      "min": 0.05,
+      "max": 0.7,
+      "unit": "m"
+    },
+    {
+      "id": "belly_depth",
+      "expr": "p.girth * (0.98 - 0.08 * adapt.cursorial) * p.roundness",
+      "min": 0.05,
+      "max": 0.7,
+      "unit": "m"
+    },
+    {
+      "id": "hip_width",
+      "expr": "p.girth * (1 + 0.08 * adapt.spring) * p.roundness",
+      "min": 0.05,
+      "max": 0.7,
+      "unit": "m"
+    },
+    {
+      "id": "hip_depth",
+      "expr": "p.girth * 0.86 * p.roundness",
+      "min": 0.05,
+      "max": 0.7,
+      "unit": "m"
+    },
+    {
+      "id": "leg_length",
+      "expr": "p.size * (0.27 + 0.14 * trait.leg_length) * lerp(0.8, 1, growth) * (1 + 0.12 * adapt.spring + 0.1 * adapt.cursorial - 0.12 * adapt.aquatic)",
+      "min": 0.05,
+      "max": 0.8,
+      "unit": "m",
+      "description": "Thigh plus shin length."
+    },
+    {
+      "id": "leg_width",
+      "expr": "p.size * (0.1 + 0.03 * trait.girth) * lerp(1.15, 1, growth) * (1 + 0.08 * p.padding) * (1 + 0.1 * adapt.spring)",
+      "min": 0.02,
+      "max": 0.25,
+      "unit": "m"
+    },
+    {
+      "id": "webbing",
+      "expr": "sat(1.25 * adapt.aquatic - 0.1)",
+      "min": 0,
+      "max": 1,
+      "description": "Webbing between the toes from swimming."
+    },
+    {
+      "id": "foot_form",
+      "expr": "2 * step(0.15, adapt.aquatic)",
+      "min": 0,
+      "max": 2,
+      "description": "0 padded foot, 2 webbed paddle."
+    },
+    {
+      "id": "foot_length",
+      "expr": "p.size * (0.15 + 0.06 * trait.foot_size) * lerp(1.2, 1, growth) * (1 + 0.1 * adapt.aquatic + 0.08 * adapt.spring)",
+      "min": 0.03,
+      "max": 0.4,
+      "unit": "m",
+      "description": "Heel-to-toe length; infants have proportionally big feet."
+    },
+    {
+      "id": "foot_width",
+      "expr": "p.size * (0.09 + 0.03 * trait.foot_size) * lerp(1.15, 1, growth) * (1 + 0.35 * p.webbing)",
+      "min": 0.02,
+      "max": 0.3,
+      "unit": "m"
+    },
+    {
+      "id": "thigh_muscle",
+      "expr": "sat(0.3 + 0.5 * p.muscle + 0.3 * adapt.spring)",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "arm_length",
+      "expr": "p.size * (0.17 + 0.08 * trait.arm_length) * lerp(0.85, 1, growth) * (1 + 0.15 * adapt.climbing)",
+      "min": 0.04,
+      "max": 0.5,
+      "unit": "m",
+      "description": "Shoulder-to-fingertip length."
+    },
+    {
+      "id": "arm_width",
+      "expr": "p.size * (0.055 + 0.015 * trait.girth) * (1 + 0.15 * adapt.climbing)",
+      "min": 0.01,
+      "max": 0.15,
+      "unit": "m"
+    },
+    {
+      "id": "arm_muscle",
+      "expr": "sat(0.2 + 0.4 * p.muscle + 0.5 * adapt.climbing)",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "claw_length",
+      "expr": "clamp(0.5 + 0.3 * growth + 0.8 * adapt.climbing - 0.3 * adapt.aquatic, 0, 2)",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "id": "neck_length",
+      "expr": "p.size * 0.065 * lerp(0.75, 1, growth)",
+      "min": 0.015,
+      "max": 0.15,
+      "unit": "m"
+    },
+    {
+      "id": "neck_width",
+      "expr": "p.girth * 0.5 * p.roundness",
+      "min": 0.03,
+      "max": 0.35,
+      "unit": "m"
+    },
+    {
+      "id": "head_length",
+      "expr": "p.size * (0.19 + 0.05 * trait.head_size) * lerp(1.35, 1, sqrt(growth))",
+      "min": 0.05,
+      "max": 0.4,
+      "unit": "m",
+      "description": "Cranium length; the head grows on a fast early curve."
+    },
+    {
+      "id": "muzzle_length",
+      "expr": "p.head_length * (0.22 + 0.25 * trait.muzzle_length) * lerp(0.55, 1, growth * growth)",
+      "min": 0.006,
+      "max": 0.2,
+      "unit": "m"
+    },
+    {
+      "id": "eye_size",
+      "expr": "p.head_length * lerp(0.26, 0.18, sqrt(growth))",
+      "min": 0.006,
+      "max": 0.1,
+      "unit": "m"
+    },
+    {
+      "id": "ear_length",
+      "expr": "p.size * (0.06 + 0.07 * trait.ear_size) * lerp(1.2, 1, growth) * (1 - 0.25 * adapt.insulation + 0.25 * adapt.heat - 0.3 * adapt.aquatic)",
+      "min": 0.015,
+      "max": 0.3,
+      "unit": "m"
+    },
+    {
+      "id": "ear_point",
+      "expr": "sat(0.25 + 0.6 * trait.ear_tuft * (0.5 + 0.5 * p.mature))",
+      "min": 0,
+      "max": 1,
+      "description": "0 rounds the ear tip, 1 draws it into a tuft; tufts fill out after puberty."
+    },
+    {
+      "id": "tail_length",
+      "expr": "p.size * (0.14 + 0.14 * trait.tail_length) * lerp(0.75, 1, growth) * (1 + 0.25 * adapt.aquatic - 0.2 * adapt.insulation)",
+      "min": 0.03,
+      "max": 0.6,
+      "unit": "m"
+    },
+    {
+      "id": "tail_width",
+      "expr": "p.size * (0.085 + 0.03 * trait.girth) * (1 + 0.4 * adapt.aquatic)",
+      "min": 0.015,
+      "max": 0.25,
+      "unit": "m"
+    },
+    {
+      "id": "tail_flatten",
+      "expr": "sat(0.9 * adapt.aquatic)",
+      "min": 0,
+      "max": 1,
+      "description": "Paddle-like flattening of the tail."
+    },
+    {
+      "id": "tuft",
+      "expr": "sat(0.15 + 0.6 * trait.ear_tuft * p.mature - 0.3 * adapt.aquatic)",
+      "min": 0,
+      "max": 1,
+      "description": "Tail-tip tuft."
+    },
+    {
+      "id": "horn_length",
+      "expr": "p.size * 0.09 * trait.horn_potential * sat((growth - 0.6) * 2.5) * (1 + 0.2 * elder) * (0.6 + 0.4 * feature.puberty)",
+      "min": 0.008,
+      "max": 0.2,
+      "unit": "m",
+      "description": "Actual horn length: potential expressed through maturity; freshly erupted horns start as 8 mm buds."
+    },
+    {
+      "id": "fin_height",
+      "expr": "p.body_length * 0.24 * sat((adapt.aquatic - 0.4) * 2.5)",
+      "min": 0.015,
+      "max": 0.3,
+      "unit": "m"
+    },
+    {
+      "id": "crest_height",
+      "expr": "p.size * 0.08 * (0.6 + 0.4 * p.mature)",
+      "min": 0.01,
+      "max": 0.15,
+      "unit": "m"
+    },
+    {
+      "id": "sag",
+      "expr": "sat(0.6 * elder)",
+      "min": 0,
+      "max": 1,
+      "description": "Age-related stoop of the spine, head and tail."
+    },
+    {
+      "id": "design.leg_clearance",
+      "expr": "-0.06 * adapt.aquatic + 0.03 * adapt.spring - 0.04 * (1 - growth)",
+      "min": -0.3,
+      "max": 0.2,
+      "description": "Shift of the leg clearance."
+    },
+    {
+      "id": "design.hind_fore",
+      "expr": "0.1 * adapt.spring - 0.15 * adapt.climbing",
+      "min": -0.4,
+      "max": 0.3,
+      "description": "Shift of leg over arm length."
+    },
+    {
+      "id": "design.tail_body",
+      "expr": "0.2 * adapt.aquatic - 0.1 * adapt.insulation",
+      "min": -0.3,
+      "max": 0.3,
+      "description": "Shift of tail over trunk length."
+    },
+    {
+      "id": "design.ear_head",
+      "expr": "-0.1 * adapt.aquatic - 0.1 * adapt.insulation + 0.1 * adapt.heat",
+      "min": -0.3,
+      "max": 0.3,
+      "description": "Shift of ear over head length."
+    },
+    {
+      "id": "design.heads_tall",
+      "expr": "-0.3 * (1 - sqrt(growth))",
+      "min": -1.0,
+      "max": 0.5,
+      "description": "The young are a little fewer heads tall."
+    }
+  ],
+  "body_plan": {
+    "structures": [
+      {
+        "id": "torso",
+        "kind": "torso",
+        "role": "core",
+        "params": {
+          "length": "p.body_length * 0.8",
+          "chest_width": "p.girth * 1.0",
+          "chest_depth": "p.girth * 1.05",
+          "belly_width": "p.girth * 1.0",
+          "belly_depth": "p.girth * 1.0",
+          "hip_width": "p.girth * 0.85",
+          "hip_depth": "p.girth * 0.85",
+          "pitch": "26 + 4 * trait.boldness - 6 * p.sag",
+          "arch": "0.02 - 0.04 * p.sag",
+          "segments": "4",
+          "withers": "0.05",
+          "croup": "0.15 + 0.2 * p.muscle",
+          "rib_spring": "0.3 + 0.3 * p.padding",
+          "tuck": "sat(0.1 + 0.3 * adapt.cursorial - 0.2 * p.padding)",
+          "keel": "0.6",
+          "fat": "p.padding",
+          "muscle": "p.muscle",
+          "sag": "p.sag"
+        }
+      },
+      {
+        "id": "neck",
+        "kind": "neck",
+        "role": "core.neck",
+        "parent": "torso",
+        "anchor": "neck",
+        "params": {
+          "length": "p.neck_length * 0.6",
+          "width": "p.neck_width",
+          "depth": "p.neck_width * 1.05",
+          "pitch": "42 - 10 * p.sag",
+          "segments": "2",
+          "muscle": "p.muscle",
+          "crest": "0.1 + 0.2 * shape.heft",
+          "ruff": "sat(0.6 * adapt.insulation)"
+        }
+      },
+      {
+        "id": "head",
+        "kind": "head",
+        "role": "core.head",
+        "parent": "neck",
+        "anchor": "head",
+        "params": {
+          "length": "p.head_length",
+          "width": "p.head_length * (1.0 + 0.1 * shape.round)",
+          "height": "p.head_length * 0.98",
+          "muzzle_length": "p.muzzle_length",
+          "muzzle_width": "p.head_length * (0.5 + 0.1 * shape.heft)",
+          "muzzle_height": "p.head_length * 0.42",
+          "muzzle_drop": "4",
+          "pitch": "-4 + 6 * trait.curiosity",
+          "eye_size": "p.eye_size",
+          "cheek": "0.6 + 0.3 * p.padding",
+          "brow": "0.35 + 0.4 * shape.angular",
+          "eye_spacing": "0.5 + 0.15 * shape.round",
+          "eye_forward": "0.62 + 0.15 * shape.round",
+          "stop": "0.25 + 0.3 * shape.angular",
+          "cranium": "0.5 + 0.4 * (1 - growth)",
+          "zygomatic": "0.3 + 0.4 * shape.angular",
+          "nose": "0.4 + 0.2 * shape.round",
+          "nostril_rise": "sat(adapt.aquatic)",
+          "ear_set": "sat(0.6 * adapt.aquatic)",
+          "tufts": "sat(1.5 * p.padding - 0.9) * (1 - adapt.aquatic)"
+        }
+      },
+      {
+        "id": "jaw",
+        "kind": "jaw",
+        "role": "face.jaw",
+        "parent": "head",
+        "anchor": "jaw",
+        "params": {
+          "depth": "0.5 + 0.15 * shape.heft",
+          "width": "0.85 + 0.1 * shape.round",
+          "chin": "0.3 + 0.3 * shape.angular",
+          "jowl": "sat(0.2 + 0.4 * p.padding)",
+          "masseter": "sat(0.3 + 0.4 * p.muscle)"
+        }
+      },
+      {
+        "id": "eye",
+        "kind": "eye",
+        "role": "face.eye",
+        "parent": "head",
+        "anchor": "eye",
+        "symmetry": "pair",
+        "params": {
+          "iris": "0.64 + 0.06 * shape.round",
+          "pupil": "0.26 + 0.08 * shape.taper"
+        }
+      },
+      {
+        "id": "lid.upper",
+        "kind": "eyelid",
+        "role": "face.lid.upper",
+        "parent": "head",
+        "anchor": "eye",
+        "symmetry": "pair",
+        "params": {
+          "lower": "0",
+          "closure": "0.59 + 0.06 * shape.angular",
+          "coverage": "125"
+        }
+      },
+      {
+        "id": "lid.lower",
+        "kind": "eyelid",
+        "role": "face.lid.lower",
+        "parent": "head",
+        "anchor": "eye",
+        "symmetry": "pair",
+        "params": {
+          "lower": "1",
+          "closure": "0.38",
+          "coverage": "90"
+        }
+      },
+      {
+        "id": "brow",
+        "kind": "brow",
+        "role": "face.brow",
+        "parent": "head",
+        "anchor": "brow",
+        "symmetry": "pair",
+        "params": {
+          "strength": "0.4 + 0.4 * shape.angular",
+          "arch": "0.5 + 0.3 * shape.flow"
+        }
+      },
+      {
+        "id": "wing",
+        "kind": "limb",
+        "role": "flight.wing",
+        "parent": "torso",
+        "anchor": "shoulder",
+        "symmetry": "pair",
+        "params": {
+          "upper_length": "p.body_length * 0.36",
+          "lower_length": "p.body_length * 0.4",
+          "foot_length": "p.body_length * 0.62",
+          "upper_width": "p.girth * 0.22",
+          "lower_width": "p.girth * 0.16",
+          "fold": "0.15",
+          "chord": "0.34"
+        }
+      },
+      {
+        "id": "leg",
+        "kind": "limb",
+        "role": "locomotion.hind",
+        "parent": "torso",
+        "anchor": "hip",
+        "symmetry": "pair",
+        "params": {
+          "upper_length": "p.leg_length * 0.36",
+          "lower_length": "p.leg_length * 0.36",
+          "foot_length": "p.leg_length * 0.32",
+          "upper_width": "p.leg_width * 1.2",
+          "lower_width": "p.leg_width * 0.42",
+          "foot_width": "p.foot_width * 1.0",
+          "muscle": "p.thigh_muscle",
+          "splay": "4",
+          "foot_form": "p.foot_form",
+          "digits": "3",
+          "claw_length": "1.6",
+          "webbing": "p.webbing",
+          "upper_angle": "50",
+          "lower_angle": "-30",
+          "foot_angle": "10",
+          "hallux": "1",
+          "toes_apart": "1"
+        }
+      },
+      {
+        "id": "tail",
+        "kind": "tail",
+        "role": "appendage.tail",
+        "parent": "torso",
+        "anchor": "tail",
+        "params": {
+          "length": "p.body_length*0.55",
+          "base_width": "p.girth*0.5",
+          "tip_width": "p.girth * 0.75",
+          "segments": "2",
+          "droop": "0",
+          "curl": "-8",
+          "flatten": "0.7",
+          "tuft": "0",
+          "fluke": "0",
+          "root": "0.5 + 0.3 * adapt.aquatic",
+          "plume": "0",
+          "lift": "10"
+        }
+      }
+    ]
+  },
+  "integrity": [
+    {
+      "id": "legs_carry_body",
+      "expr": "p.leg_length - 0.55 * p.hip_depth",
+      "message": "Legs must be long enough to lift the pelvis clear of the ground.",
+      "structures": [
+        "leg",
+        "torso"
+      ]
+    },
+    {
+      "id": "head_fits_neck",
+      "expr": "p.neck_width * 2.9 - p.head_length",
+      "message": "The neck is too thin to carry the head.",
+      "structures": [
+        "neck",
+        "head"
+      ]
+    }
+  ],
+  "material": {
+    "surface": "scales",
+    "palettes": [
+      {
+        "id": "dusk",
+        "weight": 3,
+        "base": {
+          "from": "#4a6a8a",
+          "to": "#6a8aa8"
+        },
+        "belly": {
+          "from": "#e8dcc4",
+          "to": "#f6eedc"
+        },
+        "accent": {
+          "from": "#c8643c",
+          "to": "#e0844c"
+        },
+        "feature": {
+          "from": "#f0e0b0",
+          "to": "#fff4d0"
+        },
+        "eye": {
+          "from": "#e0a020",
+          "to": "#f0c040"
+        }
+      },
+      {
+        "id": "fern",
+        "weight": 2,
+        "base": {
+          "from": "#4c7a3c",
+          "to": "#6e9a54"
+        },
+        "belly": {
+          "from": "#e8f0c8",
+          "to": "#f6f8e4"
+        },
+        "accent": {
+          "from": "#a83c2c",
+          "to": "#c85a40"
+        },
+        "feature": {
+          "from": "#e8dcc0",
+          "to": "#f8f0dc"
+        },
+        "eye": {
+          "from": "#c08020",
+          "to": "#e0a838"
+        }
+      },
+      {
+        "id": "ember",
+        "weight": 2,
+        "base": {
+          "from": "#a8442c",
+          "to": "#c8603c"
+        },
+        "belly": {
+          "from": "#f4d8b0",
+          "to": "#fce8cc"
+        },
+        "accent": {
+          "from": "#3c2420",
+          "to": "#5a3428"
+        },
+        "feature": {
+          "from": "#2c2420",
+          "to": "#4a3c34"
+        },
+        "eye": {
+          "from": "#48a0b0",
+          "to": "#68c0c8"
+        }
+      },
+      {
+        "id": "ash",
+        "weight": 1,
+        "base": {
+          "from": "#6c6460",
+          "to": "#8c8480"
+        },
+        "belly": {
+          "from": "#e0d8d0",
+          "to": "#f0ece8"
+        },
+        "accent": {
+          "from": "#2c3c5c",
+          "to": "#44587c"
+        },
+        "feature": {
+          "from": "#d8c8a0",
+          "to": "#efe2c0"
+        },
+        "eye": {
+          "from": "#b04030",
+          "to": "#d05a44"
+        }
+      }
+    ],
+    "patterns": [
+      {
+        "kind": "none",
+        "weight": 1,
+        "scale": [
+          0.05,
+          0.05
+        ],
+        "contrast": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "spots",
+        "weight": 2,
+        "scale": [
+          0.02,
+          0.05
+        ],
+        "contrast": [
+          0.4,
+          0.8
+        ],
+        "regions": [
+          "torso",
+          "head",
+          "tail"
+        ]
+      },
+      {
+        "kind": "stripes",
+        "weight": 1,
+        "scale": [
+          0.03,
+          0.06
+        ],
+        "contrast": [
+          0.4,
+          0.75
+        ],
+        "regions": [
+          "torso",
+          "tail",
+          "limb"
+        ]
+      },
+      {
+        "kind": "patches",
+        "weight": 1,
+        "scale": [
+          0.08,
+          0.14
+        ],
+        "contrast": [
+          0.45,
+          0.75
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "select": "horn",
+        "color": "feature",
+        "strength": 1,
+        "roughness": 0.3
+      },
+      {
+        "select": "ear",
+        "color": "accent",
+        "from_t": 0.6,
+        "strength": 0.75
+      },
+      {
+        "select": "tail",
+        "color": "accent",
+        "from_t": 0.65,
+        "strength": 0.8
+      },
+      {
+        "select": "limb",
+        "color": "accent",
+        "from_t": 0.85,
+        "strength": 0.5
+      },
+      {
+        "select": "fin",
+        "color": "accent",
+        "strength": 0.7,
+        "roughness": 0.35
+      }
+    ],
+    "roughness": 0.55,
+    "countershade": 0.6,
+    "coat": "sat(0.1 + 0.3 * p.padding)",
+    "greying": "sat(0.6 * elder)",
+    "sheen": "sat(0.25 + 0.4 * trait.scale_sheen + 0.35 * adapt.aquatic)",
+    "markings": [
+      {
+        "program": "belly",
+        "chance": "0.9",
+        "strength": "0.55 + 0.3 * trait.marking_intensity",
+        "color": "belly"
+      },
+      {
+        "program": "mask",
+        "chance": "0.2 + 0.4 * trait.marking_intensity",
+        "strength": "0.4 + 0.5 * trait.marking_intensity",
+        "color": "accent"
+      },
+      {
+        "program": "dorsal_stripe",
+        "chance": "0.25 + 0.4 * trait.marking_intensity",
+        "strength": "0.45 + 0.45 * trait.marking_intensity",
+        "color": "accent",
+        "excludes": [
+          "saddle"
+        ]
+      },
+      {
+        "program": "saddle",
+        "chance": "0.15 + 0.2 * trait.marking_intensity",
+        "strength": "0.5 + 0.3 * trait.marking_intensity",
+        "color": "accent",
+        "excludes": [
+          "dorsal_stripe"
+        ]
+      },
+      {
+        "program": "tail_rings",
+        "chance": "0.2 + 0.5 * trait.marking_intensity",
+        "strength": "0.5 + 0.4 * trait.marking_intensity",
+        "color": "accent"
+      },
+      {
+        "program": "points",
+        "chance": "0.25",
+        "strength": "0.5 + 0.3 * trait.marking_intensity",
+        "color": "accent",
+        "excludes": [
+          "socks"
+        ]
+      },
+      {
+        "program": "socks",
+        "chance": "0.2",
+        "strength": "0.5",
+        "color": "belly",
+        "excludes": [
+          "points"
+        ]
+      },
+      {
+        "program": "rosettes",
+        "chance": "0.15 + 0.3 * trait.marking_intensity",
+        "strength": "0.4 + 0.4 * trait.marking_intensity",
+        "color": "accent"
+      }
+    ]
+  },
+  "animation": {
+    "locomotion": "biped",
+    "capabilities": [
+      "stance",
+      "idle",
+      "walk",
+      "run",
+      "turn",
+      "sit",
+      "rest",
+      "look",
+      "express"
+    ],
+    "params": {
+      "stride_scale": "1 + 0.2 * adapt.cursorial + 0.15 * adapt.spring - 0.1 * adapt.aquatic - 0.08 * adapt.insulation",
+      "step_height": "0.1 + 0.08 * trait.energy + 0.06 * adapt.spring",
+      "cadence_scale": "0.85 + 0.3 * trait.energy - 0.08 * adapt.insulation",
+      "bounce": "0.4 + 0.5 * trait.energy + 0.3 * adapt.spring",
+      "spine_sway": "0.3 + 0.3 * adapt.aquatic",
+      "tail_sway": "0.6 + 0.4 * trait.energy",
+      "head_bob": "0.5 + 0.3 * trait.curiosity",
+      "ear_twitch": "0.2 + 0.5 * trait.curiosity + 0.3 * cond.alert",
+      "posture": "0.3 * trait.boldness + 0.4 * cond.bold - 0.4 * cond.shy - 0.5 * p.sag"
+    }
+  },
+  "topology_transitions": [
+    {
+      "kind": "truncate",
+      "structure": "tail",
+      "description": "A tail can be docked by injury."
+    }
+  ],
+  "shape_language": {
+    "axes": [
+      "round",
+      "taper",
+      "angular",
+      "heft",
+      "flow"
+    ],
+    "families": [
+      {
+        "id": "soft",
+        "weight": 1,
+        "values": {
+          "round": 0.6,
+          "taper": 0.4,
+          "angular": 0.2,
+          "heft": 0.5,
+          "flow": 0.5
+        }
+      }
+    ],
+    "jitter": 0.1
+  },
+  "personality": {
+    "boldness": "0.15 + 0.6 * trait.boldness + 0.3 * cond.bold - 0.35 * cond.shy + 0.1 * social.play - 0.2 * social.conflict",
+    "sociability": "0.45 + 0.3 * social.bonding + 0.2 * social.play - 0.3 * social.isolation + 0.1 * trait.curiosity",
+    "energy": "0.2 + 0.6 * trait.energy + 0.15 * adapt.spring + 0.1 * adapt.cursorial - 0.15 * adapt.insulation - 0.2 * elder",
+    "curiosity": "0.25 + 0.6 * trait.curiosity + 0.1 * skill.foraging + 0.1 * social.play - 0.1 * elder",
+    "calm": "0.55 - 0.3 * trait.energy + 0.2 * elder + 0.15 * social.handled - 0.25 * social.conflict + 0.15 * adapt.insulation",
+    "affection": "0.4 + 0.35 * social.bonding + 0.25 * social.handled - 0.3 * social.isolation"
+  },
+  "archetypes": [
+    {
+      "id": "soft",
+      "description": "Soft and round: a plump bird with folded wings and a fan tail.",
+      "targets": {
+        "leg_clearance": {
+          "value": 0.32,
+          "band": 0.04,
+          "trait": "leg_length"
+        },
+        "trunk_depth": {
+          "value": 1.05,
+          "band": 0.05,
+          "trait": "girth"
+        },
+        "chest_mass": {
+          "value": 1.0,
+          "band": 0.0
+        },
+        "haunch_mass": {
+          "value": 0.85,
+          "band": 0.05
+        },
+        "head_mass": {
+          "value": 0.5,
+          "band": 0.08,
+          "trait": "head_size"
+        },
+        "neck_trunk": {
+          "value": 0.12,
+          "band": 0.03
+        },
+        "heads_tall": {
+          "value": 1.9,
+          "band": -0.15,
+          "trait": "head_size"
+        },
+        "tail_body": {
+          "value": 0.55,
+          "band": 0.1,
+          "trait": "tail_length"
+        },
+        "family.head_trunk": {
+          "value": 1.2,
+          "band": 0.8
+        },
+        "family.leg_clearance": {
+          "value": 0.38,
+          "band": 0.15
+        },
+        "family.trunk_depth": {
+          "value": 1.0,
+          "band": 0.3
+        },
+        "family.clearance_depth": {
+          "value": 2.4,
+          "band": 1.8
+        },
+        "family.head_height": {
+          "value": 1.15,
+          "band": 0.55
+        },
+        "family.nose_pitch": {
+          "value": -15.0,
+          "band": 30.0
+        },
+        "family.neck_pitch": {
+          "value": 45.0,
+          "band": 70.0
+        },
+        "juvenile.leg_clearance": {
+          "value": -0.02
+        },
+        "juvenile.heads_tall": {
+          "value": -0.15
+        },
+        "juvenile.trunk_depth": {
+          "value": 0.03
+        },
+        "juvenile.muzzle_length": {
+          "value": -0.25
+        },
+        "juvenile.eye_size": {
+          "value": 0.2
+        }
+      },
+      "gesture": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          -0.02
+        ],
+        [
+          0.95,
+          0.0
+        ],
+        [
+          1.15,
+          0.5
+        ]
+      ],
+      "motif": "",
+      "designs": {
+        "muzzle": "short",
+        "tail": "whip",
+        "foot": "paw"
+      },
+      "palettes": [
+        "dusk",
+        "ember"
+      ],
+      "forms": {
+        "chest": {
+          "width": 1.05,
+          "bottom": 1.15
+        },
+        "thigh": {
+          "width": 1.2
+        },
+        "shank": {
+          "width": 0.6
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[package]
+name = "thrum-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thrum-core.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+image.workspace = true
+pollster.workspace = true
+
+[dev-dependencies]
+thrum-morph.workspace = true
+thrum-rig.workspace = true

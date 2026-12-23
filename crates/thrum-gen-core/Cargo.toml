@@ -1,0 +1,19 @@
+[package]
+name = "thrum-gen-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tracy-client = { version = "0.19.0", optional = true }
+
+[dev-dependencies]
+jsonschema.workspace = true
+
+[features]
+# Sends zones to a running Tracy profiler (https://github.com/wolfpld/tracy).
+tracy = ["dep:tracy-client"]

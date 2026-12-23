@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#b9bec6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>Thrum human</title>
+<style>
+  :root { --ink: #1d232b; --panel: rgba(250, 250, 249, .86); --line: rgba(29, 35, 43, .14); --go: #1f6feb; --stop: #c2410c; --pad: 12px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #b9bec6; color: var(--ink);
+    font: 500 15px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overscroll-behavior: none; }
+  /* The figure gets the space the controls leave, so its feet are never behind them. */
+  #stage { position: fixed; inset: 0 0 var(--under, 0px) 0; right: var(--beside, 0px); }
+  canvas { width: 100%; height: 100%; touch-action: none; display: block; }
+  button { font: inherit; color: inherit; border: 1px solid var(--line); background: #fff; border-radius: 12px; min-height: 48px;
+    padding: 0 14px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  button:active, button.held { background: #e3e8ef; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+  button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  #views { position: fixed; top: calc(env(safe-area-inset-top) + 10px); right: calc(env(safe-area-inset-right) + 10px); display: flex; gap: 6px; }
+  #views a { display: grid; place-items: center; border-radius: 12px; text-decoration: none; font-weight: 650; color: #fff; padding: 0 13px; font-size: 14px; background: var(--go); }
+  #home { position: fixed; top: calc(env(safe-area-inset-top) + 58px); left: calc(env(safe-area-inset-left) + 8px); min-height: 44px; display: grid; place-items: center; padding: 0 10px; color: inherit; text-decoration: none; font-weight: 600; font-size: 14px; }
+  #views button { min-height: 44px; background: var(--panel); padding: 0 11px; font-size: 14px; }
+  #eyes[aria-pressed="true"] { background: var(--ink); }
+  #info { position: fixed; top: calc(env(safe-area-inset-top) + 100px); left: calc(env(safe-area-inset-left) + 16px); font-variant-numeric: tabular-nums; font-size: 13px; }
+  #panel { position: fixed; left: 50%; transform: translateX(-50%); width: min(100%, 560px); bottom: 0; background: var(--panel);
+    border-radius: 20px 20px 0 0; padding: var(--pad) var(--pad) calc(env(safe-area-inset-bottom) + var(--pad)); display: grid; gap: 6px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .row { display: flex; gap: 8px; }
+  #stop { flex: 1; min-height: 50px; font-size: 17px; font-weight: 650; color: #fff; background: var(--stop); border: 0; }
+  /* Rows that swipe sideways. The edges fade where there is more to see. */
+  .scroll { display: grid; grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); scroll-padding: 0 40px; touch-action: pan-x; --l: 0px; --r: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--l), #000 calc(100% - var(--r)), transparent); }
+  .scroll::-webkit-scrollbar { display: none; }
+  .scroll.before { --l: 36px; } .scroll.after { --r: 36px; }
+  .scroll button { white-space: nowrap; touch-action: pan-x; }
+  .switch { display: grid; grid-template-columns: 1fr 1fr; background: rgba(29, 35, 43, .08); border-radius: 12px; padding: 3px; }
+  .switch button { min-height: 40px; border: 0; background: transparent; font-weight: 600; }
+  .switch button[aria-selected="true"] { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+  #groups button { min-height: 44px; border-color: transparent; background: transparent; padding: 0 12px; }
+  #groups button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  #moves { grid-template-rows: repeat(2, 50px); }
+  #moves button { min-width: 88px; font-weight: 600; }
+  #moves .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 8px; vertical-align: -3px; border: 1px solid rgba(0, 0, 0, .25); }
+  #moves button.on { background: var(--go); border-color: var(--go); color: #fff; }
+  label { display: grid; grid-template-columns: 48px 1fr 64px; align-items: center; gap: 10px; min-height: 40px; }
+  output { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+  input[type=range] { width: 100%; height: 40px; margin: 0; accent-color: var(--go); touch-action: pan-x; }
+  #cover { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; gap: 12px; padding: 28px; background: #b9bec6; }
+  #cover p { margin: 0; max-width: 34ch; }
+  #bar { width: 220px; height: 6px; border-radius: 3px; background: var(--line); justify-self: center; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 0; background: var(--go); }
+  [hidden] { display: none !important; }
+  /* A phone on its side: controls down the right edge, the figure in the clear. */
+  @media (orientation: landscape) and (max-height: 520px) {
+    #panel { left: auto; right: 0; transform: none; width: 300px; top: 0; border-radius: 20px 0 0 20px; align-content: center;
+      padding-right: calc(env(safe-area-inset-right) + var(--pad)); }
+    #views { right: auto; left: calc(env(safe-area-inset-left) + 10px); top: auto; bottom: calc(env(safe-area-inset-bottom) + 10px); }
+  }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="view" aria-label="An animated human. Drag to look around, pinch to zoom."></canvas></div>
+<div id="info" aria-live="off"></div>
+<div id="views" hidden>
+  <button data-view="0">Front</button><button data-view="1.5708">Side</button><button data-view="3.1416">Back</button><button id="eyes" aria-pressed="false">First person</button><a href="play.html">Play</a>
+</div>
+<a id="home" href="./">‹ Menu</a>
+<div hidden>
+</div>
+<div id="panel" hidden>
+  <div class="switch" role="tablist" aria-label="Controls">
+    <button id="tabMoves" role="tab" aria-selected="true">Moves</button>
+    <button id="tabWear" role="tab" aria-selected="false">Wardrobe</button>
+  </div>
+  <div class="scroll" id="groups" role="tablist" aria-label="Kinds of move"></div>
+  <div class="scroll" id="moves" role="group" aria-label="Moves"></div>
+  <div class="row" id="play">
+    <button id="stop">Stop</button>
+    <button id="slow" aria-pressed="false">Slow</button>
+    <button id="pause" aria-pressed="false">Freeze</button>
+  </div>
+  <label id="fp" hidden>View <input id="fpView" type="range" min="0" max="1" step="0.05" value="1" aria-label="First-person view, from the eyes to the chest"><output id="fpOut"></output></label>
+  <label id="pace">Speed <input id="speed" type="range" min="0.5" max="1.5" step="0.05" value="1"><output id="speedOut"></output></label>
+</div>
+<div id="cover" role="status"><p id="msg">Loading the human…</p><div id="bar"><i></i></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

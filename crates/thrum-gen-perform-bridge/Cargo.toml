@@ -1,0 +1,19 @@
+[package]
+name = "thrum-gen-perform-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Connects a generated creature's vendored performer (motion stack) to Thrum's motor intent and pose types."
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+thrum-core.workspace = true
+thrum-gen.workspace = true
+thrum-gen-bridge.workspace = true
+thrum-gen-core.workspace = true
+thrum-gen-behaviour = { path = "../thrum-gen-behaviour" }
+thrum-gen-motion = { path = "../thrum-gen-motion" }
+thrum-gen-rig = { path = "../thrum-gen-rig" }

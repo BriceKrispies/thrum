@@ -1,0 +1,556 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/artprofile/1",
+  "title": "ontogen.artprofile/1",
+  "description": "Art-direction profile (docs/design-ir.md, section 7). Mirrors ArtProfile in crates/ontogen-design/src/profile.rs; the Rust types are the source of truth. Species-independent: it changes resolved shape targets and surface conventions, never anatomy meaning. Every rule has an id that findings name.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "name",
+    "shape_families",
+    "curvature",
+    "angularity",
+    "proportion_band",
+    "detail",
+    "materials",
+    "markings",
+    "asymmetry",
+    "surface_treatment",
+    "integration",
+    "silhouette",
+    "impressions",
+    "intent_rules",
+    "identity"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ontogen.artprofile/1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "art": {
+      "type": "string",
+      "description": "Id of the ontogen.art/1 direction this profile pairs with."
+    },
+    "shape_families": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "$ref": "https://ontogen.dev/schemas/design/1#/$defs/regionClass"
+      }
+    },
+    "curvature": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "level",
+          "exponent",
+          "plane"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "level": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/formLevel"
+          },
+          "class": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/regionClass"
+          },
+          "exponent": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/band"
+          },
+          "plane": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/band"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "angularity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "threshold",
+        "max_share",
+        "regions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/regionClass"
+          }
+        },
+        "explanation": {
+          "type": "string"
+        }
+      }
+    },
+    "proportion_band": {
+      "$ref": "https://ontogen.dev/schemas/design/1#/$defs/band"
+    },
+    "exaggeration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "effects",
+          "explanation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "detail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "budgets",
+        "focal"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "propertyNames": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/regionClass"
+          }
+        },
+        "focal": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pattern",
+              "weight"
+            ],
+            "properties": {
+              "pattern": {
+                "$ref": "#/$defs/pattern"
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "roughness",
+        "gloss"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roughness": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/band"
+          },
+          "propertyNames": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/tissue"
+          }
+        },
+        "gloss": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/tissue"
+          }
+        }
+      }
+    },
+    "markings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "elements",
+        "contrast",
+        "follow_part_boundaries"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contrast": {
+          "$ref": "https://ontogen.dev/schemas/design/1#/$defs/band"
+        },
+        "follow_part_boundaries": {
+          "type": "boolean"
+        }
+      }
+    },
+    "asymmetry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "max",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "surface_treatment": {
+      "type": "string"
+    },
+    "integration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "relation",
+          "min_sink",
+          "min_fillet"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "type": "string"
+          },
+          "min_sink": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "min_fillet": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "silhouette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "must_read",
+        "negative_spaces",
+        "max_lobes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "must_read": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pattern"
+          }
+        },
+        "negative_spaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "a",
+              "b",
+              "min_fraction"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "a": {
+                "$ref": "#/$defs/pattern"
+              },
+              "b": {
+                "$ref": "#/$defs/pattern"
+              },
+              "min_fraction": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "max_lobes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "impressions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "base",
+          "terms",
+          "explanation"
+        ],
+        "properties": {
+          "base": {
+            "type": "number"
+          },
+          "terms": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "pattern": "^(growth|maturation|elder|(personality|archetype|motif|shape|trait|adapt)\\..+)$"
+            }
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      },
+      "propertyNames": {
+        "$ref": "https://ontogen.dev/schemas/design/1#/$defs/impression"
+      }
+    },
+    "intent_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "impression",
+          "effects",
+          "explanation"
+        ],
+        "properties": {
+          "impression": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/impression"
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/effect"
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tolerance"
+      ],
+      "properties": {
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pattern": {
+      "type": "string",
+      "pattern": "^(\\*\\*|[a-z0-9_.*]+)(/(\\*\\*|[a-z0-9_.*]+))*$"
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "op",
+        "amount_per_unit_impression"
+      ],
+      "properties": {
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "select",
+            "aspect"
+          ],
+          "properties": {
+            "select": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "class"
+                  ],
+                  "properties": {
+                    "class": {
+                      "$ref": "https://ontogen.dev/schemas/design/1#/$defs/regionClass"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "part"
+                  ],
+                  "properties": {
+                    "part": {
+                      "$ref": "#/$defs/pattern"
+                    }
+                  }
+                }
+              ]
+            },
+            "aspect": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "param"
+                  ],
+                  "properties": {
+                    "param": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "shape"
+                  ],
+                  "properties": {
+                    "shape": {
+                      "$ref": "https://ontogen.dev/schemas/design/1#/$defs/shapeAspect"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "op": {
+          "enum": [
+            "add",
+            "mul",
+            "set"
+          ]
+        },
+        "amount_per_unit_impression": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

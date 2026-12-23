@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/revision/1",
+  "title": "ontogen.design/1 revision log",
+  "description": "Recorded design revisions (docs/design-ir.md, section 9): the append-only log and its head. Mirrors RevisionLog in crates/ontogen-design/src/revise.rs. A revision id is the content hash of (parent, seq, ops, reason); applying the log re-checks it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "revisions",
+    "head"
+  ],
+  "properties": {
+    "revisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/revision"
+      }
+    },
+    "head": {
+      "oneOf": [
+        {
+          "$ref": "https://ontogen.dev/schemas/design/1#/$defs/revisionId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "op": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "part",
+            "param",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_param"
+            },
+            "part": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/partId"
+            },
+            "param": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "part",
+            "param",
+            "factor"
+          ],
+          "properties": {
+            "op": {
+              "const": "scale_param"
+            },
+            "part": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/partId"
+            },
+            "param": {
+              "type": "string"
+            },
+            "factor": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "part",
+            "module"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_module"
+            },
+            "part": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/partId"
+            },
+            "module": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/moduleId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "impression",
+            "weight"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_intent"
+            },
+            "impression": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/impression"
+            },
+            "weight": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "part",
+            "target",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_shape"
+            },
+            "part": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/partId"
+            },
+            "target": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/shapeAspect"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "relation",
+            "field",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_relation"
+            },
+            "relation": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/relationId"
+            },
+            "field": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "key",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_surface"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "profile"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_profile"
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "part",
+            "correction"
+          ],
+          "properties": {
+            "op": {
+              "const": "mesh_correction"
+            },
+            "part": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/partId"
+            },
+            "correction": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/meshCorrection"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "edit"
+          ],
+          "properties": {
+            "op": {
+              "const": "sculpt"
+            },
+            "edit": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/sculptEdit"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "to"
+          ],
+          "properties": {
+            "op": {
+              "const": "rollback"
+            },
+            "to": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/revisionId"
+            }
+          }
+        }
+      ]
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "human",
+            "agent",
+            "tool"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "parent",
+        "seq",
+        "ops",
+        "reason",
+        "author"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://ontogen.dev/schemas/design/1#/$defs/revisionId"
+        },
+        "parent": {
+          "oneOf": [
+            {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/revisionId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "ops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/op"
+          },
+          "minItems": 1
+        },
+        "reason": {
+          "type": "string"
+        },
+        "author": {
+          "$ref": "#/$defs/author"
+        },
+        "resolves": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^iss-[0-9a-f]{16}$"
+          }
+        },
+        "allow_identity_change": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

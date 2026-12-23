@@ -1,0 +1,12 @@
+[package]
+name = "thrum-gen-intent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The vocabulary between a creature mind and the performer: intentions, percepts, events and scene facts."
+
+[dependencies]
+thrum-gen-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true

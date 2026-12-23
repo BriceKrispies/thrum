@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/intention/1",
+  "title": "ontogen.intention/1",
+  "description": "An intention a creature mind sends to the performer (docs/performer.md section 2). Mirrors Intention in crates/ontogen-intent/src/lib.rs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable and unique per mind."
+    },
+    "kind": {
+      "type": "string",
+      "description": "An open string, validated against the repertoire."
+    },
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IntentionTarget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What it is about."
+    },
+    "manner": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "How it is wanted; each value 0 to 1."
+    },
+    "preempt": {
+      "$ref": "#/$defs/Preempt",
+      "description": "Pre-emption; soft when omitted."
+    },
+    "then": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Intention"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Performed when this intention finishes."
+    }
+  },
+  "$defs": {
+    "IntentionTarget": {
+      "description": "What an intention is about.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A named scene target.",
+          "title": "scene",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name"
+          ],
+          "properties": {
+            "kind": {
+              "const": "scene",
+              "description": "Variant tag."
+            },
+            "name": {
+              "type": "string",
+              "description": "Target name."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A world point.",
+          "title": "point",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "position"
+          ],
+          "properties": {
+            "kind": {
+              "const": "point",
+              "description": "Variant tag."
+            },
+            "position": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Position in metres."
+            }
+          }
+        }
+      ]
+    },
+    "Preempt": {
+      "description": "How an intention treats the running instance of its slot: queue (`none`), leave at the next interrupt point (`soft`), or leave within the maximum latency (`hard`).",
+      "enum": [
+        "none",
+        "soft",
+        "hard"
+      ]
+    },
+    "Intention": {
+      "type": "object",
+      "description": "What a creature wants now, and loosely how.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable and unique per mind."
+        },
+        "kind": {
+          "type": "string",
+          "description": "An open string, validated against the repertoire."
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IntentionTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What it is about."
+        },
+        "manner": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "How it is wanted; each value 0 to 1."
+        },
+        "preempt": {
+          "$ref": "#/$defs/Preempt",
+          "description": "Pre-emption; soft when omitted."
+        },
+        "then": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Intention"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Performed when this intention finishes."
+        }
+      }
+    }
+  }
+}

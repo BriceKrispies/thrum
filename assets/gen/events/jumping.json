@@ -1,0 +1,6 @@
+[
+  { "type": "activity", "params": { "activity": "jumping", "intensity": 1.0, "duration": 60 } },
+  { "type": "time_advance", "params": { "ticks": 100 } },
+  { "type": "activity", "params": { "activity": "jumping", "intensity": 1.0, "duration": 60 } },
+  { "type": "time_advance", "params": { "ticks": 100 } }
+]

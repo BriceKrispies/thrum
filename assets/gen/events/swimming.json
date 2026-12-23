@@ -1,0 +1,10 @@
+[
+  { "type": "activity", "params": { "activity": "swimming", "intensity": 0.9, "duration": 60 }, "source": { "origin": "example", "note": "long daily swims" } },
+  { "type": "time_advance", "params": { "ticks": 90 } },
+  { "type": "activity", "params": { "activity": "swimming", "intensity": 0.9, "duration": 60 } },
+  { "type": "time_advance", "params": { "ticks": 90 } },
+  { "type": "activity", "params": { "activity": "swimming", "intensity": 1.0, "duration": 60 } },
+  { "type": "time_advance", "params": { "ticks": 90 } },
+  { "type": "activity", "params": { "activity": "swimming", "intensity": 1.0, "duration": 60 } },
+  { "type": "time_advance", "params": { "ticks": 90 } }
+]

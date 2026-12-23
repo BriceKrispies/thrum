@@ -1,0 +1,25 @@
+{ "id": "stand_up", "from": "family:seated", "to": "family:upright", "when": [], "priority": 0,
+  "intent": "Lean forward, bring the hind feet under, rise and settle.", "requires": [ { "kind": "role", "role": "supports", "min": 4 } ], "notes": "",
+  "mechanism": { "kind": "choreography", "phases": [
+    { "id": "lean", "act": { "kind": "shift_weight", "off": "rest:haunch_left|rest:haunch_right", "onto": "girdle:0", "amount": 0.8 },
+      "start": { "kind": "start", "delay_s": 0 }, "share": 0.15, "ease": { "kind": "smooth" }, "gate": [], "skip_if": [], "guarantees": [] },
+    { "id": "hind", "act": { "kind": "feet", "steps": [
+        { "select": "girdle:last", "to": { "kind": "destination" }, "start": { "kind": "start", "delay_s": 0 },
+          "stagger_s": 0.05, "lift": 0.4, "ease": { "kind": "smooth" }, "drag": 0.2, "tolerance_len": 0.03 } ] },
+      "start": { "kind": "after", "phase": "lean", "at": 0.7, "offset_s": 0 }, "share": 0.25, "ease": { "kind": "smooth" }, "gate": [],
+      "skip_if": [ { "kind": "support_at", "select": "girdle:last", "of": "destination", "within_len": 0.03 } ],
+      "guarantees": [ { "kind": "support_at", "select": "girdle:last", "of": "destination", "within_len": 0.03 } ] },
+    { "id": "rise", "act": { "kind": "move_body", "to": { "kind": "destination" }, "lead": "front", "via": [] },
+      "start": { "kind": "after", "phase": "hind", "at": 0.5, "offset_s": 0 }, "share": 0.35, "ease": { "kind": "in_out", "power": 2 }, "gate": [], "skip_if": [], "guarantees": [] },
+    { "id": "unrest", "act": { "kind": "unrest", "rests": [] },
+      "start": { "kind": "after", "phase": "rise", "at": 0.25, "offset_s": 0 }, "share": 0.10, "ease": { "kind": "out", "power": 2 }, "gate": [], "skip_if": [], "guarantees": [] },
+    { "id": "carry", "act": { "kind": "shape", "chains": [
+        { "select": "tail", "to": { "kind": "destination" }, "delay": 0.3, "ease": { "kind": "smooth" }, "overshoot": 0.1, "settle": 0.3 },
+        { "select": "neck", "to": { "kind": "destination" }, "delay": 0.0, "ease": { "kind": "smooth" }, "overshoot": 0.1, "settle": 0.3 } ] },
+      "start": { "kind": "with", "phase": "rise", "offset_s": 0.1 }, "share": 0.30, "ease": { "kind": "smooth" }, "gate": [], "skip_if": [], "guarantees": [] },
+    { "id": "settle", "act": { "kind": "settle", "targets": ["body"], "amount": 0.4, "time_s": 0.3 },
+      "start": { "kind": "after", "phase": "rise", "at": 0.85, "offset_s": 0 }, "share": 0.12, "ease": { "kind": "smooth" }, "gate": [], "skip_if": [], "guarantees": [] } ] },
+  "destination": { "placement": [], "pose": {}, "reach": [] },
+  "constraints": { "keep_planted": ["girdle:0"], "min_planted": 2, "balance_margin_len": 0.02, "body_clearance_len": 0.0, "max_slip": 0.1, "allow": [] },
+  "timing": { "duration_s": [0.8, 2.5], "settle_s": 0.35 },
+  "interrupts": { "default": { "kind": "free" }, "at": {}, "min_priority": 1 }, "patches": [], "variants": {} }

@@ -1,0 +1,97 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "breathe",
+  "params": {},
+  "slots": [],
+  "performance": {
+    "id": "breathe",
+    "name": "breathe",
+    "intent": {
+      "brief": "breathing: trunk, body and neck rise and fall",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "breath",
+          "label": "breath",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 4.0
+          },
+          "purpose": "one breath"
+        }
+      ],
+      "looping": true
+    },
+    "layers": [
+      {
+        "id": "breath",
+        "label": "breath",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "cycle",
+            "id": "breath",
+            "span": {
+              "from": {
+                "beat": "breath",
+                "at": 0
+              },
+              "to": {
+                "beat": "breath",
+                "at": 1
+              }
+            },
+            "cycle": "breathe",
+            "params": {
+              "rate": {
+                "kind": "value",
+                "value": 0.25
+              },
+              "depth": {
+                "kind": "value",
+                "value": 1.6
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 7
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "investigate_walk",
+  "params": {
+    "look_amount": {
+      "default": 0.8,
+      "min": 0.2,
+      "max": 1.2,
+      "doc": "how far the head reaches into the sniff"
+    },
+    "subject_stand_off": {
+      "default": 0.4,
+      "min": 0,
+      "max": 3,
+      "doc": "reference lengths beyond the planner stand-off (radius plus half the body length) at which the approach stops"
+    },
+    "style_energy": {
+      "default": 0,
+      "min": -1,
+      "max": 1,
+      "doc": "the run-time style energy (supplied by the performer)"
+    },
+    "style_posture": {
+      "default": 0,
+      "min": -1,
+      "max": 1,
+      "doc": "the run-time style posture (supplied by the performer)"
+    }
+  },
+  "slots": [
+    {
+      "name": "subject",
+      "doc": "what the intention is about"
+    }
+  ],
+  "performance": {
+    "id": "investigate-walk",
+    "name": "investigate walk",
+    "intent": {
+      "brief": "walk up to something and sniff it",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "travel",
+          "label": "travel",
+          "duration": {
+            "kind": "derived",
+            "source": "approach",
+            "pad": 0.1
+          },
+          "purpose": "walk to the subject, continuing any stride in progress"
+        },
+        {
+          "id": "sniff",
+          "label": "sniff",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.8
+          },
+          "purpose": "examine it"
+        },
+        {
+          "id": "settle",
+          "label": "settle",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.3
+          },
+          "purpose": "settle after examining"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "body",
+        "label": "body",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "locomotion",
+            "id": "approach",
+            "from": {
+              "beat": "travel",
+              "at": 0
+            },
+            "mode": "walk",
+            "path": {
+              "points": [
+                {
+                  "at": {
+                    "kind": "relative",
+                    "anchor": "com",
+                    "offset_len": [
+                      0,
+                      0,
+                      0.25
+                    ]
+                  }
+                },
+                {
+                  "at": {
+                    "kind": "scene",
+                    "id": "subject"
+                  }
+                }
+              ],
+              "smooth": 0
+            },
+            "speed": {
+              "cruise": 0,
+              "accel": 0,
+              "decel": 0,
+              "start": 0
+            },
+            "gait": {
+              "bounce": {
+                "$": "style_energy",
+                "scale": 0.4,
+                "offset": 1
+              },
+              "lift": {
+                "$": "style_posture",
+                "scale": 0.2,
+                "offset": 1
+              }
+            },
+            "pins": [],
+            "end": {
+              "kind": "stop",
+              "square": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "acting",
+        "label": "acting",
+        "mode": "add",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "gesture",
+            "id": "sniffing",
+            "at": {
+              "beat": "sniff",
+              "at": 0
+            },
+            "gesture": "sniff",
+            "duration": 0.6,
+            "target": {
+              "kind": "scene",
+              "id": "subject"
+            },
+            "params": {
+              "amount": {
+                "$": "look_amount"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 12
+  }
+}

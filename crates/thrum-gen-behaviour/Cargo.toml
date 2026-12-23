@@ -1,0 +1,23 @@
+[package]
+name = "thrum-gen-behaviour"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The performer: selects, chains and evaluates repertoire capabilities to serve a creature's intentions."
+
+[dependencies]
+thrum-gen-core.workspace = true
+thrum-gen-rig.workspace = true
+thrum-gen-motion.workspace = true
+thrum-gen-locomotion.workspace = true
+thrum-gen-perform.workspace = true
+thrum-gen-graph.workspace = true
+thrum-gen-relate.workspace = true
+thrum-gen-intent.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+thrum-gen-mind-demo.workspace = true

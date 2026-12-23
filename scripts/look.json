@@ -1,0 +1,8 @@
+[
+  {"method": "creature.create", "params": {"path": "creatures/tansy.json", "watch": false}},
+  {"method": "sim.step", "params": {"seconds": 2}},
+  {"method": "sim.inject", "params": {"stimulus": {"type": "object_appear", "object": {"id": "ball", "kind": "ball", "pos": [0.5, 0.0, 1.7], "radius": 0.06, "color": [0.9, 0.25, 0.2]}}}},
+  {"method": "render.sequence", "params": {"dir": "look/seq", "seconds": 20, "every": 6, "size": 360, "camera": {"target": [0.2, 0.15, 0.8], "yaw": 1.45, "pitch": 0.3, "distance": 3.4, "fov_y": 0.6, "near": 0.02, "far": 60.0}, "follow": false, "contact_frames": 16, "save_frames": false, "overlays": {"contacts": true, "intent": true, "gaze": true}}},
+  {"method": "creature.history", "params": {}},
+  {"method": "render.frame", "params": {"path": "look/final.png", "camera": "three_quarter", "creature": "tansy", "width": 800}}
+]

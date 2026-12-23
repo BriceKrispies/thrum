@@ -1,0 +1,21 @@
+[package]
+name = "thrum-gen-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thrum-gen-core.workspace = true
+thrum-gen-runtime.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+
+[[bin]]
+name = "thrum-gen"
+path = "src/main.rs"
+
+[features]
+# Build with `--features tracy` and connect the Tracy profiler to see where time goes.
+tracy = ["thrum-gen-core/tracy"]

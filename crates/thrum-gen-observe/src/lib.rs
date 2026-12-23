@@ -1,0 +1,53 @@
+//! `thrum-gen-observe`: analysis of evaluated motion (docs/observatory.md) and the mechanical
+//! diagnostics, critique records and revision tools of docs/motion-authoring.md.
+
+pub mod attribution;
+pub mod balance;
+pub mod capture;
+pub mod compare;
+pub mod constants;
+pub mod contact;
+pub mod context;
+pub mod continuity;
+pub mod coverage;
+pub mod critique;
+pub mod deformation;
+pub mod derivative;
+pub mod diagnose;
+pub mod finding;
+pub mod manifest;
+pub mod overlay;
+pub mod package;
+pub mod posediff;
+pub mod retarget;
+pub mod rhythm;
+pub mod sample;
+pub mod scene;
+mod selfpen;
+pub mod timeline;
+pub mod trajectory;
+mod util;
+pub mod validators;
+
+pub use attribution::*;
+pub use balance::*;
+pub use capture::*;
+pub use compare::*;
+pub use constants::{ConstantDef, Thresholds};
+pub use contact::*;
+pub use context::*;
+pub use critique::*;
+pub use deformation::*;
+pub use derivative::*;
+pub use diagnose::*;
+pub use finding::*;
+pub use manifest::*;
+pub use overlay::*;
+pub use package::*;
+pub use posediff::*;
+pub use retarget::*;
+pub use rhythm::*;
+pub use sample::*;
+pub use scene::*;
+pub use timeline::*;
+pub use trajectory::*;

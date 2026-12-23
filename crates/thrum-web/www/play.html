@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#a9c0d4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>Thrum yard</title>
+<style>
+  :root { --ink: #1d232b; --panel: rgba(250, 250, 249, .86); --line: rgba(29, 35, 43, .14); --go: #1f6feb;
+    --t: calc(env(safe-area-inset-top) + 10px); --r: calc(env(safe-area-inset-right) + 14px); --b: calc(env(safe-area-inset-bottom) + 18px); --l: calc(env(safe-area-inset-left) + 14px); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #a9c0d4; color: var(--ink); overscroll-behavior: none;
+    font: 500 15px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  button, a.button { font: inherit; font-weight: 600; color: inherit; text-decoration: none; border: 1px solid var(--line); background: #fff; border-radius: 12px; min-height: 48px; padding: 0 14px; touch-action: manipulation; display: inline-grid; place-items: center; }
+  button:active { background: #e3e8ef; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+  button.on, button[aria-pressed="true"] { background: var(--go); border-color: var(--go); color: #fff; }
+  #info { position: fixed; top: calc(var(--t) + 12px); left: var(--l); font-variant-numeric: tabular-nums; font-size: 13px; pointer-events: none; white-space: pre; }
+  #top { position: fixed; top: var(--t); right: var(--r); display: flex; gap: 6px; }
+  #top > * { min-height: 44px; font-size: 14px; background: var(--panel); padding: 0 12px; }
+  #top [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
+  /* The look of the scene, to flip through while walking about. */
+  #looks-bar { position: fixed; top: calc(var(--t) + 54px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; background: var(--panel); border-radius: 24px; padding: 3px; }
+  #looks-bar button { width: 46px; min-height: 44px; border-radius: 22px; border: 0; background: transparent; padding: 0 0 4px; font-size: 26px; line-height: 1; }
+  #looks-bar #look { width: 128px; padding: 0; font-size: 15px; line-height: 1.2; font-weight: 650; }
+  #allLooks { position: fixed; top: calc(var(--t) + 112px); left: 50%; transform: translateX(-50%); width: min(calc(100% - 24px), 420px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px;
+    background: var(--panel); border-radius: 18px; z-index: 2; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #allLooks button { padding: 0 4px; font-size: 14px; }
+  @media (orientation: landscape) and (max-height: 520px) { #looks-bar { top: var(--t); } #allLooks { top: calc(var(--t) + 58px); width: 560px; grid-template-columns: repeat(5, 1fr); } }
+  .name { position: fixed; left: 0; top: 0; padding: 2px 9px; border-radius: 10px; background: rgba(29, 35, 43, .62); color: #fff; font-size: 13px; pointer-events: none; will-change: transform; white-space: nowrap; }
+  #stick { position: fixed; left: var(--l); bottom: var(--b); width: 136px; height: 136px; border-radius: 50%; background: rgba(250, 250, 249, .38); border: 2px solid rgba(255, 255, 255, .7); touch-action: none; }
+  #knob { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px; border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); pointer-events: none; }
+  #acts { position: fixed; right: var(--r); bottom: var(--b); display: grid; grid-template-columns: 76px 76px; gap: 10px; justify-items: end; align-items: end; }
+  #acts button { width: 76px; height: 76px; border-radius: 50%; padding: 0; background: var(--panel); font-size: 15px; touch-action: none; }
+  #acts button:active { background: #fff; }
+  #use { grid-column: 1 / 3; width: 162px !important; height: 52px !important; border-radius: 26px !important; background: var(--go) !important; border-color: var(--go); color: #fff; }
+  #sheet { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(100%, 560px); background: var(--panel); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-radius: 20px 20px 0 0; padding: 14px 14px calc(env(safe-area-inset-bottom) + 14px); display: grid; gap: 6px; }
+  #sheet h2 { margin: 6px 0 0; font-size: 13px; font-weight: 600; opacity: .72; }
+  #done { background: var(--ink); color: #fff; border: 0; margin-top: 8px; }
+  .scroll { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; touch-action: pan-x; --x: 0px; --y: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--x), #000 calc(100% - var(--y)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--x), #000 calc(100% - var(--y)), transparent); }
+  .scroll::-webkit-scrollbar { display: none; }
+  .scroll.before { --x: 36px; } .scroll.after { --y: 36px; }
+  .scroll button { flex: none; white-space: nowrap; touch-action: pan-x; }
+  #cover { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; gap: 12px; padding: 28px; background: #a9c0d4; }
+  #cover p { margin: 0; max-width: 34ch; }
+  #bar { width: 220px; height: 6px; border-radius: 3px; background: var(--line); justify-self: center; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 0; background: var(--go); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A yard with people in it. Drag to look around, pinch to zoom."></canvas>
+<div id="names" aria-hidden="true"></div>
+<div id="info" aria-live="off"></div>
+<div id="top" hidden>
+  <button id="people">People</button>
+  <button id="eyes" aria-pressed="false">First person</button>
+  <a class="button" href="./">Menu</a>
+</div>
+<div id="looks-bar" hidden role="group" aria-label="Look of the scene"><button id="prevLook" aria-label="Previous look">‹</button><button id="look" aria-haspopup="true" aria-expanded="false"></button><button id="nextLook" aria-label="Next look">›</button></div>
+<div id="allLooks" hidden role="group" aria-label="All looks"></div>
+<div id="play" hidden>
+  <div id="stick" aria-label="Walk"><div id="knob"></div></div>
+  <div id="acts">
+    <button id="use" hidden></button>
+    <button id="roll">Roll</button><button id="attack">Attack</button>
+    <span></span><button id="jump">Jump</button>
+  </div>
+</div>
+<div id="sheet" hidden>
+  <h2>Who</h2><div class="scroll" id="who"></div>
+  <h2>Looks like</h2><div class="scroll" id="looks"></div>
+  <h2>What they do</h2><div class="scroll" id="roles"></div>
+  <button id="done">Done</button>
+</div>
+<div id="cover" role="status"><p id="msg">Setting up the yard…</p><div id="bar"><i></i></div></div>
+<script type="module" src="play.js"></script>
+</body>
+</html>

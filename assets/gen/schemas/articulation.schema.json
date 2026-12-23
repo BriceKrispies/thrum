@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/articulation/1",
+  "title": "ontogen.articulation/1",
+  "description": "A creature's semantic articulation (docs/articulation.md), as `articulation.show --detail full` returns it. Mirrors Articulation in crates/ontogen-rig/src/articulate.rs. Derived, never authored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "signature",
+    "proportion_key",
+    "reference_length",
+    "mass_kg",
+    "body",
+    "controls",
+    "chains",
+    "supports",
+    "girdles",
+    "landmarks",
+    "groups",
+    "modes",
+    "drivers"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ontogen.articulation/1",
+      "description": "Always `ontogen.articulation/1`."
+    },
+    "signature": {
+      "type": "string",
+      "description": "Structural hash."
+    },
+    "proportion_key": {
+      "type": "string",
+      "description": "Proportion hash."
+    },
+    "reference_length": {
+      "type": "number",
+      "description": "Metres; the unit of every `len` component."
+    },
+    "mass_kg": {
+      "type": "number",
+      "description": "Mass in kilograms."
+    },
+    "body": {
+      "$ref": "#/$defs/BodyDef",
+      "description": "The bone that carries the body."
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Control"
+      },
+      "description": "Sorted by id."
+    },
+    "chains": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Chain"
+      },
+      "description": "Chains."
+    },
+    "supports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Support"
+      },
+      "description": "Supports."
+    },
+    "girdles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Girdle"
+      },
+      "description": "Girdles."
+    },
+    "landmarks": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/LandmarkDef"
+      },
+      "description": "Landmark name to definition."
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "description": "Group name to control ids."
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Locomotion modes this body can use."
+    },
+    "drivers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ControlDriver"
+      },
+      "description": "Control drivers."
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/JointAxes"
+      },
+      "description": "Bone id to the directions of its rotation components."
+    }
+  },
+  "$defs": {
+    "BodyDef": {
+      "type": "object",
+      "description": "The bone that carries the body.",
+      "additionalProperties": false,
+      "required": [
+        "bone",
+        "height",
+        "axis"
+      ],
+      "properties": {
+        "bone": {
+          "type": "string",
+          "description": "Bone id."
+        },
+        "height": {
+          "type": "number",
+          "description": "Bind height over the ground."
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Trunk axis."
+        }
+      }
+    },
+    "Chain": {
+      "type": "object",
+      "description": "A chain of joints distributed over one control.",
+      "additionalProperties": false,
+      "required": [
+        "control",
+        "joints",
+        "length"
+      ],
+      "properties": {
+        "control": {
+          "type": "string",
+          "description": "Id of the chain control."
+        },
+        "joints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Bone ids whose joints the chain distributes over, base to tip."
+        },
+        "length": {
+          "type": "number",
+          "description": "Metres along the bones at bind."
+        }
+      }
+    },
+    "Component": {
+      "type": "object",
+      "description": "One component of a control.",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "unit",
+        "neutral",
+        "min",
+        "max",
+        "mirror_sign",
+        "doc"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Component name."
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit",
+          "description": "Its unit."
+        },
+        "neutral": {
+          "type": "number",
+          "description": "Neutral value."
+        },
+        "min": {
+          "type": "number",
+          "description": "Smallest value."
+        },
+        "max": {
+          "type": "number",
+          "description": "Largest value."
+        },
+        "mirror_sign": {
+          "type": "number",
+          "description": "+1 or -1."
+        },
+        "doc": {
+          "type": "string",
+          "description": "What it does."
+        }
+      }
+    },
+    "Control": {
+      "type": "object",
+      "description": "A control the creature can be moved by.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "node",
+        "bones",
+        "side",
+        "components",
+        "doc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Control id."
+        },
+        "kind": {
+          "$ref": "#/$defs/ControlKind",
+          "description": "Kind."
+        },
+        "node": {
+          "type": "string",
+          "description": "Anatomy node it belongs to; empty for whole-body controls."
+        },
+        "bones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Bone ids it drives, root to tip."
+        },
+        "side": {
+          "$ref": "#/$defs/Side",
+          "description": "Side of the body."
+        },
+        "mirror": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id of the mirrored control."
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "description": "Its components."
+        },
+        "doc": {
+          "type": "string",
+          "description": "What it does."
+        }
+      }
+    },
+    "ControlDriver": {
+      "type": "object",
+      "description": "`target += factor * (source - source_neutral) / source_scale + offset`.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target",
+        "source",
+        "factor",
+        "offset"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Driver id."
+        },
+        "target": {
+          "type": "string",
+          "description": "Driven channel."
+        },
+        "source": {
+          "type": "string",
+          "description": "Driving channel."
+        },
+        "factor": {
+          "type": "number",
+          "description": "Factor."
+        },
+        "offset": {
+          "type": "number",
+          "description": "Offset."
+        }
+      }
+    },
+    "ControlKind": {
+      "description": "Kind of control.",
+      "enum": [
+        "root",
+        "body",
+        "attitude",
+        "chain",
+        "orient",
+        "effector",
+        "gaze",
+        "face",
+        "joint"
+      ]
+    },
+    "Girdle": {
+      "type": "object",
+      "description": "A set of supports at one station.",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "station",
+        "supports"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index."
+        },
+        "station": {
+          "type": "number",
+          "description": "0 at the rear to 1 at the front."
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Effector ids."
+        }
+      }
+    },
+    "JointAxes": {
+      "type": "object",
+      "description": "Geometric directions of the semantic rotation components of a bone.",
+      "additionalProperties": false,
+      "required": [
+        "lift",
+        "yaw"
+      ],
+      "properties": {
+        "lift": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Direction of positive lift, bend, curl, pitch."
+        },
+        "yaw": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Direction of positive sway, turn, yaw."
+        }
+      }
+    },
+    "LandmarkDef": {
+      "description": "A named point.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A bone plus an offset in that bone's bind frame.",
+          "title": "bone",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "bone",
+            "offset"
+          ],
+          "properties": {
+            "kind": {
+              "const": "bone",
+              "description": "Variant tag."
+            },
+            "bone": {
+              "type": "string",
+              "description": "Bone id."
+            },
+            "offset": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Offset in the bind frame."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The centre of mass, computed per pose from the point masses.",
+          "title": "com",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "masses"
+          ],
+          "properties": {
+            "kind": {
+              "const": "com",
+              "description": "Variant tag."
+            },
+            "masses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "A mass carried by one bone.",
+                "additionalProperties": false,
+                "required": [
+                  "bone",
+                  "offset",
+                  "mass"
+                ],
+                "properties": {
+                  "bone": {
+                    "type": "string",
+                    "description": "Bone id."
+                  },
+                  "offset": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "description": "Offset in the bind frame."
+                  },
+                  "mass": {
+                    "type": "number",
+                    "description": "Mass."
+                  }
+                }
+              },
+              "description": "The point masses."
+            }
+          }
+        }
+      ]
+    },
+    "Side": {
+      "description": "Side of the body.",
+      "enum": [
+        "center",
+        "left",
+        "right"
+      ]
+    },
+    "Support": {
+      "type": "object",
+      "description": "A contact point.",
+      "additionalProperties": false,
+      "required": [
+        "effector",
+        "node",
+        "side",
+        "girdle",
+        "rest",
+        "attach",
+        "reach_min",
+        "reach_max",
+        "contact_radius"
+      ],
+      "properties": {
+        "effector": {
+          "type": "string",
+          "description": "Effector control id."
+        },
+        "node": {
+          "type": "string",
+          "description": "Anatomy node."
+        },
+        "side": {
+          "$ref": "#/$defs/Side",
+          "description": "Side of the body."
+        },
+        "girdle": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index into `girdles`."
+        },
+        "rest": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Contact position at bind, model space."
+        },
+        "attach": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Limb attachment at bind, model space."
+        },
+        "reach_min": {
+          "type": "number",
+          "description": "Metres, attachment to contact."
+        },
+        "reach_max": {
+          "type": "number",
+          "description": "Metres, attachment to contact."
+        },
+        "contact_radius": {
+          "type": "number",
+          "description": "Radius of the contact patch."
+        }
+      }
+    },
+    "Unit": {
+      "description": "Unit of a component: degrees, `range` (-1 to 1 through the range map), `len` (reference lengths), `m` (metres) or `unit`.",
+      "enum": [
+        "deg",
+        "range",
+        "len",
+        "m",
+        "unit"
+      ]
+    }
+  }
+}

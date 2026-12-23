@@ -1,0 +1,106 @@
+{
+  "schema": "ontogen.art/1",
+  "id": "storybook",
+  "name": "Storybook",
+  "description": "Stylized, tactile fantasy creatures: simplified but convincing organic anatomy, expressive faces, readable silhouettes, restrained detail. Heads and eyes a little larger than life (more so on the young), sturdy limbs and broad feet, soft junctions between body parts but clearly defined muscle masses, crisp horns and claws. Colour is warm and saturated, with a cream belly and one clear accent; surface detail is sparse so the forms carry the read. Painterly plush-fur finish: a saturated, warm palette with a strong cream and ginger contrast, matte coat, soft warm shadows and no drawn outline.",
+  "values": {
+    "proportion": {
+      "head": 1.15,
+      "eye": 1.3,
+      "foot": 1.15,
+      "ear": 1.08,
+      "limb_girth": 1.12,
+      "neck_girth": 1.08,
+      "tail_girth": 1.1,
+      "juvenile_boost": 0.35
+    },
+    "form": {
+      "softness": 1.25,
+      "mass_definition": 0.55,
+      "edge": 0.6
+    },
+    "detail": {
+      "density": 0.35,
+      "normal_strength": 0.4,
+      "fur_clump": 0.45,
+      "pattern_irregularity": 0.25
+    },
+    "color": {
+      "saturation_min": 0.12,
+      "saturation_max": 0.97,
+      "value_min": 0.15,
+      "value_max": 0.97,
+      "belly_lift": 0.08,
+      "accent_contrast": 0.6,
+      "harmony": 0
+    },
+    "material": {
+      "soft_roughness_min": 0.72,
+      "soft_roughness_max": 0.9,
+      "soft_sheen": 0.25,
+      "muscle_roughness_min": 0.72,
+      "muscle_roughness_max": 0.9,
+      "muscle_sheen": 0.2,
+      "fat_roughness_min": 0.72,
+      "fat_roughness_max": 0.9,
+      "fat_sheen": 0.25,
+      "bone_roughness_min": 0.5,
+      "bone_roughness_max": 0.7,
+      "bone_sheen": 0.1,
+      "keratin_roughness_min": 0.32,
+      "keratin_roughness_max": 0.55,
+      "keratin_sheen": 0.15,
+      "pad_roughness_min": 0.55,
+      "pad_roughness_max": 0.75,
+      "pad_sheen": 0.05,
+      "cartilage_roughness_min": 0.6,
+      "cartilage_roughness_max": 0.8,
+      "cartilage_sheen": 0.3,
+      "membrane_roughness_min": 0.35,
+      "membrane_roughness_max": 0.55,
+      "membrane_sheen": 0.35,
+      "eye_roughness_min": 0.05,
+      "eye_roughness_max": 0.12,
+      "eye_sheen": 0.0
+    },
+    "paint": {
+      "occlusion": 0.35,
+      "toplight": 0.4,
+      "fur_breaks": 1.0,
+      "coat_roughness": 1.0,
+      "keratin_roughness": 0.3,
+      "pad_roughness": 0.6,
+      "marking_rim": 0.12
+    },
+    "face": {
+      "eye_spacing": 0.55,
+      "eye_forward": 0.62,
+      "pupil": 0.55,
+      "highlight": 0.8,
+      "brow_strength": 0.65
+    },
+    "silhouette": {
+      "gesture": 0.6,
+      "taper_emphasis": 0.25
+    },
+    "shading": {
+      "shadow_edge": 0.3,
+      "light_edge": 0.62,
+      "softness": 0.12,
+      "shadow_value": 0.66,
+      "mid_value": 0.89,
+      "shadow_tint_r": 1.0,
+      "shadow_tint_g": 0.9,
+      "shadow_tint_b": 0.84,
+      "terminator_r": 1.0,
+      "terminator_g": 0.82,
+      "terminator_b": 0.66,
+      "terminator_strength": 0.18,
+      "rim_strength": 0.2,
+      "edge_soften": 0.45
+    },
+    "outline": {
+      "enabled": 0.0
+    }
+  }
+}

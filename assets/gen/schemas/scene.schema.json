@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/scene/1",
+  "title": "ontogen.scene/1",
+  "description": "A scene (docs/motion-ir.md section 12): ground, surfaces and targets. Mirrors Scene in crates/ontogen-motion/src/scene.rs. The type carries no schema string, so the document has none.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "ground",
+    "surfaces",
+    "targets"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identifier, a slug."
+    },
+    "ground": {
+      "$ref": "#/$defs/Ground",
+      "description": "The ground."
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Surface"
+      },
+      "description": "Surfaces."
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Target"
+      },
+      "description": "Targets."
+    }
+  },
+  "$defs": {
+    "Anchor": {
+      "description": "Whether `offset_s` counts from the start or the end of the beat.",
+      "enum": [
+        "start",
+        "end"
+      ]
+    },
+    "Ground": {
+      "description": "The ground height field.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A plane.",
+          "title": "flat",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "height"
+          ],
+          "properties": {
+            "kind": {
+              "const": "flat",
+              "description": "Variant tag."
+            },
+            "height": {
+              "type": "number",
+              "description": "Height in metres."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Row-major heights, `rows` rows along +Z of `columns` samples along +X.",
+          "title": "heightfield",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "origin",
+            "cell",
+            "columns",
+            "rows",
+            "heights"
+          ],
+          "properties": {
+            "kind": {
+              "const": "heightfield",
+              "description": "Variant tag."
+            },
+            "origin": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "World (x, z) of the first sample."
+            },
+            "cell": {
+              "type": "number",
+              "description": "Metres between samples."
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Samples along +X."
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Rows along +Z."
+            },
+            "heights": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "Heights, row-major."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "An inclined plane through `origin` at height `base`.",
+          "title": "ramp",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "origin",
+            "direction_deg",
+            "slope",
+            "base"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ramp",
+              "description": "Variant tag."
+            },
+            "origin": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "World (x, z) of the reference point."
+            },
+            "direction_deg": {
+              "type": "number",
+              "description": "Direction of the rise in degrees."
+            },
+            "slope": {
+              "type": "number",
+              "description": "Metres of rise per metre."
+            },
+            "base": {
+              "type": "number",
+              "description": "Height at the origin."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A flight of `count` steps whose first riser stands at `origin`.",
+          "title": "steps",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "origin",
+            "direction_deg",
+            "run",
+            "rise",
+            "count"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steps",
+              "description": "Variant tag."
+            },
+            "origin": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "World (x, z) of the first riser."
+            },
+            "direction_deg": {
+              "type": "number",
+              "description": "Direction of the flight in degrees."
+            },
+            "run": {
+              "type": "number",
+              "description": "Tread depth."
+            },
+            "rise": {
+              "type": "number",
+              "description": "Riser height."
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of steps."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Smooth deterministic hills.",
+          "title": "bumps",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "amplitude",
+            "wavelength",
+            "seed"
+          ],
+          "properties": {
+            "kind": {
+              "const": "bumps",
+              "description": "Variant tag."
+            },
+            "amplitude": {
+              "type": "number",
+              "description": "Height scale."
+            },
+            "wavelength": {
+              "type": "number",
+              "description": "Metres between lattice values."
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Seed of the lattice stream."
+            }
+          }
+        }
+      ]
+    },
+    "Shape": {
+      "description": "The shape of a surface.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A box centred at `center`, turned by `yaw_deg` about +Y.",
+          "title": "box",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "center",
+            "size",
+            "yaw_deg"
+          ],
+          "properties": {
+            "kind": {
+              "const": "box",
+              "description": "Variant tag."
+            },
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Centre point."
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Full size."
+            },
+            "yaw_deg": {
+              "type": "number",
+              "description": "Yaw in degrees."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "An upright cylinder centred at `center`.",
+          "title": "disc",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "center",
+            "radius",
+            "height"
+          ],
+          "properties": {
+            "kind": {
+              "const": "disc",
+              "description": "Variant tag."
+            },
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Centre point."
+            },
+            "radius": {
+              "type": "number",
+              "description": "Radius."
+            },
+            "height": {
+              "type": "number",
+              "description": "Height in metres."
+            }
+          }
+        }
+      ]
+    },
+    "Surface": {
+      "type": "object",
+      "description": "A surface in the scene.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "shape",
+        "walkable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "shape": {
+          "$ref": "#/$defs/Shape",
+          "description": "Its shape."
+        },
+        "walkable": {
+          "type": "boolean",
+          "description": "Whether it can be walked on."
+        }
+      }
+    },
+    "Target": {
+      "type": "object",
+      "description": "A named target.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "radius",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Position in metres."
+        },
+        "radius": {
+          "type": "number",
+          "description": "Radius in metres."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Free text for the creature mind: object, creature, threat."
+        },
+        "track": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TargetKey"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A moving target."
+        }
+      }
+    },
+    "TargetKey": {
+      "type": "object",
+      "description": "A key of a moving target's track.",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "position"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/TimeRef",
+          "description": "When, as a reference into a beat."
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Position in metres."
+        }
+      }
+    },
+    "TimeRef": {
+      "type": "object",
+      "description": "A time as a position in a beat: `at` across the beat plus an offset.",
+      "additionalProperties": false,
+      "required": [
+        "beat",
+        "at"
+      ],
+      "properties": {
+        "beat": {
+          "type": "string",
+          "description": "Id of the beat."
+        },
+        "at": {
+          "type": "number",
+          "description": "Position across the beat, 0 to 1."
+        },
+        "offset_s": {
+          "type": "number",
+          "description": "Seconds; with `anchor` end, seconds before the end of the beat."
+        },
+        "anchor": {
+          "$ref": "#/$defs/Anchor",
+          "description": "Whether `offset_s` counts from the start (default) or the end of the beat."
+        }
+      }
+    }
+  }
+}

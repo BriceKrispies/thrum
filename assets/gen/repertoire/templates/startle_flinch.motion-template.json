@@ -1,0 +1,142 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "startle_flinch",
+  "params": {
+    "intensity": {
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "doc": "how strongly the body flinches"
+    }
+  },
+  "slots": [
+    {
+      "name": "subject",
+      "doc": "what the intention is about"
+    }
+  ],
+  "performance": {
+    "id": "startle-flinch",
+    "name": "startle flinch",
+    "intent": {
+      "brief": "the involuntary flinch from something sudden",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "flinch",
+          "label": "flinch",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.35
+          },
+          "purpose": "the flinch away"
+        },
+        {
+          "id": "recover",
+          "label": "recover",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.55
+          },
+          "purpose": "recover from it"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "reflex",
+        "label": "reflex",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "gesture",
+            "id": "flinching",
+            "at": {
+              "beat": "flinch",
+              "at": 0
+            },
+            "gesture": "flinch",
+            "duration": 0.5,
+            "target": {
+              "kind": "scene",
+              "id": "subject"
+            },
+            "params": {
+              "amount": {
+                "$": "intensity"
+              }
+            }
+          },
+          {
+            "kind": "gesture",
+            "id": "ears_flat",
+            "at": {
+              "beat": "flinch",
+              "at": 0
+            },
+            "gesture": "ears_back",
+            "duration": 0.5,
+            "params": {
+              "amount": {
+                "$": "intensity"
+              }
+            }
+          },
+          {
+            "kind": "gesture",
+            "id": "tail_down",
+            "at": {
+              "beat": "flinch",
+              "at": 0
+            },
+            "gesture": "tail_tuck",
+            "duration": 0.5,
+            "params": {
+              "amount": {
+                "$": "intensity"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 14
+  }
+}

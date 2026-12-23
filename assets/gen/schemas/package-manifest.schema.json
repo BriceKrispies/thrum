@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/package/1",
+  "title": "ontogen.package/1",
+  "description": "Manifest of an interchange package: one creature with its species, event log and generated artifacts. The Rust types in crates/ontogen-core are the source of truth for the values it references.",
+  "type": "object",
+  "required": ["format", "creature_id", "contract", "generator_version", "species_id", "species_revision", "species_hash", "state_hash", "event_count", "created_by", "artifacts"],
+  "properties": {
+    "format": {
+      "const": "ontogen.package/1",
+      "description": "Must equal ontogen.package/1."
+    },
+    "creature_id": {
+      "type": "string"
+    },
+    "contract": {
+      "type": "string",
+      "description": "Creature contract version of the document in the package, e.g. ontogen.creature/1."
+    },
+    "generator_version": {
+      "type": "string",
+      "description": "Generation semantics version the creature was produced under."
+    },
+    "species_id": {
+      "type": "string"
+    },
+    "species_revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "species_hash": {
+      "$ref": "#/$defs/content_hash"
+    },
+    "state_hash": {
+      "$ref": "#/$defs/content_hash"
+    },
+    "event_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Tool that wrote the package."
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Files in the package.",
+      "items": { "$ref": "#/$defs/artifact" }
+    }
+  },
+  "$defs": {
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 content hash, sha256: followed by 64 lowercase hex digits."
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["path", "role", "kind", "hash", "bytes", "depends_on"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Path of the file relative to the package root."
+        },
+        "role": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["json", "ndjson", "glb", "png", "schema"]
+        },
+        "hash": { "$ref": "#/$defs/content_hash" },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "depends_on": {
+          "type": "array",
+          "description": "Paths of other artifacts this one is derived from.",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

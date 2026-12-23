@@ -1,0 +1,192 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "weight_shift",
+  "params": {},
+  "slots": [],
+  "performance": {
+    "id": "weight-shift",
+    "name": "weight shift",
+    "intent": {
+      "brief": "a weight shift: the body eases to one side and back",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "shift",
+          "label": "shift",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 3.2
+          },
+          "purpose": "weight onto one side and back"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "shift",
+        "label": "shift",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "keys",
+            "id": "shift",
+            "tracks": {
+              "body:move.x": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "shift",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "shift",
+                      "at": 0.375
+                    },
+                    "value": 0.035,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "shift",
+                      "at": 0.625
+                    },
+                    "value": 0.035,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "shift",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "body:roll": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "shift",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "shift",
+                      "at": 0.375
+                    },
+                    "value": 2.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "shift",
+                      "at": 0.625
+                    },
+                    "value": 2.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "shift",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 7
+  }
+}

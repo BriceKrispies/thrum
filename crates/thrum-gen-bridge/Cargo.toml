@@ -1,0 +1,24 @@
+[package]
+name = "thrum-gen-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+glam = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+thrum-core = { workspace = true }
+thrum-gen-core = { path = "../thrum-gen-core" }
+thrum-gen-anatomy = { path = "../thrum-gen-anatomy" }
+thrum-gen-rig = { path = "../thrum-gen-rig" }
+thrum-gen-mesh = { path = "../thrum-gen-mesh" }
+
+[dev-dependencies]
+thrum-rig = { workspace = true }
+thrum-motor = { workspace = true }
+thrum-gen-genetics = { path = "../thrum-gen-genetics" }
+thrum-gen-development = { path = "../thrum-gen-development" }
+thrum-gen-design = { path = "../thrum-gen-design" }

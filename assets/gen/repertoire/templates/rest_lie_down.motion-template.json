@@ -1,0 +1,302 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "rest_lie_down",
+  "params": {
+    "depth": {
+      "default": 1,
+      "min": 0.5,
+      "max": 1,
+      "doc": "how far the head drops and the body tucks"
+    },
+    "fold_drop": {
+      "default": -0.5,
+      "min": -3,
+      "max": 0,
+      "doc": "body drop that keeps every leg above its fold limit, reference lengths (supplied by the performer)"
+    }
+  },
+  "slots": [],
+  "performance": {
+    "id": "rest-lie-down",
+    "name": "rest lie down",
+    "intent": {
+      "brief": "settle back onto the haunches, lie down, breathe, stir",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "settle_back",
+          "label": "settle back",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.45
+          },
+          "purpose": "haunches down"
+        },
+        {
+          "id": "lower",
+          "label": "lower",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.55
+          },
+          "purpose": "lie down"
+        },
+        {
+          "id": "breathe",
+          "label": "breathe",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 2
+          },
+          "purpose": "rest, breathing"
+        },
+        {
+          "id": "stir",
+          "label": "stir",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.6
+          },
+          "purpose": "stir before anything else"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "body",
+        "label": "body",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "poses",
+            "id": "lowering",
+            "span": null,
+            "keys": [
+              {
+                "id": "up",
+                "at": {
+                  "beat": "settle_back",
+                  "at": 0
+                },
+                "role": "key",
+                "pose": {
+                  "attitude:crouch": 0,
+                  "attitude:lean": 0,
+                  "attitude:posture": 0,
+                  "attitude:tuck": 0,
+                  "body:move.y": 0,
+                  "body:pitch": 0
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "standing"
+              },
+              {
+                "id": "sit",
+                "at": {
+                  "beat": "settle_back",
+                  "at": 1
+                },
+                "role": "key",
+                "pose": {
+                  "attitude:crouch": 0,
+                  "attitude:lean": -1,
+                  "attitude:posture": -0.2,
+                  "attitude:tuck": 0.3,
+                  "body:move.y": {
+                    "$": "fold_drop",
+                    "scale": 0.45
+                  },
+                  "body:pitch": -6
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "on the haunches"
+              },
+              {
+                "id": "down",
+                "at": {
+                  "beat": "lower",
+                  "at": 1
+                },
+                "role": "key",
+                "pose": {
+                  "attitude:crouch": 0,
+                  "attitude:lean": -0.2,
+                  "attitude:posture": {
+                    "$": "depth",
+                    "scale": -0.6
+                  },
+                  "attitude:tuck": {
+                    "$": "depth",
+                    "scale": 0.6
+                  },
+                  "body:move.y": {
+                    "$": "fold_drop"
+                  },
+                  "body:pitch": 0
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "lying"
+              },
+              {
+                "id": "still_down",
+                "at": {
+                  "beat": "stir",
+                  "at": 1
+                },
+                "role": "key",
+                "pose": {
+                  "attitude:crouch": 0,
+                  "attitude:lean": -0.2,
+                  "attitude:posture": {
+                    "$": "depth",
+                    "scale": -0.6
+                  },
+                  "attitude:tuck": {
+                    "$": "depth",
+                    "scale": 0.6
+                  },
+                  "body:move.y": {
+                    "$": "fold_drop"
+                  },
+                  "body:pitch": 0
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "stays down through the rest"
+              }
+            ]
+          },
+          {
+            "kind": "cycle",
+            "id": "rest_breath",
+            "span": {
+              "from": {
+                "beat": "breathe",
+                "at": 0
+              },
+              "to": {
+                "beat": "breathe",
+                "at": 1
+              }
+            },
+            "cycle": "breathe",
+            "params": {
+              "rate": {
+                "kind": "value",
+                "value": 0.5
+              },
+              "depth": {
+                "kind": "value",
+                "value": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "stirring",
+        "label": "stirring",
+        "mode": "add",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "gesture",
+            "id": "stir_head",
+            "at": {
+              "beat": "stir",
+              "at": 0
+            },
+            "gesture": "head_dip",
+            "duration": 0.3,
+            "params": {
+              "amount": 0.4
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "rest_feet",
+        "spec": {
+          "kind": "plant",
+          "effector": "@supports",
+          "at": {
+            "kind": "current"
+          }
+        },
+        "span": {
+          "from": {
+            "beat": "settle_back",
+            "at": 0
+          },
+          "to": {
+            "beat": "stir",
+            "at": 1
+          }
+        },
+        "blend_in": 0,
+        "blend_out": 0,
+        "weight": 1,
+        "tolerance": 0.004
+      }
+    ],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 16
+  }
+}

@@ -1,0 +1,23 @@
+[package]
+name = "thrum-gen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Creature generation facade: species, seed and events to a skinned, textured creature"
+
+[dependencies]
+thrum-gen-core = { path = "../thrum-gen-core" }
+thrum-gen-genetics = { path = "../thrum-gen-genetics" }
+thrum-gen-development = { path = "../thrum-gen-development" }
+thrum-gen-design = { path = "../thrum-gen-design" }
+thrum-gen-anatomy = { path = "../thrum-gen-anatomy" }
+thrum-gen-mesh = { path = "../thrum-gen-mesh" }
+thrum-gen-rig = { path = "../thrum-gen-rig" }
+thrum-gen-material = { path = "../thrum-gen-material" }
+thrum-gen-bridge = { path = "../thrum-gen-bridge" }
+thrum-physics = { path = "../thrum-physics" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+thrum-core = { workspace = true }

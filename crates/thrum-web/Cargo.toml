@@ -1,0 +1,22 @@
+[package]
+name = "thrum-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# Everything here is for the browser; on other targets the crate is empty.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+thrum-core.workspace = true
+thrum-render.workspace = true
+thrum-gltf.workspace = true
+thrum-stage.workspace = true
+serde_json.workspace = true
+bytemuck.workspace = true
+image.workspace = true
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+console_error_panic_hook = "0.1"
+web-sys = { version = "0.3", features = ["HtmlCanvasElement", "console"] }

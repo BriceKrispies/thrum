@@ -1,0 +1,6 @@
+[
+  { "type": "social", "params": { "kind": "isolation", "valence": -0.9, "intensity": 1.0 }, "source": { "origin": "example", "note": "kept apart from the group" } },
+  { "type": "time_advance", "params": { "ticks": 100 } },
+  { "type": "social", "params": { "kind": "conflict", "valence": -0.7, "intensity": 0.6 } },
+  { "type": "time_advance", "params": { "ticks": 100 } }
+]

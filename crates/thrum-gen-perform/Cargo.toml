@@ -1,0 +1,17 @@
+[package]
+name = "thrum-gen-perform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Motion construction and evaluation: compiles a performance against a creature and samples frames."
+
+[dependencies]
+thrum-gen-core.workspace = true
+thrum-gen-rig.workspace = true
+thrum-gen-motion.workspace = true
+thrum-gen-animation.workspace = true
+thrum-gen-locomotion.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true

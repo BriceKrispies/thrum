@@ -1,0 +1,3747 @@
+{
+  "anatomy_schema": "ontogen.anatomy/2",
+  "animation": {
+    "animations": [
+      "stance",
+      "idle",
+      "walk",
+      "trot",
+      "run",
+      "turn",
+      "sit",
+      "rest",
+      "look",
+      "express"
+    ],
+    "locomotion": "quadruped",
+    "params": {
+      "bounce": 0.5414276123046875,
+      "cadence_scale": 1.0207061767578125,
+      "ear_twitch": 0.5388336181640625,
+      "head_bob": 0.5194091796875,
+      "personality.affection": 0.350006103515625,
+      "personality.boldness": 0.397979736328125,
+      "personality.calm": 0.4551544189453125,
+      "personality.curiosity": 0.4388275146484375,
+      "personality.energy": 0.4897003173828125,
+      "personality.sociability": 0.439788818359375,
+      "posture": 0.123992919921875,
+      "spine_sway": 0.5,
+      "state.fatigue": 0,
+      "step_height": 0.208282470703125,
+      "stride_scale": 1,
+      "tail_sway": 0.741424560546875
+    }
+  },
+  "assets": [],
+  "contract": "ontogen.creature/1",
+  "creature_id": "cr-928849cc485715d3",
+  "development": {
+    "adaptations": {},
+    "anchors": [],
+    "applied": [
+      "ev-0001"
+    ],
+    "conditioning": {},
+    "elder": 0,
+    "exposure": {},
+    "exposure_source": {},
+    "features": {
+      "horns": {
+        "event_id": "ev-0001",
+        "tick": 400
+      },
+      "maturity": {
+        "event_id": "ev-0001",
+        "tick": 800
+      },
+      "puberty": {
+        "event_id": "ev-0001",
+        "tick": 400
+      },
+      "weaning": {
+        "event_id": "ev-0001",
+        "tick": 150
+      }
+    },
+    "growth": 1,
+    "injuries": [],
+    "last_order": [
+      0,
+      0,
+      "ev-0001"
+    ],
+    "ledger": [
+      {
+        "delta": 1,
+        "event_id": "ev-0001",
+        "tick": 990,
+        "variable": "growth"
+      },
+      {
+        "delta": 1,
+        "event_id": "ev-0001",
+        "tick": 150,
+        "variable": "feature.weaning"
+      },
+      {
+        "delta": 1,
+        "event_id": "ev-0001",
+        "tick": 400,
+        "variable": "feature.puberty"
+      },
+      {
+        "delta": 1,
+        "event_id": "ev-0001",
+        "tick": 400,
+        "variable": "feature.horns"
+      },
+      {
+        "delta": 1,
+        "event_id": "ev-0001",
+        "tick": 800,
+        "variable": "feature.maturity"
+      }
+    ],
+    "maturation": 1,
+    "nourishment": 0,
+    "nutrition": 1,
+    "nutrition_hold": 0,
+    "removed": [],
+    "skills": {},
+    "social": {},
+    "stage": "adult",
+    "tick": 1000,
+    "truncated": {}
+  },
+  "events": {
+    "count": 1,
+    "hash": "sha256:deb4f54d377cc1553d74191925c909ccd4ee120c8b9e83453646ddbbeaca1492",
+    "inline": [
+      {
+        "creature_id": "cr-928849cc485715d3",
+        "id": "ev-0001",
+        "params": {
+          "ticks": 1000
+        },
+        "schema": "ontogen.event/1",
+        "seq": 0,
+        "source": {
+          "origin": "cli"
+        },
+        "tick": 0,
+        "type": "time_advance"
+      }
+    ]
+  },
+  "features": {
+    "active": [
+      "horns",
+      "maturity",
+      "puberty",
+      "weaning"
+    ],
+    "anchors": []
+  },
+  "generator": {
+    "build": "0.1.0",
+    "rng": "ontogen-rng/1",
+    "version": "ontogen-gen/2"
+  },
+  "genome": {
+    "shape_families": [
+      "soft",
+      "soft"
+    ],
+    "traits": {
+      "aquatic_response": 1.2957763671875,
+      "athletic_response": 1.3029327392578125,
+      "body_length": 0.341583251953125,
+      "body_size": 0.5996856689453125,
+      "boldness": 0.413330078125,
+      "coat_thickness": 0.3124542236328125,
+      "cold_response": 0.8433074951171875,
+      "curiosity": 0.3980712890625,
+      "ear_droop": 0.06268310546875,
+      "ear_size": 0.5111236572265625,
+      "energy": 0.48284912109375,
+      "eye_size": 0.4434661865234375,
+      "foot_size": 0.55279541015625,
+      "girth": 0.7442626953125,
+      "head_size": 0.3857879638671875,
+      "horn_curve": 0.41619873046875,
+      "horn_potential": 0.7761688232421875,
+      "leg_length": 0.1378021240234375,
+      "mane_potential": 0.027374267578125,
+      "marking_intensity": 0.3809814453125,
+      "muscularity": 0.648956298828125,
+      "muzzle_length": 0.88641357421875,
+      "neck_length": 0.344573974609375,
+      "shape.angular": 0.039947509765625,
+      "shape.flow": 0.4843292236328125,
+      "shape.heft": 0.515472412109375,
+      "shape.round": 0.8140869140625,
+      "shape.taper": 0.3187408447265625,
+      "tail_bush": 0.623046875,
+      "tail_length": 0.7899322509765625
+    }
+  },
+  "hashes": {
+    "events": "sha256:deb4f54d377cc1553d74191925c909ccd4ee120c8b9e83453646ddbbeaca1492",
+    "genome": "sha256:ab3c8ec88fd8ddb3d6274a5bb18e79d9bb53cc8b3c0008c15f74ec3ac6a20a24",
+    "rig": "sha256:ea7faa8f96968262967cfc74e367394bb790042eac3f371158c51ef37e18bf27",
+    "species": "sha256:ee039bd29a7d2fb19fe317745618dc7f10491b79897ad090aa319367b8e12f2f",
+    "state": "sha256:047b0f77a0e65fec37c2fe2883ec371a6d5153cace460a33796068a22b0a206d"
+  },
+  "material": {
+    "accent": [
+      0.6591644287109375,
+      0.242767333984375,
+      0.043304443359375
+    ],
+    "base": [
+      0.866455078125,
+      0.4364166259765625,
+      0.08740234375
+    ],
+    "belly": [
+      0.9401702880859375,
+      0.859527587890625,
+      0.749237060546875
+    ],
+    "coat": 0.3249664306640625,
+    "countershade": 0.75,
+    "eye": [
+      0.7886505126953125,
+      0.53765869140625,
+      0.1041107177734375
+    ],
+    "feature": [
+      0.4189300537109375,
+      0.20831298828125,
+      0.13494873046875
+    ],
+    "greying": 0,
+    "marks": [],
+    "metallic": 0,
+    "palette": "ginger",
+    "pattern": {
+      "contrast": 0.5913848876953125,
+      "kind": "patches",
+      "regions": [],
+      "scale": 0.143157958984375,
+      "seed": 8164208749932617856
+    },
+    "region_rules": [
+      {
+        "color": [
+          0.4189300537109375,
+          0.20831298828125,
+          0.13494873046875
+        ],
+        "from_t": 0,
+        "roughness": 0.350006103515625,
+        "select": "horn",
+        "strength": 1
+      },
+      {
+        "color": [
+          0.6591644287109375,
+          0.242767333984375,
+          0.043304443359375
+        ],
+        "from_t": 0.5500030517578125,
+        "roughness": null,
+        "select": "ear",
+        "strength": 0.6999969482421875
+      },
+      {
+        "color": [
+          0.6591644287109375,
+          0.242767333984375,
+          0.043304443359375
+        ],
+        "from_t": 0.6999969482421875,
+        "roughness": null,
+        "select": "tail",
+        "strength": 0.8000030517578125
+      },
+      {
+        "color": [
+          0.6591644287109375,
+          0.242767333984375,
+          0.043304443359375
+        ],
+        "from_t": 0.779998779296875,
+        "roughness": null,
+        "select": "limb",
+        "strength": 0.600006103515625
+      },
+      {
+        "color": [
+          0.6591644287109375,
+          0.242767333984375,
+          0.043304443359375
+        ],
+        "from_t": 0,
+        "roughness": 0.399993896484375,
+        "select": "fin",
+        "strength": 0.600006103515625
+      },
+      {
+        "color": [
+          0.9401702880859375,
+          0.859527587890625,
+          0.749237060546875
+        ],
+        "from_t": 0.1536407470703125,
+        "roughness": null,
+        "select": "marking:belly",
+        "strength": 0.614288330078125
+      },
+      {
+        "color": [
+          0.6591644287109375,
+          0.242767333984375,
+          0.043304443359375
+        ],
+        "from_t": 0.931915283203125,
+        "roughness": null,
+        "select": "marking:mask",
+        "strength": 0.590484619140625
+      },
+      {
+        "color": [
+          0.6591644287109375,
+          0.242767333984375,
+          0.043304443359375
+        ],
+        "from_t": 0.2957611083984375,
+        "roughness": null,
+        "select": "marking:saddle",
+        "strength": 0.6523895263671875
+      }
+    ],
+    "roughness": 0.82000732421875,
+    "sheen": 0,
+    "surface": "fur"
+  },
+  "morphology": {
+    "height": 0.666015625,
+    "length": 1.09503173828125,
+    "nodes": [
+      {
+        "id": "torso",
+        "kind": "torso",
+        "length": 0.3726043701171875,
+        "parent": null,
+        "role": "core",
+        "structure": "torso"
+      },
+      {
+        "id": "neck",
+        "kind": "neck",
+        "length": 0.15185546875,
+        "parent": "torso",
+        "role": "core.neck",
+        "structure": "neck"
+      },
+      {
+        "id": "head",
+        "kind": "head",
+        "length": 0.1473388671875,
+        "parent": "neck",
+        "role": "core.head",
+        "structure": "head"
+      },
+      {
+        "id": "jaw",
+        "kind": "jaw",
+        "length": 0.0759429931640625,
+        "parent": "head",
+        "role": "face.jaw",
+        "structure": "jaw"
+      },
+      {
+        "id": "eye.left",
+        "kind": "eye",
+        "length": 0.03216552734375,
+        "parent": "head",
+        "role": "face.eye.left",
+        "structure": "eye"
+      },
+      {
+        "id": "eye.right",
+        "kind": "eye",
+        "length": 0.03216552734375,
+        "parent": "head",
+        "role": "face.eye.right",
+        "structure": "eye"
+      },
+      {
+        "id": "lid.upper.left",
+        "kind": "eyelid",
+        "length": 0.02838134765625,
+        "parent": "head",
+        "role": "face.lid.upper.left",
+        "structure": "lid.upper"
+      },
+      {
+        "id": "lid.upper.right",
+        "kind": "eyelid",
+        "length": 0.02838134765625,
+        "parent": "head",
+        "role": "face.lid.upper.right",
+        "structure": "lid.upper"
+      },
+      {
+        "id": "lid.lower.left",
+        "kind": "eyelid",
+        "length": 0.02838134765625,
+        "parent": "head",
+        "role": "face.lid.lower.left",
+        "structure": "lid.lower"
+      },
+      {
+        "id": "lid.lower.right",
+        "kind": "eyelid",
+        "length": 0.02838134765625,
+        "parent": "head",
+        "role": "face.lid.lower.right",
+        "structure": "lid.lower"
+      },
+      {
+        "id": "brow.left",
+        "kind": "brow",
+        "length": 0.02081298828125,
+        "parent": "head",
+        "role": "face.brow.left",
+        "structure": "brow"
+      },
+      {
+        "id": "brow.right",
+        "kind": "brow",
+        "length": 0.02081298828125,
+        "parent": "head",
+        "role": "face.brow.right",
+        "structure": "brow"
+      },
+      {
+        "id": "ear.left",
+        "kind": "ear",
+        "length": 0.2049102783203125,
+        "parent": "head",
+        "role": "sensory.ear.left",
+        "structure": "ear"
+      },
+      {
+        "id": "ear.right",
+        "kind": "ear",
+        "length": 0.2049102783203125,
+        "parent": "head",
+        "role": "sensory.ear.right",
+        "structure": "ear"
+      },
+      {
+        "id": "leg.front.left",
+        "kind": "limb",
+        "length": 0.2984619140625,
+        "parent": "torso",
+        "role": "locomotion.front.left",
+        "structure": "leg.front"
+      },
+      {
+        "id": "leg.front.right",
+        "kind": "limb",
+        "length": 0.2984619140625,
+        "parent": "torso",
+        "role": "locomotion.front.right",
+        "structure": "leg.front"
+      },
+      {
+        "id": "leg.hind.left",
+        "kind": "limb",
+        "length": 0.2877349853515625,
+        "parent": "torso",
+        "role": "locomotion.hind.left",
+        "structure": "leg.hind"
+      },
+      {
+        "id": "leg.hind.right",
+        "kind": "limb",
+        "length": 0.2877349853515625,
+        "parent": "torso",
+        "role": "locomotion.hind.right",
+        "structure": "leg.hind"
+      },
+      {
+        "id": "tail",
+        "kind": "tail",
+        "length": 0.278106689453125,
+        "parent": "torso",
+        "role": "appendage.tail",
+        "structure": "tail"
+      }
+    ],
+    "params": {
+      "alert": 0.123992919921875,
+      "belly_depth": 0.3002777099609375,
+      "belly_width": 0.2884979248046875,
+      "body_length": 0.41021728515625,
+      "chest_depth": 0.353363037109375,
+      "chest_width": 0.300628662109375,
+      "claw_length": 0.6999969482421875,
+      "coat": 0.3249664306640625,
+      "crest_height": 0.092681884765625,
+      "croup": 0.350006103515625,
+      "design.ear_head": 0,
+      "design.haunch_mass": 0,
+      "design.heads_tall": 0,
+      "design.hind_fore": 0,
+      "design.horn_head": 0,
+      "design.leg_clearance": 0,
+      "design.neck_trunk": 0,
+      "design.tail_body": 0,
+      "design.trunk_depth": 0,
+      "dewclaw": 0.1999969482421875,
+      "digits": 4,
+      "ear_droop": 0.06268310546875,
+      "ear_length": 0.1770172119140625,
+      "eye_size": 0.057952880859375,
+      "fat": 0.331634521484375,
+      "fin_height": 0.0149993896484375,
+      "fluff": 1.0649871826171875,
+      "fluke": 0,
+      "foot_form": 0,
+      "foot_size": 0.14678955078125,
+      "fore_muscle": 0.604766845703125,
+      "girth": 0.2765045166015625,
+      "head_length": 0.2171478271484375,
+      "hind_leg_length": 0.4298553466796875,
+      "hind_muscle": 0.6547698974609375,
+      "hip_depth": 0.294464111328125,
+      "hip_width": 0.2649993896484375,
+      "hoof": 0,
+      "horn_curve": 49.1339111328125,
+      "horn_girth": 0.0538482666015625,
+      "horn_length": 0.23980712890625,
+      "keel": 0.350006103515625,
+      "leg_length": 0.413330078125,
+      "leg_width": 0.1036834716796875,
+      "mane": 0.021759033203125,
+      "mature": 1,
+      "muscle": 0.7095489501953125,
+      "muzzle_length": 0.1132049560546875,
+      "neck_fusion": 0,
+      "neck_length": 0.1838836669921875,
+      "neck_width": 0.2009735107421875,
+      "rib_spring": 0.5163116455078125,
+      "ruff": 0.105438232421875,
+      "sag": 0,
+      "size": 1.0299072265625,
+      "tail_flatten": 0,
+      "tail_length": 0.437042236328125,
+      "tail_width": 0.1225433349609375,
+      "tuck": 0.1173553466796875,
+      "webbing": 0,
+      "withers": 0.4564208984375
+    },
+    "topology_hash": "sha256:647a23fe546fc6432bdca30ad3f6b8e2b849d789b81970d13f173373dbe9f73b"
+  },
+  "personality": {
+    "affection": 0.350006103515625,
+    "boldness": 0.397979736328125,
+    "calm": 0.4551544189453125,
+    "curiosity": 0.4388275146484375,
+    "energy": 0.4897003173828125,
+    "sociability": 0.439788818359375
+  },
+  "provenance": {
+    "created_by": "ontogen-cli 0.1.0",
+    "operations": [
+      "generate:seed=42",
+      "event:ev-0001"
+    ]
+  },
+  "rig": {
+    "bones": [
+      {
+        "id": "root",
+        "parent": null,
+        "role": "root"
+      },
+      {
+        "id": "torso/pelvis",
+        "parent": "root",
+        "role": "root"
+      },
+      {
+        "id": "torso/spine1",
+        "parent": "torso/pelvis",
+        "role": "spine"
+      },
+      {
+        "id": "torso/spine2",
+        "parent": "torso/spine1",
+        "role": "spine"
+      },
+      {
+        "id": "torso/spine3",
+        "parent": "torso/spine2",
+        "role": "spine"
+      },
+      {
+        "id": "torso/chest",
+        "parent": "torso/spine3",
+        "role": "spine"
+      },
+      {
+        "id": "neck/0",
+        "parent": "torso/chest",
+        "role": "neck"
+      },
+      {
+        "id": "neck/1",
+        "parent": "neck/0",
+        "role": "neck"
+      },
+      {
+        "id": "head/skull",
+        "parent": "neck/1",
+        "role": "head"
+      },
+      {
+        "id": "head/muzzle",
+        "parent": "head/skull",
+        "role": "jaw"
+      },
+      {
+        "id": "jaw/jaw",
+        "parent": "head/skull",
+        "role": "jaw"
+      },
+      {
+        "id": "eye.left/eye",
+        "parent": "head/skull",
+        "role": "eye"
+      },
+      {
+        "id": "eye.right/eye",
+        "parent": "head/skull",
+        "role": "eye"
+      },
+      {
+        "id": "lid.upper.left/lid",
+        "parent": "head/skull",
+        "role": "eyelid"
+      },
+      {
+        "id": "lid.upper.right/lid",
+        "parent": "head/skull",
+        "role": "eyelid"
+      },
+      {
+        "id": "lid.lower.left/lid",
+        "parent": "head/skull",
+        "role": "eyelid"
+      },
+      {
+        "id": "lid.lower.right/lid",
+        "parent": "head/skull",
+        "role": "eyelid"
+      },
+      {
+        "id": "brow.left/brow",
+        "parent": "head/skull",
+        "role": "brow"
+      },
+      {
+        "id": "brow.right/brow",
+        "parent": "head/skull",
+        "role": "brow"
+      },
+      {
+        "id": "ear.left/base",
+        "parent": "head/skull",
+        "role": "ear"
+      },
+      {
+        "id": "ear.left/tip",
+        "parent": "ear.left/base",
+        "role": "ear"
+      },
+      {
+        "id": "ear.right/base",
+        "parent": "head/skull",
+        "role": "ear"
+      },
+      {
+        "id": "ear.right/tip",
+        "parent": "ear.right/base",
+        "role": "ear"
+      },
+      {
+        "id": "leg.front.left/upper",
+        "parent": "torso/chest",
+        "role": "shoulder"
+      },
+      {
+        "id": "leg.front.left/lower",
+        "parent": "leg.front.left/upper",
+        "role": "elbow"
+      },
+      {
+        "id": "leg.front.left/foot",
+        "parent": "leg.front.left/lower",
+        "role": "wrist"
+      },
+      {
+        "id": "leg.front.right/upper",
+        "parent": "torso/chest",
+        "role": "shoulder"
+      },
+      {
+        "id": "leg.front.right/lower",
+        "parent": "leg.front.right/upper",
+        "role": "elbow"
+      },
+      {
+        "id": "leg.front.right/foot",
+        "parent": "leg.front.right/lower",
+        "role": "wrist"
+      },
+      {
+        "id": "leg.hind.left/upper",
+        "parent": "torso/pelvis",
+        "role": "hip"
+      },
+      {
+        "id": "leg.hind.left/lower",
+        "parent": "leg.hind.left/upper",
+        "role": "knee"
+      },
+      {
+        "id": "leg.hind.left/foot",
+        "parent": "leg.hind.left/lower",
+        "role": "ankle"
+      },
+      {
+        "id": "leg.hind.right/upper",
+        "parent": "torso/pelvis",
+        "role": "hip"
+      },
+      {
+        "id": "leg.hind.right/lower",
+        "parent": "leg.hind.right/upper",
+        "role": "knee"
+      },
+      {
+        "id": "leg.hind.right/foot",
+        "parent": "leg.hind.right/lower",
+        "role": "ankle"
+      },
+      {
+        "id": "tail/0",
+        "parent": "torso/pelvis",
+        "role": "tail"
+      },
+      {
+        "id": "tail/1",
+        "parent": "tail/0",
+        "role": "tail"
+      },
+      {
+        "id": "tail/2",
+        "parent": "tail/1",
+        "role": "tail"
+      },
+      {
+        "id": "tail/3",
+        "parent": "tail/2",
+        "role": "tail"
+      }
+    ],
+    "topology_hash": "sha256:8565a7e0ec8b699f0f09e2365a702bf04c11c0aaa555df8203fca1e8e8a72c10"
+  },
+  "seed": 42,
+  "species": {
+    "content_hash": "sha256:ee039bd29a7d2fb19fe317745618dc7f10491b79897ad090aa319367b8e12f2f",
+    "id": "quadruped.lurra",
+    "inline": {
+      "animation": {
+        "capabilities": [
+          "stance",
+          "idle",
+          "walk",
+          "trot",
+          "run",
+          "turn",
+          "sit",
+          "rest",
+          "look",
+          "express"
+        ],
+        "locomotion": "quadruped",
+        "params": {
+          "bounce": "0.3 + 0.5 * trait.energy + 0.3 * adapt.spring + 0.15 * adapt.highland",
+          "cadence_scale": "0.9 + 0.25 * trait.energy - 0.08 * adapt.insulation + 0.05 * adapt.cursorial",
+          "ear_twitch": "0.3 + 0.6 * trait.curiosity + 0.3 * cond.alert - 0.3 * adapt.aquatic",
+          "head_bob": "0.4 + 0.3 * trait.curiosity",
+          "posture": "0.3 * trait.boldness + 0.4 * cond.bold - 0.4 * cond.shy - 0.5 * p.sag + 0.35 * adapt.highland - 0.2 * adapt.aquatic",
+          "spine_sway": "0.5 + 0.5 * adapt.aquatic - 0.1 * adapt.highland",
+          "step_height": "0.16 + 0.1 * trait.energy + 0.06 * adapt.spring + 0.06 * adapt.highland - 0.04 * adapt.aquatic",
+          "stride_scale": "1 + 0.2 * adapt.cursorial + 0.1 * adapt.spring + 0.08 * adapt.highland - 0.2 * adapt.aquatic - 0.05 * adapt.insulation",
+          "tail_sway": "0.5 + 0.5 * trait.energy - 0.2 * adapt.highland"
+        }
+      },
+      "archetypes": [
+        {
+          "description": "Round and endearing, a storybook pup: a big round-domed head with a short soft muzzle, huge wide-set eyes and a smile, carried up on a short neck; very large thick pendant ears; a big fluffy ruff; a long low soft barrel on short thick legs with lobed paws and blunt nails; a plume tail curled up over the back.",
+          "designs": {
+            "crest": "ridge",
+            "ear": "pendant",
+            "eyes": "wide",
+            "foot": "paw",
+            "fur": "lobes",
+            "head": "face.round.v2",
+            "horn": "none",
+            "mouth": "smile",
+            "muzzle": "button",
+            "nail": "oval",
+            "nose": "pad",
+            "ruff": "lobes",
+            "stance": "columns",
+            "tail": "plume",
+            "tail_carriage": "curled",
+            "toes": "lobed"
+          },
+          "face": {
+            "bridge.flatness": 0.1999969482421875,
+            "brow.arch": 0.600006103515625,
+            "brow.inner_height": 1.220001220703125,
+            "brow.left.spot_size": 0.05999755859375,
+            "brow.outer_height": 1.1199951171875,
+            "brow.prominence": 0.25,
+            "brow.right.spot_size": 0.05999755859375,
+            "canthus.inner.height": -0.4499969482421875,
+            "canthus.inner.reach": -0.149993896484375,
+            "canthus.inner.sharpness": 0.3000030517578125,
+            "canthus.outer.height": -0.3000030517578125,
+            "canthus.outer.reach": 0.3000030517578125,
+            "canthus.outer.sharpness": 0.3000030517578125,
+            "cheek.fullness": 0.3800048828125,
+            "cheek.left.spot_size": 0.1699981689453125,
+            "cheek.right.spot_size": 0,
+            "cheek.softness": 0.6999969482421875,
+            "chin.prominence": 0.100006103515625,
+            "ear.base.arch": 0.5,
+            "ear.base.burr": 0.8000030517578125,
+            "ear.base.lift": 0.3000030517578125,
+            "ear.fur.feathering": 0.5,
+            "ear.fur.length": 0.25,
+            "ear.leather.cup": 0.4499969482421875,
+            "ear.leather.facing": 6.5,
+            "ear.leather.fullness": 0.3000030517578125,
+            "ear.leather.hang": 6.5,
+            "ear.leather.swing": 18,
+            "ear.leather.taper": 0.82000732421875,
+            "ear.leather.widest_at": 0.660003662109375,
+            "ear.rim.roundness": 0.6999969482421875,
+            "ear.root.angle": 46,
+            "ear.root.fold_angle": 0.5,
+            "ear.root.fold_radius": 0.25,
+            "ear.root.width": 0.3000030517578125,
+            "ear.thickness": 0.25,
+            "ear.tip.shape": 0.100006103515625,
+            "ear.width": 0.9799957275390625,
+            "eye.depth": 0.4199981689453125,
+            "eye.forward": 0.850006103515625,
+            "eye.spacing": 0.5200042724609375,
+            "eye.tilt": 4,
+            "forehead.fullness": 0.6999969482421875,
+            "forehead.height": 0.5,
+            "forehead.slope": 15,
+            "forehead.spot_height": 0.3000030517578125,
+            "forehead.spot_side": 0.5,
+            "forehead.spot_size": 0.1999969482421875,
+            "highlight.primary.clock": 10,
+            "highlight.primary.radius": 0.4499969482421875,
+            "highlight.primary.sharpness": 0.8000030517578125,
+            "highlight.primary.size": 0.279998779296875,
+            "highlight.secondary.clock": 4,
+            "highlight.secondary.radius": 0.5500030517578125,
+            "highlight.secondary.sharpness": 0.8000030517578125,
+            "highlight.secondary.size": 0.1199951171875,
+            "iris.diameter": 0.8800048828125,
+            "iris.gradient": 0.5,
+            "iris.limbus_darkness": 0.5,
+            "iris.limbus_width": 0.1199951171875,
+            "iris.pattern": 0.1999969482421875,
+            "jaw.width": 0.600006103515625,
+            "lid.lower.arc": 0.6999969482421875,
+            "lid.lower.closure": 0,
+            "lid.lower.sag": 0.1199951171875,
+            "lid.lower.thickness": 0.100006103515625,
+            "lid.upper.arc": 0.850006103515625,
+            "lid.upper.closure": 0.1199951171875,
+            "lid.upper.crease_depth": 0.0500030517578125,
+            "lid.upper.crease_height": 0.3000030517578125,
+            "lid.upper.margin_darkness": 0.8000030517578125,
+            "lid.upper.peak": 0.4499969482421875,
+            "lid.upper.thickness": 0.3000030517578125,
+            "lip.lower.fullness": 0.100006103515625,
+            "lip.lower.visible": 0.100006103515625,
+            "lip.upper.fullness": 0.3000030517578125,
+            "lip.upper.overhang": 0.0099945068359375,
+            "mouth.corner.tuck": 0.399993896484375,
+            "mouth.line.corner_lift": 0.100006103515625,
+            "mouth.line.curve": 0.600006103515625,
+            "mouth.line.front_drop": 0.3000030517578125,
+            "mouth.line.width": 0.4600067138671875,
+            "muzzle.bridge_profile": 0,
+            "muzzle.depth_root": 0.279998779296875,
+            "muzzle.depth_tip": 0.2400054931640625,
+            "muzzle.length": 0.3549957275390625,
+            "muzzle.patch_cheek_reach": 0.3000030517578125,
+            "muzzle.patch_reach": 0.5,
+            "muzzle.root_drop": 0.17999267578125,
+            "muzzle.roundness": 0.850006103515625,
+            "muzzle.set_back": 0.100006103515625,
+            "muzzle.width_root": 0.5,
+            "muzzle.width_tip": 0.4199981689453125,
+            "nose.gloss": 0.75,
+            "nose.height": 0.6999969482421875,
+            "nose.protrusion": 0.149993896484375,
+            "nose.roundness": 0.899993896484375,
+            "nose.shape": 0.350006103515625,
+            "nose.width": 0.75,
+            "nostril.angle": 25,
+            "nostril.size": 0.160003662109375,
+            "philtrum.depth": 0.3000030517578125,
+            "philtrum.length": 0.0200042724609375,
+            "pupil.diameter": 0.5200042724609375,
+            "pupil.shape": 0,
+            "ring.colour": 0.149993896484375,
+            "ring.width": 0.5,
+            "sclera.visible": 0.0500030517578125,
+            "skull.crown_peak": 0.600006103515625,
+            "skull.dome": 0.9499969482421875,
+            "skull.height": 1.1199951171875,
+            "skull.temple_width": 0.9199981689453125,
+            "socket.rim": 0.149993896484375,
+            "socket.shadow": 0.100006103515625,
+            "stop.depth": 0.17999267578125,
+            "stop.softness": 0.600006103515625,
+            "temple.hollow": 0.100006103515625,
+            "throat.fullness": 0.100006103515625,
+            "whisker_pad.forward": 0.6399993896484375,
+            "whisker_pad.fullness": 0.4199981689453125,
+            "zygomatic.prominence": 0.25
+          },
+          "forms": {
+            "cannon_front": {
+              "plane": 0.0500030517578125,
+              "skirt": 0.600006103515625,
+              "width": 1.1999969482421875
+            },
+            "cannon_hind": {
+              "plane": 0.0500030517578125,
+              "skirt": 0.600006103515625,
+              "width": 1.279998779296875
+            },
+            "chest": {
+              "bottom": 0.9799957275390625,
+              "plane": 0.1199951171875,
+              "round_bottom": 2,
+              "round_top": 2.1999969482421875,
+              "taper_bottom": 0.82000732421875,
+              "width": 0.9600067138671875
+            },
+            "forearm": {
+              "plane": 0.05999755859375,
+              "width": 1.1199951171875
+            },
+            "haunch": {
+              "plane": 0.149993896484375,
+              "round_bottom": 2.100006103515625,
+              "round_top": 2.1999969482421875,
+              "taper_bottom": 0.899993896484375,
+              "top": 1.0500030517578125,
+              "width": 1.100006103515625
+            },
+            "neck": {
+              "bottom": 1,
+              "plane": 0.0500030517578125,
+              "round_bottom": 2,
+              "round_top": 2.100006103515625,
+              "top": 0.75,
+              "width": 0.779998779296875
+            },
+            "neck_base": {
+              "top": 0.5500030517578125
+            },
+            "ribcage": {
+              "bottom": 1,
+              "plane": 0.1199951171875,
+              "round_bottom": 2,
+              "round_top": 2.100006103515625,
+              "taper_bottom": 0.8800048828125,
+              "width": 1
+            },
+            "rump": {
+              "plane": 0.100006103515625,
+              "round_bottom": 2.100006103515625,
+              "round_top": 2.100006103515625,
+              "width": 1.0800018310546875
+            },
+            "shank": {
+              "plane": 0.05999755859375,
+              "width": 1.220001220703125
+            },
+            "tail": {
+              "at": 0.5,
+              "depth": 1.600006103515625,
+              "width": 1.600006103515625
+            },
+            "tail_root": {
+              "depth": 1.3000030517578125,
+              "width": 1.3000030517578125
+            },
+            "tail_tip": {
+              "depth": 1.5,
+              "width": 1.5
+            },
+            "thigh": {
+              "plane": 0.05999755859375,
+              "round_bottom": 2.100006103515625,
+              "round_top": 2.100006103515625,
+              "width": 1.1999969482421875
+            },
+            "upper_arm": {
+              "plane": 0.05999755859375,
+              "round_bottom": 2.100006103515625,
+              "round_top": 2.100006103515625,
+              "width": 1.100006103515625
+            },
+            "waist": {
+              "bottom": 1,
+              "plane": 0.0800018310546875,
+              "round_bottom": 2.100006103515625,
+              "round_top": 2.1999969482421875,
+              "width": 1.05999755859375
+            },
+            "withers": {
+              "plane": 0.1199951171875,
+              "round_top": 2.1999969482421875,
+              "taper_top": 0.8000030517578125,
+              "top": 0.9499969482421875
+            }
+          },
+          "gesture": [
+            [
+              0,
+              0
+            ],
+            [
+              0.9499969482421875,
+              0
+            ],
+            [
+              1,
+              0.6999969482421875
+            ],
+            [
+              1.350006103515625,
+              0.720001220703125
+            ]
+          ],
+          "id": "soft",
+          "motif": "ears",
+          "palettes": [
+            "ginger",
+            "ginger_pale",
+            "ginger_deep"
+          ],
+          "targets": {
+            "chest_mass": {
+              "band": 0,
+              "value": 1
+            },
+            "ear_head": {
+              "band": 0.0800018310546875,
+              "trait": "ear_size",
+              "value": 0.850006103515625
+            },
+            "eye_head": {
+              "band": 0.0200042724609375,
+              "trait": "eye_size",
+              "value": 0.4799957275390625
+            },
+            "family.clearance_depth": {
+              "band": 1.100006103515625,
+              "value": 1.5
+            },
+            "family.head_height": {
+              "band": 0.5500030517578125,
+              "value": 1.149993896484375
+            },
+            "family.head_trunk": {
+              "band": 0.30999755859375,
+              "value": 0.4499969482421875
+            },
+            "family.leg_clearance": {
+              "band": 0.279998779296875,
+              "value": 0.600006103515625
+            },
+            "family.neck_pitch": {
+              "band": 45,
+              "value": 10
+            },
+            "family.nose_pitch": {
+              "band": 30,
+              "value": -15
+            },
+            "family.trunk_depth": {
+              "band": 0.1399993896484375,
+              "value": 0.600006103515625
+            },
+            "haunch_mass": {
+              "band": 0.0399932861328125,
+              "value": 0.899993896484375
+            },
+            "head_mass": {
+              "band": 0.0149993896484375,
+              "trait": "head_size",
+              "value": 0.100006103515625
+            },
+            "heads_tall": {
+              "band": -0.149993896484375,
+              "trait": "head_size",
+              "value": 3
+            },
+            "hind_fore": {
+              "band": 0.029998779296875,
+              "value": 1
+            },
+            "horn_head": {
+              "band": 0.100006103515625,
+              "trait": "horn_potential",
+              "value": 0.4499969482421875
+            },
+            "juvenile.eye_size": {
+              "band": 0,
+              "value": 0.1999969482421875
+            },
+            "juvenile.heads_tall": {
+              "band": 0,
+              "value": -0.1999969482421875
+            },
+            "juvenile.leg_clearance": {
+              "band": 0,
+              "value": -0.100006103515625
+            },
+            "juvenile.muzzle_length": {
+              "band": 0,
+              "value": -0.25
+            },
+            "juvenile.trunk_depth": {
+              "band": 0,
+              "value": 0.0399932861328125
+            },
+            "leg_clearance": {
+              "band": 0.0500030517578125,
+              "trait": "leg_length",
+              "value": 0.5500030517578125
+            },
+            "neck_taper": {
+              "band": 0,
+              "value": 0.4900054931640625
+            },
+            "neck_trunk": {
+              "band": 0.0399932861328125,
+              "trait": "neck_length",
+              "value": 0.4199981689453125
+            },
+            "tail_body": {
+              "band": 0.0800018310546875,
+              "trait": "tail_length",
+              "value": 0.6999969482421875
+            },
+            "trunk_depth": {
+              "band": 0.011993408203125,
+              "trait": "girth",
+              "value": 0.475006103515625
+            }
+          }
+        },
+        {
+          "description": "Keen and athletic: a deep chest tapering to a tucked waist, clear shoulder and haunch masses, long legs with strong upper limbs tapering to fine lower limbs, a neck carried forward and up with the head level, long sweeping horns.",
+          "designs": {
+            "crest": "sail",
+            "ear": "blade",
+            "foot": "paw",
+            "horn": "sweep",
+            "muzzle": "long",
+            "tail": "whip"
+          },
+          "forms": {
+            "cannon_front": {
+              "plane": 0.5,
+              "width": 0.850006103515625
+            },
+            "cannon_hind": {
+              "plane": 0.5,
+              "width": 0.850006103515625
+            },
+            "chest": {
+              "bottom": 1.279998779296875,
+              "plane": 0.600006103515625,
+              "round_bottom": 1.5,
+              "round_top": 2.8000030517578125,
+              "taper_bottom": 0.4199981689453125,
+              "width": 1
+            },
+            "forearm": {
+              "plane": 0.5,
+              "width": 0.850006103515625
+            },
+            "haunch": {
+              "plane": 0.5,
+              "round_bottom": 2.5,
+              "round_top": 2.8000030517578125,
+              "taper_top": 0.6999969482421875,
+              "width": 1.0500030517578125
+            },
+            "neck": {
+              "plane": 0.3000030517578125,
+              "round_top": 2.600006103515625,
+              "width": 0.899993896484375
+            },
+            "ribcage": {
+              "bottom": 1.1199951171875,
+              "plane": 0.4499969482421875,
+              "round_bottom": 1.899993896484375,
+              "round_top": 2.6999969482421875,
+              "taper_bottom": 0.600006103515625,
+              "width": 0.9799957275390625
+            },
+            "rump": {
+              "plane": 0.25,
+              "round_bottom": 2.399993896484375,
+              "round_top": 2.399993896484375,
+              "width": 0.9499969482421875
+            },
+            "shank": {
+              "plane": 0.5,
+              "width": 0.850006103515625
+            },
+            "tail": {
+              "width": 0.899993896484375
+            },
+            "tail_root": {
+              "width": 0.899993896484375
+            },
+            "tail_tip": {
+              "width": 0.899993896484375
+            },
+            "thigh": {
+              "plane": 0.4499969482421875,
+              "round_bottom": 2.8000030517578125,
+              "round_top": 2.8000030517578125,
+              "width": 0.9499969482421875
+            },
+            "upper_arm": {
+              "plane": 0.4499969482421875,
+              "round_bottom": 2.8000030517578125,
+              "round_top": 2.8000030517578125,
+              "width": 0.899993896484375
+            },
+            "waist": {
+              "bottom": 0.6999969482421875,
+              "plane": 0.4499969482421875,
+              "round_bottom": 2.399993896484375,
+              "round_top": 2.8000030517578125,
+              "taper_bottom": 0.8000030517578125,
+              "top": 0.9199981689453125,
+              "width": 0.850006103515625
+            },
+            "withers": {
+              "plane": 0.5500030517578125,
+              "round_top": 3,
+              "taper_top": 0.5,
+              "top": 1.149993896484375
+            }
+          },
+          "gesture": [
+            [
+              0,
+              0
+            ],
+            [
+              0.75,
+              0
+            ],
+            [
+              1.100006103515625,
+              0.5
+            ],
+            [
+              1.649993896484375,
+              0.5500030517578125
+            ]
+          ],
+          "id": "keen",
+          "motif": "horns",
+          "palettes": [
+            "slate",
+            "frost",
+            "plum"
+          ],
+          "targets": {
+            "chest_mass": {
+              "band": 0,
+              "value": 1
+            },
+            "ear_head": {
+              "band": 0.1199951171875,
+              "trait": "ear_size",
+              "value": 0.850006103515625
+            },
+            "family.clearance_depth": {
+              "band": 1.100006103515625,
+              "value": 1.5
+            },
+            "family.head_height": {
+              "band": 0.5500030517578125,
+              "value": 1.149993896484375
+            },
+            "family.head_trunk": {
+              "band": 0.30999755859375,
+              "value": 0.4499969482421875
+            },
+            "family.leg_clearance": {
+              "band": 0.279998779296875,
+              "value": 0.600006103515625
+            },
+            "family.neck_pitch": {
+              "band": 45,
+              "value": 10
+            },
+            "family.nose_pitch": {
+              "band": 30,
+              "value": -15
+            },
+            "family.trunk_depth": {
+              "band": 0.1399993896484375,
+              "value": 0.600006103515625
+            },
+            "haunch_mass": {
+              "band": 0.0399932861328125,
+              "value": 0.8600006103515625
+            },
+            "head_mass": {
+              "band": 0.0200042724609375,
+              "trait": "head_size",
+              "value": 0.1300048828125
+            },
+            "heads_tall": {
+              "band": -0.25,
+              "trait": "head_size",
+              "value": 2.6999969482421875
+            },
+            "hind_fore": {
+              "band": 0.029998779296875,
+              "value": 0.9600067138671875
+            },
+            "horn_head": {
+              "band": 0.149993896484375,
+              "trait": "horn_potential",
+              "value": 0.899993896484375
+            },
+            "juvenile.eye_size": {
+              "band": 0,
+              "value": 0.1999969482421875
+            },
+            "juvenile.heads_tall": {
+              "band": 0,
+              "value": -0.1999969482421875
+            },
+            "juvenile.leg_clearance": {
+              "band": 0,
+              "value": -0.100006103515625
+            },
+            "juvenile.muzzle_length": {
+              "band": 0,
+              "value": -0.25
+            },
+            "juvenile.trunk_depth": {
+              "band": 0,
+              "value": 0.0399932861328125
+            },
+            "leg_clearance": {
+              "band": 0.0500030517578125,
+              "trait": "leg_length",
+              "value": 0.5200042724609375
+            },
+            "limb_girth": {
+              "band": 0.029998779296875,
+              "value": 0.5
+            },
+            "limb_muscle": {
+              "band": 0,
+              "value": 0.649993896484375
+            },
+            "neck_trunk": {
+              "band": 0.0500030517578125,
+              "trait": "neck_length",
+              "value": 0.399993896484375
+            },
+            "tail_body": {
+              "band": 0.149993896484375,
+              "trait": "tail_length",
+              "value": 0.850006103515625
+            },
+            "trunk_depth": {
+              "band": 0.0399932861328125,
+              "trait": "girth",
+              "value": 0.6199951171875
+            }
+          }
+        },
+        {
+          "description": "Sturdy and grounded: a compact forward-leaning wedge, deep chest, head carried low, a heavy ruff.",
+          "designs": {
+            "crest": "comb",
+            "ear": "leaf",
+            "foot": "paw",
+            "horn": "spiral",
+            "muzzle": "wedge",
+            "tail": "club"
+          },
+          "forms": {
+            "cannon_front": {
+              "plane": 0.3000030517578125,
+              "width": 1.1999969482421875
+            },
+            "cannon_hind": {
+              "plane": 0.3000030517578125,
+              "width": 1.149993896484375
+            },
+            "chest": {
+              "bottom": 1.149993896484375,
+              "plane": 0.649993896484375,
+              "round_bottom": 1.899993896484375,
+              "round_top": 3.1999969482421875,
+              "taper_bottom": 0.600006103515625,
+              "taper_top": 0.850006103515625,
+              "width": 1.1399993896484375
+            },
+            "forearm": {
+              "plane": 0.350006103515625,
+              "width": 1.1999969482421875
+            },
+            "haunch": {
+              "plane": 0.5,
+              "round_bottom": 2.8000030517578125,
+              "round_top": 3,
+              "width": 1.149993896484375
+            },
+            "neck": {
+              "plane": 0.350006103515625,
+              "round_top": 3,
+              "top": 1.0800018310546875,
+              "width": 1.1999969482421875
+            },
+            "ribcage": {
+              "bottom": 1.0500030517578125,
+              "plane": 0.600006103515625,
+              "round_bottom": 3,
+              "round_top": 3.1999969482421875,
+              "taper_bottom": 0.8000030517578125,
+              "width": 1.1199951171875
+            },
+            "rump": {
+              "plane": 0.3000030517578125,
+              "round_bottom": 2.600006103515625,
+              "round_top": 2.8000030517578125,
+              "width": 1.0800018310546875
+            },
+            "shank": {
+              "plane": 0.350006103515625,
+              "width": 1.149993896484375
+            },
+            "tail": {
+              "width": 1.100006103515625
+            },
+            "tail_root": {
+              "width": 1.1999969482421875
+            },
+            "tail_tip": {
+              "width": 1
+            },
+            "thigh": {
+              "plane": 0.3000030517578125,
+              "round_bottom": 3,
+              "round_top": 3,
+              "width": 1.25
+            },
+            "upper_arm": {
+              "plane": 0.3000030517578125,
+              "round_bottom": 3,
+              "round_top": 3,
+              "width": 1.25
+            },
+            "waist": {
+              "bottom": 0.9499969482421875,
+              "plane": 0.399993896484375,
+              "round_bottom": 2.8000030517578125,
+              "round_top": 3,
+              "width": 1
+            },
+            "withers": {
+              "plane": 0.5,
+              "round_top": 3,
+              "taper_top": 0.75,
+              "top": 1.100006103515625,
+              "width": 1.0500030517578125
+            }
+          },
+          "gesture": [
+            [
+              0,
+              0.1199951171875
+            ],
+            [
+              0.5,
+              0.1999969482421875
+            ],
+            [
+              1,
+              0.2400054931640625
+            ],
+            [
+              1.399993896484375,
+              0.17999267578125
+            ]
+          ],
+          "id": "sturdy",
+          "motif": "ruff",
+          "palettes": [
+            "moss",
+            "sage",
+            "cocoa"
+          ],
+          "targets": {
+            "chest_mass": {
+              "band": 0,
+              "value": 1
+            },
+            "ear_head": {
+              "band": 0.100006103515625,
+              "trait": "ear_size",
+              "value": 0.600006103515625
+            },
+            "family.clearance_depth": {
+              "band": 1.100006103515625,
+              "value": 1.5
+            },
+            "family.head_height": {
+              "band": 0.5500030517578125,
+              "value": 1.149993896484375
+            },
+            "family.head_trunk": {
+              "band": 0.30999755859375,
+              "value": 0.4499969482421875
+            },
+            "family.leg_clearance": {
+              "band": 0.279998779296875,
+              "value": 0.600006103515625
+            },
+            "family.neck_pitch": {
+              "band": 45,
+              "value": 10
+            },
+            "family.nose_pitch": {
+              "band": 30,
+              "value": -15
+            },
+            "family.trunk_depth": {
+              "band": 0.1399993896484375,
+              "value": 0.600006103515625
+            },
+            "haunch_mass": {
+              "band": 0.0399932861328125,
+              "value": 0.899993896484375
+            },
+            "head_mass": {
+              "band": 0.029998779296875,
+              "trait": "head_size",
+              "value": 0.1300048828125
+            },
+            "heads_tall": {
+              "band": -0.1999969482421875,
+              "trait": "head_size",
+              "value": 2.6999969482421875
+            },
+            "hind_fore": {
+              "band": 0.029998779296875,
+              "value": 0.9799957275390625
+            },
+            "horn_head": {
+              "band": 0.149993896484375,
+              "trait": "horn_potential",
+              "value": 0.6999969482421875
+            },
+            "juvenile.eye_size": {
+              "band": 0,
+              "value": 0.1999969482421875
+            },
+            "juvenile.heads_tall": {
+              "band": 0,
+              "value": -0.1999969482421875
+            },
+            "juvenile.leg_clearance": {
+              "band": 0,
+              "value": -0.100006103515625
+            },
+            "juvenile.muzzle_length": {
+              "band": 0,
+              "value": -0.25
+            },
+            "juvenile.trunk_depth": {
+              "band": 0,
+              "value": 0.0399932861328125
+            },
+            "leg_clearance": {
+              "band": 0.029998779296875,
+              "trait": "leg_length",
+              "value": 0.4600067138671875
+            },
+            "neck_trunk": {
+              "band": 0.0500030517578125,
+              "trait": "neck_length",
+              "value": 0.3000030517578125
+            },
+            "tail_body": {
+              "band": 0.100006103515625,
+              "trait": "tail_length",
+              "value": 0.5
+            },
+            "trunk_depth": {
+              "band": 0.0399932861328125,
+              "trait": "girth",
+              "value": 0.6399993896484375
+            }
+          }
+        },
+        {
+          "description": "Lithe and flowing: a long line from a forward-reaching neck, head carried level, to a long plumed tail, lyre horns.",
+          "designs": {
+            "crest": "sail",
+            "ear": "lop",
+            "foot": "paw",
+            "horn": "lyre",
+            "muzzle": "long",
+            "tail": "plume"
+          },
+          "forms": {
+            "cannon_front": {
+              "plane": 0.25,
+              "width": 0.8000030517578125
+            },
+            "cannon_hind": {
+              "plane": 0.25,
+              "width": 0.8000030517578125
+            },
+            "chest": {
+              "bottom": 1.1199951171875,
+              "plane": 0.3000030517578125,
+              "round_bottom": 1.8000030517578125,
+              "round_top": 2.399993896484375,
+              "taper_bottom": 0.5500030517578125,
+              "width": 0.9199981689453125
+            },
+            "forearm": {
+              "plane": 0.3000030517578125,
+              "width": 0.8000030517578125
+            },
+            "haunch": {
+              "plane": 0.25,
+              "round_bottom": 2.3000030517578125,
+              "round_top": 2.399993896484375,
+              "width": 0.9499969482421875
+            },
+            "neck": {
+              "plane": 0.1999969482421875,
+              "round_top": 2.1999969482421875,
+              "width": 0.8800048828125
+            },
+            "ribcage": {
+              "plane": 0.25,
+              "round_bottom": 2,
+              "round_top": 2.399993896484375,
+              "taper_bottom": 0.6999969482421875,
+              "width": 0.9199981689453125
+            },
+            "rump": {
+              "plane": 0.149993896484375,
+              "round_bottom": 2.3000030517578125,
+              "round_top": 2.3000030517578125,
+              "width": 0.9499969482421875
+            },
+            "shank": {
+              "plane": 0.3000030517578125,
+              "width": 0.8000030517578125
+            },
+            "tail": {
+              "width": 1
+            },
+            "tail_root": {
+              "width": 0.899993896484375
+            },
+            "tail_tip": {
+              "width": 0.899993896484375
+            },
+            "thigh": {
+              "plane": 0.25,
+              "width": 0.8800048828125
+            },
+            "upper_arm": {
+              "plane": 0.25,
+              "width": 0.850006103515625
+            },
+            "waist": {
+              "bottom": 0.8800048828125,
+              "plane": 0.1999969482421875,
+              "round_top": 2.399993896484375,
+              "top": 0.9799957275390625,
+              "width": 0.8800048828125
+            },
+            "withers": {
+              "plane": 0.3000030517578125,
+              "round_top": 2.5,
+              "taper_top": 0.649993896484375,
+              "top": 1,
+              "width": 0.850006103515625
+            }
+          },
+          "gesture": [
+            [
+              0,
+              0
+            ],
+            [
+              0.8000030517578125,
+              0
+            ],
+            [
+              1.1999969482421875,
+              0.3000030517578125
+            ],
+            [
+              1.75,
+              0.279998779296875
+            ]
+          ],
+          "id": "lithe",
+          "motif": "tail_plume",
+          "palettes": [
+            "plum",
+            "frost",
+            "russet"
+          ],
+          "targets": {
+            "chest_mass": {
+              "band": 0,
+              "value": 1
+            },
+            "ear_head": {
+              "band": 0.100006103515625,
+              "trait": "ear_size",
+              "value": 0.75
+            },
+            "family.clearance_depth": {
+              "band": 1.100006103515625,
+              "value": 1.5
+            },
+            "family.head_height": {
+              "band": 0.5500030517578125,
+              "value": 1.149993896484375
+            },
+            "family.head_trunk": {
+              "band": 0.30999755859375,
+              "value": 0.4499969482421875
+            },
+            "family.leg_clearance": {
+              "band": 0.279998779296875,
+              "value": 0.600006103515625
+            },
+            "family.neck_pitch": {
+              "band": 45,
+              "value": 10
+            },
+            "family.nose_pitch": {
+              "band": 30,
+              "value": -15
+            },
+            "family.trunk_depth": {
+              "band": 0.1399993896484375,
+              "value": 0.600006103515625
+            },
+            "haunch_mass": {
+              "band": 0.0399932861328125,
+              "value": 0.839996337890625
+            },
+            "head_mass": {
+              "band": 0.0200042724609375,
+              "trait": "head_size",
+              "value": 0.1300048828125
+            },
+            "heads_tall": {
+              "band": -0.25,
+              "trait": "head_size",
+              "value": 2.600006103515625
+            },
+            "hind_fore": {
+              "band": 0.029998779296875,
+              "value": 1.0200042724609375
+            },
+            "horn_head": {
+              "band": 0.149993896484375,
+              "trait": "horn_potential",
+              "value": 0.899993896484375
+            },
+            "juvenile.eye_size": {
+              "band": 0,
+              "value": 0.1999969482421875
+            },
+            "juvenile.heads_tall": {
+              "band": 0,
+              "value": -0.1999969482421875
+            },
+            "juvenile.leg_clearance": {
+              "band": 0,
+              "value": -0.100006103515625
+            },
+            "juvenile.muzzle_length": {
+              "band": 0,
+              "value": -0.25
+            },
+            "juvenile.trunk_depth": {
+              "band": 0,
+              "value": 0.0399932861328125
+            },
+            "leg_clearance": {
+              "band": 0.0500030517578125,
+              "trait": "leg_length",
+              "value": 0.5399932861328125
+            },
+            "neck_trunk": {
+              "band": 0.05999755859375,
+              "trait": "neck_length",
+              "value": 0.4199981689453125
+            },
+            "tail_body": {
+              "band": 0.149993896484375,
+              "trait": "tail_length",
+              "value": 1
+            },
+            "trunk_depth": {
+              "band": 0.0399932861328125,
+              "trait": "girth",
+              "value": 0.55999755859375
+            }
+          }
+        }
+      ],
+      "body_plan": {
+        "structures": [
+          {
+            "id": "torso",
+            "kind": "torso",
+            "params": {
+              "arch": "0.04 - 0.05 * p.sag + 0.02 * adapt.cursorial",
+              "belly_depth": "p.belly_depth",
+              "belly_width": "p.belly_width",
+              "chest_depth": "p.chest_depth",
+              "chest_width": "p.chest_width",
+              "croup": "p.croup",
+              "fat": "p.fat",
+              "hip_depth": "p.hip_depth",
+              "hip_width": "p.hip_width",
+              "keel": "p.keel",
+              "length": "p.body_length",
+              "muscle": "p.muscle",
+              "rib_spring": "p.rib_spring",
+              "sag": "p.sag",
+              "segments": "5",
+              "tuck": "p.tuck",
+              "withers": "p.withers"
+            },
+            "role": "core",
+            "symmetry": "none"
+          },
+          {
+            "anchor": "neck",
+            "id": "neck",
+            "kind": "neck",
+            "params": {
+              "crest": "sat(0.15 + 0.5 * p.mature * p.muscle + 0.3 * shape.heft)",
+              "depth": "p.neck_width * 1.15",
+              "fusion": "p.neck_fusion",
+              "length": "p.neck_length",
+              "mane": "p.mane",
+              "muscle": "p.muscle",
+              "pitch": "58 + 12 * trait.boldness + 10 * cond.bold - 22 * p.sag + 12 * p.alert - 30 * adapt.aquatic",
+              "ruff": "p.ruff",
+              "segments": "2",
+              "width": "p.neck_width"
+            },
+            "parent": "torso",
+            "role": "core.neck",
+            "symmetry": "none"
+          },
+          {
+            "anchor": "head",
+            "id": "head",
+            "kind": "head",
+            "params": {
+              "brow": "0.3 + 0.4 * shape.angular",
+              "cheek": "0.4 + 0.4 * p.coat + 0.2 * p.fat",
+              "cranium": "0.35 + 0.4 * (1 - growth) + 0.2 * shape.round",
+              "ear_set": "sat(0.9 * adapt.aquatic)",
+              "eye_forward": "0.45 + 0.15 * shape.round - 0.1 * shape.taper",
+              "eye_size": "p.eye_size",
+              "eye_spacing": "0.4 + 0.2 * shape.round",
+              "height": "p.head_length * 0.82",
+              "length": "p.head_length",
+              "muzzle_drop": "5",
+              "muzzle_height": "p.head_length * 0.54",
+              "muzzle_length": "p.muzzle_length",
+              "muzzle_width": "p.head_length * (0.5 + 0.08 * shape.heft)",
+              "nose": "0.45 + 0.2 * shape.round",
+              "nostril_rise": "sat(1.1 * adapt.aquatic)",
+              "pitch": "-6 - 10 * p.sag + 5 * p.alert",
+              "stop": "0.3 + 0.3 * shape.angular + 0.2 * (1 - growth)",
+              "tufts": "sat(1.4 * p.coat - 0.4) * (1 - adapt.aquatic)",
+              "width": "p.head_length * (0.82 + 0.08 * shape.round)",
+              "zygomatic": "0.25 + 0.5 * shape.angular + 0.2 * p.muscle"
+            },
+            "parent": "neck",
+            "role": "core.head",
+            "symmetry": "none"
+          },
+          {
+            "anchor": "jaw",
+            "id": "jaw",
+            "kind": "jaw",
+            "params": {
+              "chin": "0.35 + 0.3 * shape.angular",
+              "depth": "0.45 + 0.15 * shape.heft",
+              "jowl": "sat(0.15 + 0.3 * p.fat + 0.25 * shape.heft)",
+              "masseter": "sat(0.3 + 0.5 * p.muscle)",
+              "width": "0.8 + 0.1 * shape.round"
+            },
+            "parent": "head",
+            "role": "face.jaw",
+            "symmetry": "none"
+          },
+          {
+            "anchor": "eye",
+            "id": "eye",
+            "kind": "eye",
+            "params": {
+              "iris": "0.62 + 0.06 * shape.round",
+              "pupil": "0.28 + 0.06 * shape.round"
+            },
+            "parent": "head",
+            "role": "face.eye",
+            "symmetry": "pair"
+          },
+          {
+            "anchor": "eye",
+            "id": "lid.upper",
+            "kind": "eyelid",
+            "params": {
+              "closure": "0.6 + 0.06 * shape.angular - 0.08 * p.alert",
+              "coverage": "125",
+              "lower": "0"
+            },
+            "parent": "head",
+            "role": "face.lid.upper",
+            "symmetry": "pair"
+          },
+          {
+            "anchor": "eye",
+            "id": "lid.lower",
+            "kind": "eyelid",
+            "params": {
+              "closure": "0.38",
+              "coverage": "90",
+              "lower": "1"
+            },
+            "parent": "head",
+            "role": "face.lid.lower",
+            "symmetry": "pair"
+          },
+          {
+            "anchor": "brow",
+            "id": "brow",
+            "kind": "brow",
+            "params": {
+              "arch": "0.4 + 0.3 * shape.flow",
+              "strength": "0.35 + 0.4 * shape.angular"
+            },
+            "parent": "head",
+            "role": "face.brow",
+            "symmetry": "pair"
+          },
+          {
+            "anchor": "ear",
+            "id": "ear",
+            "kind": "ear",
+            "params": {
+              "cup": "0.6 - 0.4 * adapt.aquatic",
+              "droop": "p.ear_droop",
+              "length": "p.ear_length",
+              "point": "sat(0.5 - 0.3 * adapt.insulation + 0.15 * adapt.heat)",
+              "splay": "45 + 40 * p.ear_droop - 15 * adapt.aquatic + 25 * feature.horns * sat(p.horn_length / (0.12 * p.size))",
+              "thickness": "p.size * 0.022 * p.fluff",
+              "tilt": "12 + 30 * adapt.aquatic - 8 * p.alert",
+              "tuft": "sat(1.6 * (shape.taper - 0.55) + 0.8 * (shape.angular - 0.5)) * (1 - adapt.aquatic)",
+              "width": "p.ear_length * (0.46 + 0.1 * shape.round)"
+            },
+            "parent": "head",
+            "role": "sensory.ear",
+            "symmetry": "pair"
+          },
+          {
+            "anchor": "horn",
+            "id": "horn",
+            "kind": "horn",
+            "params": {
+              "base_width": "p.horn_girth",
+              "curve": "p.horn_curve",
+              "length": "p.horn_length",
+              "ridges": "0.2 + 0.4 * adapt.highland",
+              "splay": "14 + 8 * shape.flow",
+              "tilt": "15",
+              "twist": "0.4 * shape.flow"
+            },
+            "parent": "head",
+            "requires_feature": "horns",
+            "role": "ornament.horn",
+            "symmetry": "pair"
+          },
+          {
+            "anchor": "crown",
+            "id": "crest",
+            "kind": "fin",
+            "params": {
+              "height": "p.crest_height",
+              "length": "p.head_length * 0.7",
+              "rake": "0.3 + 0.5 * shape.flow",
+              "thickness": "p.size * 0.02"
+            },
+            "parent": "head",
+            "requires_feature": "crest",
+            "role": "ornament.crest",
+            "symmetry": "none"
+          },
+          {
+            "anchor": "shoulder",
+            "id": "leg.front",
+            "kind": "limb",
+            "params": {
+              "claw_length": "p.claw_length",
+              "dewclaw": "p.dewclaw",
+              "digits": "p.digits",
+              "feather": "sat(1.6 * p.coat - 0.7) * (1 - adapt.aquatic)",
+              "foot_form": "p.foot_form",
+              "foot_length": "p.leg_length * 0.16",
+              "foot_width": "p.foot_size",
+              "lower_length": "p.leg_length * 0.4",
+              "lower_width": "p.leg_width * 0.82",
+              "muscle": "p.fore_muscle",
+              "splay": "3",
+              "upper_length": "p.leg_length * 0.44",
+              "upper_width": "p.leg_width * 1.3",
+              "webbing": "p.webbing"
+            },
+            "parent": "torso",
+            "role": "locomotion.front",
+            "symmetry": "pair"
+          },
+          {
+            "anchor": "hip",
+            "id": "leg.hind",
+            "kind": "limb",
+            "params": {
+              "claw_length": "p.claw_length * 0.8",
+              "dewclaw": "p.dewclaw",
+              "digits": "p.digits",
+              "feather": "sat(1.6 * p.coat - 0.7) * (1 - adapt.aquatic)",
+              "foot_form": "p.foot_form",
+              "foot_length": "p.hind_leg_length * 0.2",
+              "foot_width": "p.foot_size * 0.94",
+              "lower_length": "p.hind_leg_length * 0.38",
+              "lower_width": "p.leg_width * 0.8",
+              "muscle": "p.hind_muscle",
+              "splay": "4",
+              "upper_length": "p.hind_leg_length * 0.42",
+              "upper_width": "p.leg_width * 1.5",
+              "webbing": "p.webbing"
+            },
+            "parent": "torso",
+            "role": "locomotion.hind",
+            "symmetry": "pair"
+          },
+          {
+            "anchor": "tail",
+            "id": "tail",
+            "kind": "tail",
+            "params": {
+              "base_width": "p.tail_width",
+              "curl": "-9 + 9 * adapt.aquatic",
+              "droop": "38 - 30 * cond.bold + 20 * p.sag - 12 * p.alert - 25 * adapt.aquatic",
+              "flatten": "p.tail_flatten * 0.6",
+              "fluke": "p.fluke",
+              "length": "p.tail_length",
+              "plume": "sat(0.7 * shape.flow + 0.5 * p.coat - 0.45) * (1 - adapt.aquatic)",
+              "root": "sat(0.4 + 0.6 * adapt.aquatic + 0.2 * p.muscle)",
+              "segments": "4",
+              "tip_width": "p.tail_width * (0.35 + 0.3 * adapt.aquatic)",
+              "tuft": "0.3 * p.coat"
+            },
+            "parent": "torso",
+            "role": "appendage.tail",
+            "symmetry": "none"
+          },
+          {
+            "anchor": "back",
+            "id": "fin.dorsal",
+            "kind": "fin",
+            "params": {
+              "height": "p.fin_height",
+              "length": "p.body_length * 0.5",
+              "rake": "0.5 + 0.4 * shape.flow",
+              "thickness": "p.size * 0.02"
+            },
+            "parent": "torso",
+            "requires_feature": "dorsal_fin",
+            "role": "appendage.fin",
+            "symmetry": "none"
+          }
+        ]
+      },
+      "correlations": [
+        {
+          "from": "leg_length",
+          "strength": 0.5500030517578125,
+          "to": "neck_length"
+        },
+        {
+          "from": "body_size",
+          "strength": -0.350006103515625,
+          "to": "head_size"
+        },
+        {
+          "from": "muzzle_length",
+          "strength": 0.1999969482421875,
+          "to": "ear_size"
+        },
+        {
+          "from": "girth",
+          "strength": 0.3000030517578125,
+          "to": "tail_bush"
+        },
+        {
+          "from": "girth",
+          "strength": 0.25,
+          "to": "muscularity"
+        },
+        {
+          "from": "leg_length",
+          "strength": -0.1999969482421875,
+          "to": "foot_size"
+        }
+      ],
+      "description": "A small stylized quadruped with a deep keeled chest, expressive ears and face, a tapering tail and, in some individuals, horns. Its shape language runs from soft and round to keen, sturdy or lithe. It grows from a big-headed, big-pawed infant into a muscled adult, and adapts as a whole organism: to water (a streamlined fused neck, blubber, short limbs, webbed paddles, a fluked tail, a dorsal fin, small sealed ears and high nostrils), to cold (compact extremities, a heavy ruff and coat), to high rocky ground (long powerful hind limbs, a deep chest, cloven hooves with dewclaws, heavier horns and neck, an alert upright carriage), to running, digging and heat.",
+      "family": "quadruped",
+      "features": [
+        {
+          "condition": "growth - 0.15",
+          "description": "The infant is weaned; muscle starts to develop.",
+          "id": "weaning",
+          "milestone": true,
+          "min_stage": "juvenile",
+          "rare": false
+        },
+        {
+          "condition": "growth - 0.55",
+          "description": "Secondary characteristics appear: mane, full horns, crest of the neck.",
+          "id": "puberty",
+          "milestone": true,
+          "min_stage": "adolescent",
+          "rare": false
+        },
+        {
+          "condition": "growth - 0.9",
+          "description": "Full adult proportions.",
+          "id": "maturity",
+          "milestone": true,
+          "min_stage": "adult",
+          "rare": false
+        },
+        {
+          "condition": "elder - 0.05",
+          "description": "Ageing: greying, sagging back and ears.",
+          "id": "senescence",
+          "milestone": true,
+          "min_stage": "elder",
+          "rare": false
+        },
+        {
+          "condition": "trait.horn_potential - 0.35",
+          "description": "Horn buds erupt in adolescence when the inherited potential is high enough.",
+          "id": "horns",
+          "milestone": false,
+          "min_stage": "adolescent",
+          "rare": false
+        },
+        {
+          "condition": "adapt.aquatic - 0.55",
+          "description": "A low dorsal fin rises once aquatic adaptation is well established.",
+          "id": "dorsal_fin",
+          "milestone": false,
+          "rare": false
+        },
+        {
+          "description": "A dormant crown crest that only a rare developmental event awakens.",
+          "id": "crest",
+          "milestone": false,
+          "min_stage": "juvenile",
+          "rare": true
+        }
+      ],
+      "growth": {
+        "curve": "ease_out",
+        "elder_span": 1200,
+        "elder_tick": 2400,
+        "maturity_tick": 1000,
+        "nutrition_recovery": 0.0099945068359375,
+        "nutrition_weight": 0.600006103515625
+      },
+      "id": "quadruped.lurra",
+      "integrity": [
+        {
+          "expr": "p.leg_length - 0.22 * p.chest_depth",
+          "id": "legs_clear_barrel",
+          "message": "Front legs must be long enough to hold the chest off the ground.",
+          "structures": [
+            "leg.front",
+            "torso"
+          ]
+        },
+        {
+          "expr": "p.neck_width * 1.9 - p.head_length * 0.5",
+          "id": "head_fits_neck",
+          "message": "The neck is too thin to carry the head.",
+          "structures": [
+            "neck",
+            "head"
+          ]
+        },
+        {
+          "expr": "p.head_length * 2.6 - p.ear_length",
+          "id": "ears_not_dominant",
+          "message": "Ears may not be longer than 2.6 head lengths.",
+          "structures": [
+            "ear",
+            "head"
+          ]
+        },
+        {
+          "expr": "p.body_length - 0.85 * p.chest_width",
+          "id": "barrel_longer_than_wide",
+          "message": "The barrel must be longer than it is wide.",
+          "structures": [
+            "torso"
+          ]
+        }
+      ],
+      "life_stages": [
+        {
+          "from_tick": 0,
+          "id": "infant",
+          "sensitivity": 1.5
+        },
+        {
+          "from_tick": 150,
+          "id": "juvenile",
+          "sensitivity": 1.3000030517578125
+        },
+        {
+          "from_tick": 400,
+          "id": "adolescent",
+          "sensitivity": 1
+        },
+        {
+          "from_tick": 800,
+          "id": "adult",
+          "sensitivity": 0.5500030517578125
+        },
+        {
+          "from_tick": 2400,
+          "id": "elder",
+          "sensitivity": 0.25
+        }
+      ],
+      "material": {
+        "coat": "p.coat",
+        "countershade": 0.75,
+        "greying": "sat(0.8 * elder)",
+        "markings": [
+          {
+            "chance": "0.85",
+            "color": "belly",
+            "excludes": [],
+            "program": "belly",
+            "strength": "0.5 + 0.3 * trait.marking_intensity"
+          },
+          {
+            "chance": "0.25 + 0.4 * trait.marking_intensity",
+            "color": "accent",
+            "excludes": [
+              "blaze"
+            ],
+            "program": "mask",
+            "strength": "0.4 + 0.5 * trait.marking_intensity"
+          },
+          {
+            "chance": "0.25",
+            "color": "belly",
+            "excludes": [
+              "mask"
+            ],
+            "program": "blaze",
+            "strength": "0.6 + 0.3 * trait.marking_intensity"
+          },
+          {
+            "chance": "0.35 + 0.2 * trait.marking_intensity",
+            "color": "belly",
+            "excludes": [
+              "points"
+            ],
+            "program": "socks",
+            "strength": "0.5 + 0.4 * trait.marking_intensity"
+          },
+          {
+            "chance": "0.2 + 0.2 * adapt.insulation",
+            "color": "accent",
+            "excludes": [
+              "socks"
+            ],
+            "program": "points",
+            "strength": "0.5 + 0.3 * adapt.insulation"
+          },
+          {
+            "chance": "0.2 + 0.4 * trait.marking_intensity",
+            "color": "accent",
+            "excludes": [
+              "saddle"
+            ],
+            "program": "dorsal_stripe",
+            "strength": "0.4 + 0.5 * trait.marking_intensity"
+          },
+          {
+            "chance": "0.2 + 0.2 * trait.marking_intensity",
+            "color": "accent",
+            "excludes": [
+              "dorsal_stripe"
+            ],
+            "program": "saddle",
+            "strength": "0.5 + 0.4 * trait.marking_intensity"
+          },
+          {
+            "chance": "0.15 + 0.5 * trait.marking_intensity",
+            "color": "accent",
+            "excludes": [],
+            "program": "tail_rings",
+            "strength": "0.5 + 0.4 * trait.marking_intensity"
+          },
+          {
+            "chance": "0.1 + 0.3 * trait.marking_intensity - 0.1 * adapt.aquatic",
+            "color": "accent",
+            "excludes": [
+              "brindle"
+            ],
+            "program": "rosettes",
+            "strength": "0.4 + 0.5 * trait.marking_intensity"
+          },
+          {
+            "chance": "0.1 + 0.15 * trait.marking_intensity",
+            "color": "accent",
+            "excludes": [
+              "rosettes"
+            ],
+            "program": "brindle",
+            "strength": "0.3 + 0.3 * trait.marking_intensity"
+          }
+        ],
+        "palettes": [
+          {
+            "accent": {
+              "from": "#5a2c1a",
+              "to": "#7a4024"
+            },
+            "base": {
+              "from": "#b0623a",
+              "to": "#d08a4e"
+            },
+            "belly": {
+              "from": "#f0dcc0",
+              "to": "#fff1dc"
+            },
+            "eye": {
+              "from": "#20140c",
+              "to": "#3a2410"
+            },
+            "feature": {
+              "from": "#3c2e2a",
+              "to": "#6a5a50"
+            },
+            "id": "russet",
+            "weight": 3
+          },
+          {
+            "accent": {
+              "from": "#28303c",
+              "to": "#3c4858"
+            },
+            "base": {
+              "from": "#5c6c80",
+              "to": "#8494a8"
+            },
+            "belly": {
+              "from": "#d8e0e8",
+              "to": "#f2f4f6"
+            },
+            "eye": {
+              "from": "#101820",
+              "to": "#203040"
+            },
+            "feature": {
+              "from": "#d8ccb4",
+              "to": "#efe6d2"
+            },
+            "id": "slate",
+            "weight": 2
+          },
+          {
+            "accent": {
+              "from": "#806040",
+              "to": "#a07c54"
+            },
+            "base": {
+              "from": "#c8a878",
+              "to": "#e2c898"
+            },
+            "belly": {
+              "from": "#f6ecd8",
+              "to": "#fffaf0"
+            },
+            "eye": {
+              "from": "#201810",
+              "to": "#40301c"
+            },
+            "feature": {
+              "from": "#4a3c30",
+              "to": "#705c48"
+            },
+            "id": "sand",
+            "weight": 2
+          },
+          {
+            "accent": {
+              "from": "#2c3c24",
+              "to": "#465a34"
+            },
+            "base": {
+              "from": "#5e7a4c",
+              "to": "#86a064"
+            },
+            "belly": {
+              "from": "#e0e8c8",
+              "to": "#f4f6e0"
+            },
+            "eye": {
+              "from": "#181c10",
+              "to": "#303818"
+            },
+            "feature": {
+              "from": "#c8b890",
+              "to": "#e8dcb8"
+            },
+            "id": "moss",
+            "weight": 1
+          },
+          {
+            "accent": {
+              "from": "#2a3a52",
+              "to": "#3e5272"
+            },
+            "base": {
+              "from": "#5f7896",
+              "to": "#88a3c2"
+            },
+            "belly": {
+              "from": "#e2e9f2",
+              "to": "#f6f9fc"
+            },
+            "eye": {
+              "from": "#2f8fa8",
+              "to": "#5fc0d0"
+            },
+            "feature": {
+              "from": "#d9d2c3",
+              "to": "#efe9dc"
+            },
+            "id": "frost",
+            "weight": 2
+          },
+          {
+            "accent": {
+              "from": "#34452a",
+              "to": "#4c6038"
+            },
+            "base": {
+              "from": "#6f8a5a",
+              "to": "#93ad78"
+            },
+            "belly": {
+              "from": "#e8eed8",
+              "to": "#f7f9ee"
+            },
+            "eye": {
+              "from": "#b88a28",
+              "to": "#dcb048"
+            },
+            "feature": {
+              "from": "#5a4a36",
+              "to": "#7a6650"
+            },
+            "id": "sage",
+            "weight": 2
+          },
+          {
+            "accent": {
+              "from": "#3e3044",
+              "to": "#56465e"
+            },
+            "base": {
+              "from": "#76687c",
+              "to": "#9a8ca0"
+            },
+            "belly": {
+              "from": "#e9e2ec",
+              "to": "#f8f4f9"
+            },
+            "eye": {
+              "from": "#8a3e5c",
+              "to": "#b85e7e"
+            },
+            "feature": {
+              "from": "#e2d6c2",
+              "to": "#f2eadb"
+            },
+            "id": "plum",
+            "weight": 2
+          },
+          {
+            "accent": {
+              "from": "#2c1a12",
+              "to": "#40281c"
+            },
+            "base": {
+              "from": "#5a3a28",
+              "to": "#7a5038"
+            },
+            "belly": {
+              "from": "#f2e4cc",
+              "to": "#fff6e4"
+            },
+            "eye": {
+              "from": "#3c7a3a",
+              "to": "#5ea25a"
+            },
+            "feature": {
+              "from": "#e8d8b8",
+              "to": "#f8eedc"
+            },
+            "id": "cocoa",
+            "weight": 2
+          },
+          {
+            "accent": {
+              "from": "#a44218",
+              "to": "#aa3c05"
+            },
+            "base": {
+              "from": "#d5680f",
+              "to": "#e1731a"
+            },
+            "belly": {
+              "from": "#eed9bc",
+              "to": "#f2dec3"
+            },
+            "eye": {
+              "from": "#c8881a",
+              "to": "#cc8c1c"
+            },
+            "feature": {
+              "from": "#683321",
+              "to": "#6c3623"
+            },
+            "id": "ginger",
+            "weight": 6
+          },
+          {
+            "accent": {
+              "from": "#b04c20",
+              "to": "#b85428"
+            },
+            "base": {
+              "from": "#e08238",
+              "to": "#e88b44"
+            },
+            "belly": {
+              "from": "#f4e6d0",
+              "to": "#f9edda"
+            },
+            "eye": {
+              "from": "#d09424",
+              "to": "#d49828"
+            },
+            "feature": {
+              "from": "#6c3a26",
+              "to": "#704028"
+            },
+            "id": "ginger_pale",
+            "weight": 2
+          },
+          {
+            "accent": {
+              "from": "#8c3410",
+              "to": "#943a0c"
+            },
+            "base": {
+              "from": "#c25a0c",
+              "to": "#ca6210"
+            },
+            "belly": {
+              "from": "#e6cfae",
+              "to": "#eadab6"
+            },
+            "eye": {
+              "from": "#b87812",
+              "to": "#bc7c16"
+            },
+            "feature": {
+              "from": "#5c2c1c",
+              "to": "#643020"
+            },
+            "id": "ginger_deep",
+            "weight": 2
+          }
+        ],
+        "patterns": [
+          {
+            "contrast": [
+              0,
+              0
+            ],
+            "kind": "none",
+            "regions": [],
+            "scale": [
+              0.0500030517578125,
+              0.0500030517578125
+            ],
+            "weight": 1
+          },
+          {
+            "contrast": [
+              0.4499969482421875,
+              0.850006103515625
+            ],
+            "kind": "spots",
+            "regions": [
+              "torso",
+              "limb",
+              "neck"
+            ],
+            "scale": [
+              0.035003662109375,
+              0.07000732421875
+            ],
+            "weight": 2
+          },
+          {
+            "contrast": [
+              0.4499969482421875,
+              0.850006103515625
+            ],
+            "kind": "stripes",
+            "regions": [
+              "torso",
+              "tail",
+              "limb"
+            ],
+            "scale": [
+              0.0399932861328125,
+              0.0800018310546875
+            ],
+            "weight": 2
+          },
+          {
+            "contrast": [
+              0.5,
+              0.8000030517578125
+            ],
+            "kind": "patches",
+            "regions": [],
+            "scale": [
+              0.100006103515625,
+              0.17999267578125
+            ],
+            "weight": 1
+          }
+        ],
+        "regions": [
+          {
+            "color": "feature",
+            "from_t": 0,
+            "roughness": 0.350006103515625,
+            "select": "horn",
+            "strength": 1
+          },
+          {
+            "color": "accent",
+            "from_t": 0.5500030517578125,
+            "select": "ear",
+            "strength": 0.6999969482421875
+          },
+          {
+            "color": "accent",
+            "from_t": 0.6999969482421875,
+            "select": "tail",
+            "strength": 0.8000030517578125
+          },
+          {
+            "color": "accent",
+            "from_t": 0.779998779296875,
+            "select": "limb",
+            "strength": 0.600006103515625
+          },
+          {
+            "color": "accent",
+            "from_t": 0,
+            "roughness": 0.399993896484375,
+            "select": "fin",
+            "strength": 0.600006103515625
+          }
+        ],
+        "roughness": 0.82000732421875,
+        "sheen": "sat(0.7 * adapt.aquatic)",
+        "surface": "fur"
+      },
+      "name": "Lurra",
+      "personality": {
+        "affection": "0.35 + 0.35 * social.bonding + 0.25 * social.handled - 0.3 * social.isolation",
+        "boldness": "0.15 + 0.6 * trait.boldness + 0.3 * cond.bold - 0.35 * cond.shy + 0.15 * adapt.highland + 0.1 * social.play - 0.2 * social.conflict",
+        "calm": "0.6 - 0.3 * trait.energy + 0.2 * elder + 0.15 * social.handled - 0.25 * social.conflict + 0.1 * adapt.insulation + 0.1 * adapt.aquatic",
+        "curiosity": "0.2 + 0.6 * trait.curiosity + 0.1 * skill.foraging + 0.1 * social.play - 0.15 * elder",
+        "energy": "0.2 + 0.6 * trait.energy + 0.15 * adapt.cursorial + 0.1 * adapt.spring - 0.2 * elder - 0.1 * adapt.insulation + 0.1 * (nutrition - 1)",
+        "sociability": "0.4 + 0.3 * social.bonding + 0.2 * social.play - 0.3 * social.isolation + 0.1 * trait.curiosity"
+      },
+      "phenotype": [
+        {
+          "description": "Overall scale factor.",
+          "expr": "lerp(0.42, 1, growth) * (0.85 + 0.3 * trait.body_size) * (1 + 0.07 * adapt.nourishment)",
+          "id": "size",
+          "max": 1.399993896484375,
+          "min": 0.25,
+          "unit": ""
+        },
+        {
+          "description": "Expression of secondary characteristics, gated by puberty.",
+          "expr": "sat(0.5 * feature.puberty + 0.5 * smoothstep(0.55, 1, growth))",
+          "id": "mature",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Coat thickness.",
+          "expr": "sat(0.2 + 0.4 * trait.coat_thickness + 0.65 * adapt.insulation - 0.35 * adapt.heat - 0.45 * adapt.aquatic + 0.12 * adapt.highland)",
+          "id": "coat",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Silhouette inflation from the coat.",
+          "expr": "1 + 0.2 * p.coat",
+          "id": "fluff",
+          "max": 1.25,
+          "min": 1,
+          "unit": ""
+        },
+        {
+          "description": "Body fat: baby fat, blubber, winter fat.",
+          "expr": "sat(0.22 + 0.15 * trait.girth + 0.2 * adapt.nourishment + 0.45 * adapt.insulation + 0.55 * adapt.aquatic - 0.3 * adapt.cursorial - 0.2 * adapt.heat - 0.15 * adapt.highland + 0.18 * (1 - growth) + 0.1 * elder)",
+          "id": "fat",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Muscularity; develops late, after weaning.",
+          "expr": "sat(0.15 + 0.15 * smoothstep(0.3, 1, growth) + 0.4 * trait.muscularity * smoothstep(0.25, 1, growth) + 0.15 * feature.weaning + 0.2 * adapt.cursorial + 0.25 * adapt.highland + 0.15 * adapt.spring + 0.15 * adapt.forelimb - 0.2 * elder)",
+          "id": "muscle",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Hip-to-shoulder spine length.",
+          "expr": "p.size * (0.33 + 0.2 * trait.body_length) * (1 + 0.12 * adapt.aquatic - 0.04 * adapt.insulation)",
+          "id": "body_length",
+          "max": 1.100006103515625,
+          "min": 0.1199951171875,
+          "unit": "m"
+        },
+        {
+          "description": "Barrel diameter before the coat.",
+          "expr": "p.size * (0.2 + 0.085 * trait.girth) * (1 - 0.1 * adapt.cursorial) * (1 + 0.12 * adapt.nourishment) * (1 + 0.06 * p.fat)",
+          "id": "girth",
+          "max": 0.5,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.girth * (1 + 0.12 * adapt.forelimb) * (0.95 + 0.1 * p.muscle) * p.fluff",
+          "id": "chest_width",
+          "max": 0.600006103515625,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "Full depth of the keeled chest.",
+          "expr": "p.girth * (1.2 + 0.14 * adapt.highland + 0.08 * adapt.cursorial) * p.fluff",
+          "id": "chest_depth",
+          "max": 0.6999969482421875,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.girth * (0.94 + 0.12 * p.fat) * p.fluff",
+          "id": "belly_width",
+          "max": 0.600006103515625,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.girth * (0.98 + 0.12 * p.fat - 0.16 * adapt.cursorial - 0.08 * adapt.highland) * p.fluff",
+          "id": "belly_depth",
+          "max": 0.6999969482421875,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.girth * (0.9 + 0.1 * adapt.spring + 0.06 * adapt.highland) * p.fluff",
+          "id": "hip_width",
+          "max": 0.600006103515625,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.girth * (1.0 + 0.06 * adapt.spring) * p.fluff",
+          "id": "hip_depth",
+          "max": 0.6999969482421875,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "Abdominal tuck behind the ribs.",
+          "expr": "sat(0.25 + 0.45 * adapt.cursorial + 0.2 * adapt.highland - 0.4 * p.fat)",
+          "id": "tuck",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Prominence of the sternum keel.",
+          "expr": "sat(0.35 + 0.4 * adapt.highland + 0.25 * adapt.cursorial + 0.2 * adapt.forelimb - 0.3 * adapt.aquatic)",
+          "id": "keel",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "sat(0.35 + 0.3 * adapt.forelimb + 0.2 * adapt.highland + 0.15 * p.muscle - 0.3 * adapt.aquatic - 0.2 * (1 - growth))",
+          "id": "withers",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "sat(0.35 + 0.35 * adapt.spring + 0.25 * adapt.highland - 0.2 * adapt.aquatic)",
+          "id": "croup",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "sat(0.45 + 0.3 * adapt.highland + 0.2 * p.fat)",
+          "id": "rib_spring",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Front leg length, shoulder to ground. Limbs grow on their own, slower curve.",
+          "expr": "p.size * (0.36 + 0.3 * trait.leg_length) * lerp(0.8, 1, growth) * (1 + 0.14 * adapt.cursorial + 0.04 * adapt.highland + 0.04 * adapt.heat - 0.2 * adapt.aquatic - 0.07 * adapt.insulation)",
+          "id": "leg_length",
+          "max": 0.899993896484375,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.leg_length * (1.04 + 0.08 * adapt.spring + 0.09 * adapt.highland)",
+          "id": "hind_leg_length",
+          "max": 1.100006103515625,
+          "min": 0.0500030517578125,
+          "unit": "m"
+        },
+        {
+          "description": "Juveniles have proportionally sturdy legs.",
+          "expr": "p.size * (0.072 + 0.024 * trait.girth) * lerp(1.22, 1, growth) * (1 + 0.1 * p.coat) * (1 + 0.12 * p.muscle)",
+          "id": "leg_width",
+          "max": 0.1999969482421875,
+          "min": 0.0149993896484375,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "sat(0.25 + 0.5 * p.muscle + 0.45 * adapt.forelimb)",
+          "id": "fore_muscle",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "sat(0.3 + 0.5 * p.muscle + 0.4 * adapt.spring + 0.25 * adapt.highland)",
+          "id": "hind_muscle",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Paw breadth; big paws on the young.",
+          "expr": "p.leg_width * (1.25 + 0.3 * trait.foot_size) * lerp(1.3, 1, growth) * (1 + 0.15 * adapt.forelimb + 0.12 * adapt.aquatic - 0.1 * adapt.cursorial)",
+          "id": "foot_size",
+          "max": 0.3000030517578125,
+          "min": 0.0149993896484375,
+          "unit": "m"
+        },
+        {
+          "description": "Progress from padded paw to cloven hoof.",
+          "expr": "smoothstep(0.25, 0.75, adapt.highland)",
+          "id": "hoof",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "0 padded paw, 1 cloven hoof, 2 webbed paddle.",
+          "expr": "max(p.hoof, 2 * step(0.15, adapt.aquatic))",
+          "id": "foot_form",
+          "max": 2,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Webbing between the toes from swimming.",
+          "expr": "sat(1.25 * adapt.aquatic - 0.1)",
+          "id": "webbing",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "4 + step(0.3, adapt.aquatic)",
+          "id": "digits",
+          "max": 5,
+          "min": 2,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "sat(0.2 + 0.8 * adapt.highland)",
+          "id": "dewclaw",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "clamp(0.45 + 0.25 * growth + 0.9 * adapt.forelimb - 0.3 * adapt.cursorial - 0.3 * adapt.aquatic, 0, 2)",
+          "id": "claw_length",
+          "max": 2,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "p.size * (0.12 + 0.17 * trait.neck_length) * lerp(0.8, 1, growth) * (1 - 0.4 * adapt.aquatic + 0.1 * adapt.highland)",
+          "id": "neck_length",
+          "max": 0.5,
+          "min": 0.0200042724609375,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.girth * (0.64 + 0.1 * adapt.highland + 0.06 * p.muscle) * p.fluff",
+          "id": "neck_width",
+          "max": 0.399993896484375,
+          "min": 0.0200042724609375,
+          "unit": "m"
+        },
+        {
+          "description": "Streamlined neck-trunk line.",
+          "expr": "sat(0.9 * adapt.aquatic)",
+          "id": "neck_fusion",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "sat(trait.mane_potential * p.mature * (0.6 + 0.6 * p.coat) + 0.3 * adapt.insulation * p.mature - 0.5 * adapt.aquatic)",
+          "id": "mane",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "sat(0.1 + 0.85 * adapt.insulation + 0.25 * p.mane + 0.5 * adapt.highland - 0.4 * adapt.aquatic)",
+          "id": "ruff",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Cranium length; the head grows on a fast early curve, so the young have proportionally large heads.",
+          "expr": "p.size * (0.18 + 0.08 * trait.head_size) * lerp(1.5, 1, sqrt(growth))",
+          "id": "head_length",
+          "max": 0.5,
+          "min": 0.0399932861328125,
+          "unit": "m"
+        },
+        {
+          "description": "The muzzle grows last.",
+          "expr": "p.head_length * (0.22 + 0.34 * trait.muzzle_length) * lerp(0.45, 1, growth * growth) * (1 + 0.08 * adapt.cursorial + 0.06 * adapt.heat - 0.12 * adapt.insulation)",
+          "id": "muzzle_length",
+          "max": 0.399993896484375,
+          "min": 0.0099945068359375,
+          "unit": "m"
+        },
+        {
+          "description": "Eyes are nearly full size at birth.",
+          "expr": "p.head_length * lerp(0.36, 0.27, sqrt(growth)) * (0.9 + 0.2 * trait.eye_size)",
+          "id": "eye_size",
+          "max": 0.089996337890625,
+          "min": 0.0050048828125,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.size * (0.085 + 0.17 * trait.ear_size) * lerp(1.25, 1, growth) * (1 - 0.3 * adapt.insulation + 0.25 * adapt.heat - 0.45 * adapt.aquatic)",
+          "id": "ear_length",
+          "max": 0.5,
+          "min": 0.0200042724609375,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "sat(trait.ear_droop + 0.25 * elder - 0.15 * cond.alert - 0.3 * adapt.highland - 0.5 * adapt.aquatic)",
+          "id": "ear_droop",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "",
+          "expr": "p.size * (0.14 + 0.36 * trait.tail_length) * lerp(0.7, 1, growth) * (1 + 0.2 * adapt.aquatic - 0.25 * adapt.insulation - 0.35 * adapt.highland + 0.08 * adapt.heat)",
+          "id": "tail_length",
+          "max": 1.1999969482421875,
+          "min": 0.029998779296875,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.size * (0.065 + 0.06 * trait.tail_bush) * (1 + 0.5 * p.coat) * (1 + 0.5 * adapt.aquatic)",
+          "id": "tail_width",
+          "max": 0.3000030517578125,
+          "min": 0.011993408203125,
+          "unit": "m"
+        },
+        {
+          "description": "Paddle-like flattening of the tail.",
+          "expr": "sat(0.9 * adapt.aquatic)",
+          "id": "tail_flatten",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Vertical fins along the rear of the tail.",
+          "expr": "sat(1.2 * adapt.aquatic - 0.2)",
+          "id": "fluke",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Actual horn length: potential expressed through maturity and puberty.",
+          "expr": "max(0.012 * feature.horns, p.size * 0.3 * trait.horn_potential * sat((growth - 0.5) * 2.2) * (1 + 0.25 * elder) * (0.7 + 0.3 * feature.puberty) * (1 + 0.3 * adapt.highland))",
+          "id": "horn_length",
+          "max": 0.600006103515625,
+          "min": 0,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "20 + 70 * trait.horn_curve",
+          "id": "horn_curve",
+          "max": 110,
+          "min": 0,
+          "unit": "deg"
+        },
+        {
+          "description": "",
+          "expr": "p.size * 0.036 * (1 + 0.3 * adapt.highland) + p.horn_length * 0.07",
+          "id": "horn_girth",
+          "max": 0.1199951171875,
+          "min": 0.0050048828125,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.body_length * 0.22 * sat((adapt.aquatic - 0.4) * 2.5)",
+          "id": "fin_height",
+          "max": 0.399993896484375,
+          "min": 0.0149993896484375,
+          "unit": "m"
+        },
+        {
+          "description": "",
+          "expr": "p.size * 0.09 * (0.6 + 0.4 * p.mature)",
+          "id": "crest_height",
+          "max": 0.1999969482421875,
+          "min": 0.0099945068359375,
+          "unit": "m"
+        },
+        {
+          "description": "Age-related lowering of head and spine.",
+          "expr": "sat(0.6 * elder)",
+          "id": "sag",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Upright, alert carriage.",
+          "expr": "sat(0.3 * trait.boldness + 0.3 * cond.alert + 0.35 * adapt.highland - 0.2 * cond.shy)",
+          "id": "alert",
+          "max": 1,
+          "min": 0,
+          "unit": ""
+        },
+        {
+          "description": "Shift of the archetype's leg clearance: water lowers the body, uplands and running raise it.",
+          "expr": "-0.14 * adapt.aquatic + 0.08 * adapt.highland + 0.03 * adapt.cursorial - 0.03 * (1 - growth)",
+          "id": "design.leg_clearance",
+          "max": 0.1999969482421875,
+          "min": -0.3000030517578125,
+          "unit": ""
+        },
+        {
+          "description": "Shift of the chest depth over trunk length.",
+          "expr": "-0.06 * adapt.aquatic + 0.06 * adapt.highland + 0.04 * adapt.cursorial",
+          "id": "design.trunk_depth",
+          "max": 0.1999969482421875,
+          "min": -0.1999969482421875,
+          "unit": ""
+        },
+        {
+          "description": "Shift of hind over fore limb length.",
+          "expr": "0.1 * adapt.highland + 0.06 * adapt.spring",
+          "id": "design.hind_fore",
+          "max": 0.3000030517578125,
+          "min": -0.1999969482421875,
+          "unit": ""
+        },
+        {
+          "description": "The young are fewer heads tall: bigger heads.",
+          "expr": "-0.7 * (1 - sqrt(growth))",
+          "id": "design.heads_tall",
+          "max": 0.5,
+          "min": -1.1999969482421875,
+          "unit": ""
+        },
+        {
+          "description": "Shift of neck over trunk length.",
+          "expr": "-0.2 * adapt.aquatic + 0.04 * adapt.highland",
+          "id": "design.neck_trunk",
+          "max": 0.1999969482421875,
+          "min": -0.3000030517578125,
+          "unit": ""
+        },
+        {
+          "description": "Shift of tail over trunk length.",
+          "expr": "0.15 * adapt.aquatic - 0.25 * adapt.highland - 0.15 * adapt.insulation + 0.1 * adapt.heat",
+          "id": "design.tail_body",
+          "max": 0.399993896484375,
+          "min": -0.5,
+          "unit": ""
+        },
+        {
+          "description": "Shift of ear over head length.",
+          "expr": "-0.35 * adapt.aquatic - 0.25 * adapt.insulation + 0.2 * adapt.heat",
+          "id": "design.ear_head",
+          "max": 0.399993896484375,
+          "min": -0.600006103515625,
+          "unit": ""
+        },
+        {
+          "description": "Shift of the haunch volume against the chest.",
+          "expr": "0.08 * adapt.spring + 0.05 * adapt.highland",
+          "id": "design.haunch_mass",
+          "max": 0.3000030517578125,
+          "min": -0.1999969482421875,
+          "unit": ""
+        },
+        {
+          "description": "Shift of horn over head length: the highland stock grows longer horns.",
+          "expr": "0.3 * adapt.highland",
+          "id": "design.horn_head",
+          "max": 0.5,
+          "min": 0,
+          "unit": ""
+        }
+      ],
+      "responses": [
+        {
+          "decay": 0.0200042724609375,
+          "description": "Sustained cold thickens the coat and ruff, lays down fat and shortens the ears, tail and muzzle.",
+          "event": "environment",
+          "id": "cold_coat",
+          "inertia": 0.0050048828125,
+          "key": "cold",
+          "rate": 0.0030059814453125,
+          "regression": 0.0001983642578125,
+          "saturation": 1,
+          "sensitivity": "trait.cold_response",
+          "target": "insulation",
+          "threshold": 4
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Sustained heat thins the coat, leans the body and lengthens the ears and tail.",
+          "event": "environment",
+          "id": "heat_coat",
+          "inertia": 0.0050048828125,
+          "key": "heat",
+          "rate": 0.00250244140625,
+          "regression": 0.0001983642578125,
+          "saturation": 1,
+          "target": "heat",
+          "threshold": 4
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Sun exposure darkens the coat.",
+          "event": "environment",
+          "id": "sun_pigment",
+          "inertia": 0.0050048828125,
+          "key": "sun",
+          "rate": 0.0019989013671875,
+          "regression": 0.00030517578125,
+          "saturation": 1,
+          "target": "pigment",
+          "threshold": 4
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Extensive swimming streamlines the body, fuses the neck line, lays down blubber, shortens the limbs into webbed paddles, thickens and flukes the tail, seals the ears and eventually raises a dorsal fin.",
+          "event": "activity",
+          "id": "swim_body",
+          "inertia": 0.003997802734375,
+          "key": "swimming",
+          "rate": 0.0030059814453125,
+          "regression": 0,
+          "saturation": 1,
+          "sensitivity": "trait.aquatic_response",
+          "target": "aquatic",
+          "threshold": 5
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Repeated jumping lengthens and thickens the hind limbs and raises the croup.",
+          "event": "activity",
+          "id": "jump_hind",
+          "inertia": 0.003997802734375,
+          "key": "jumping",
+          "rate": 0.0030059814453125,
+          "regression": 0,
+          "saturation": 1,
+          "sensitivity": "trait.athletic_response",
+          "target": "spring",
+          "threshold": 5
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Running lengthens the legs, deepens the chest, tucks the waist and leans the barrel.",
+          "event": "activity",
+          "id": "run_legs",
+          "inertia": 0.003997802734375,
+          "key": "running",
+          "rate": 0.00250244140625,
+          "regression": 0,
+          "saturation": 1,
+          "sensitivity": "trait.athletic_response",
+          "target": "cursorial",
+          "threshold": 5
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Digging thickens the forelimbs, shoulders and claws.",
+          "event": "activity",
+          "id": "dig_fore",
+          "inertia": 0.003997802734375,
+          "key": "digging",
+          "rate": 0.00250244140625,
+          "regression": 0,
+          "saturation": 1,
+          "sensitivity": "trait.athletic_response",
+          "target": "forelimb",
+          "threshold": 5
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Climbing develops the forelimbs like digging does.",
+          "event": "activity",
+          "id": "climb_fore",
+          "inertia": 0.003997802734375,
+          "key": "climbing",
+          "rate": 0.00250244140625,
+          "regression": 0,
+          "saturation": 1,
+          "sensitivity": "trait.athletic_response",
+          "target": "forelimb",
+          "threshold": 5
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Life at altitude deepens the chest and thickens the coat.",
+          "event": "environment",
+          "id": "altitude_highland",
+          "inertia": 0.003997802734375,
+          "key": "altitude",
+          "rate": 0.00250244140625,
+          "regression": 0.0001068115234375,
+          "saturation": 1,
+          "sensitivity": "trait.athletic_response",
+          "target": "highland",
+          "threshold": 4
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Rough rocky ground turns the paws into cloven hooves with gripping dewclaws.",
+          "event": "environment",
+          "id": "rocky_highland",
+          "inertia": 0.003997802734375,
+          "key": "rocky",
+          "rate": 0.0030059814453125,
+          "regression": 0,
+          "saturation": 1,
+          "sensitivity": "trait.athletic_response",
+          "target": "highland",
+          "threshold": 4
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Scrambling up slopes builds the highland body.",
+          "event": "activity",
+          "id": "climb_highland",
+          "inertia": 0.0030059814453125,
+          "key": "climbing",
+          "rate": 0.001495361328125,
+          "regression": 0,
+          "saturation": 1,
+          "sensitivity": "trait.athletic_response",
+          "target": "highland",
+          "threshold": 5
+        },
+        {
+          "decay": 0.0200042724609375,
+          "description": "Leaping between ledges builds the highland body.",
+          "event": "activity",
+          "id": "jump_highland",
+          "inertia": 0.0030059814453125,
+          "key": "jumping",
+          "rate": 0.001495361328125,
+          "regression": 0,
+          "saturation": 1,
+          "sensitivity": "trait.athletic_response",
+          "target": "highland",
+          "threshold": 5
+        }
+      ],
+      "revision": 4,
+      "schema": "ontogen.species/1",
+      "shape_language": {
+        "axes": [
+          "round",
+          "taper",
+          "angular",
+          "heft",
+          "flow"
+        ],
+        "families": [
+          {
+            "id": "soft",
+            "values": {
+              "angular": 0.100006103515625,
+              "flow": 0.4499969482421875,
+              "heft": 0.600006103515625,
+              "round": 0.899993896484375,
+              "taper": 0.3000030517578125
+            },
+            "weight": 3
+          },
+          {
+            "id": "keen",
+            "values": {
+              "angular": 0.850006103515625,
+              "flow": 0.5500030517578125,
+              "heft": 0.3000030517578125,
+              "round": 0.149993896484375,
+              "taper": 0.850006103515625
+            },
+            "weight": 2
+          },
+          {
+            "id": "sturdy",
+            "values": {
+              "angular": 0.5500030517578125,
+              "flow": 0.1999969482421875,
+              "heft": 0.9499969482421875,
+              "round": 0.4499969482421875,
+              "taper": 0.1999969482421875
+            },
+            "weight": 2
+          },
+          {
+            "id": "lithe",
+            "values": {
+              "angular": 0.25,
+              "flow": 0.9499969482421875,
+              "heft": 0.149993896484375,
+              "round": 0.399993896484375,
+              "taper": 0.6999969482421875
+            },
+            "weight": 2
+          }
+        ],
+        "jitter": 0.100006103515625
+      },
+      "topology_transitions": [
+        {
+          "description": "Horns erupt when the horns feature activates.",
+          "kind": "emerge",
+          "structure": "horn"
+        },
+        {
+          "description": "The dorsal fin rises with aquatic adaptation.",
+          "kind": "emerge",
+          "structure": "fin.dorsal"
+        },
+        {
+          "description": "The crest appears after its rare activation.",
+          "kind": "emerge",
+          "structure": "crest"
+        },
+        {
+          "description": "A horn can be broken short.",
+          "kind": "truncate",
+          "structure": "horn"
+        },
+        {
+          "description": "A tail can be docked by injury.",
+          "kind": "truncate",
+          "structure": "tail"
+        },
+        {
+          "description": "An ear tip can be torn off.",
+          "kind": "truncate",
+          "structure": "ear"
+        },
+        {
+          "description": "A horn can be lost entirely.",
+          "kind": "loss",
+          "structure": "horn"
+        }
+      ],
+      "trait_constraints": [
+        {
+          "description": "A long-legged individual needs enough neck to reach the ground.",
+          "min": "trait.leg_length - 0.45",
+          "trait": "neck_length"
+        },
+        {
+          "description": "Stilt legs do not carry the heaviest barrels.",
+          "max": "1.15 - 0.45 * trait.leg_length",
+          "trait": "girth"
+        },
+        {
+          "description": "Only long ears can lop fully.",
+          "max": "0.35 + 0.65 * trait.ear_size",
+          "trait": "ear_droop"
+        },
+        {
+          "description": "Long horns must sweep back to clear the ears.",
+          "min": "0.6 * trait.horn_potential - 0.2",
+          "trait": "horn_curve"
+        }
+      ],
+      "traits": {
+        "aquatic_response": {
+          "category": "response",
+          "description": "How strongly swimming reshapes the body.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1.600006103515625,
+          "min": 0.399993896484375
+        },
+        "athletic_response": {
+          "category": "response",
+          "description": "How strongly running, jumping, climbing and rough ground develop the body.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1.600006103515625,
+          "min": 0.399993896484375
+        },
+        "body_length": {
+          "category": "morphology",
+          "description": "Spine length relative to size.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1,
+          "min": 0
+        },
+        "body_size": {
+          "category": "morphology",
+          "description": "Overall adult size potential.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1,
+          "min": 0
+        },
+        "boldness": {
+          "category": "behavior",
+          "description": "Tendency toward upright, forward posture.",
+          "distribution": "bell",
+          "heritability": 0.5,
+          "max": 1,
+          "min": 0
+        },
+        "coat_thickness": {
+          "category": "appearance",
+          "description": "Inherited baseline coat thickness.",
+          "distribution": "bell",
+          "heritability": 0.6999969482421875,
+          "max": 1,
+          "min": 0
+        },
+        "cold_response": {
+          "category": "response",
+          "description": "How strongly cold exposure thickens the coat.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1.600006103515625,
+          "min": 0.399993896484375
+        },
+        "curiosity": {
+          "category": "behavior",
+          "description": "Head and ear activity.",
+          "distribution": "bell",
+          "heritability": 0.5,
+          "max": 1,
+          "min": 0
+        },
+        "ear_droop": {
+          "category": "morphology",
+          "description": "0 is pricked upright, 1 is fully lopped.",
+          "distribution": "skew_low",
+          "heritability": 0.899993896484375,
+          "max": 1,
+          "min": 0
+        },
+        "ear_size": {
+          "category": "morphology",
+          "description": "Ear length potential.",
+          "distribution": "uniform",
+          "heritability": 0.899993896484375,
+          "max": 1,
+          "min": 0
+        },
+        "energy": {
+          "category": "behavior",
+          "description": "Liveliness of movement.",
+          "distribution": "bell",
+          "heritability": 0.5,
+          "max": 1,
+          "min": 0
+        },
+        "eye_size": {
+          "category": "morphology",
+          "description": "Eye size relative to the head.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1,
+          "min": 0
+        },
+        "foot_size": {
+          "category": "morphology",
+          "description": "Paw breadth relative to the leg.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1,
+          "min": 0
+        },
+        "girth": {
+          "category": "morphology",
+          "description": "Barrel thickness potential.",
+          "distribution": "bell",
+          "heritability": 0.6999969482421875,
+          "max": 1,
+          "min": 0
+        },
+        "head_size": {
+          "category": "morphology",
+          "description": "Cranium size potential.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1,
+          "min": 0
+        },
+        "horn_curve": {
+          "category": "morphology",
+          "description": "How strongly horns sweep backward.",
+          "distribution": "bell",
+          "heritability": 0.899993896484375,
+          "max": 1,
+          "min": 0
+        },
+        "horn_potential": {
+          "category": "morphology",
+          "description": "Potential for horn growth. Actual horn length also depends on maturity and puberty.",
+          "distribution": "uniform",
+          "heritability": 0.899993896484375,
+          "max": 1,
+          "min": 0
+        },
+        "leg_length": {
+          "category": "morphology",
+          "description": "Leg length potential; 0 is stubby, 1 is stilted.",
+          "distribution": "uniform",
+          "heritability": 0.850006103515625,
+          "max": 1,
+          "min": 0
+        },
+        "mane_potential": {
+          "category": "morphology",
+          "description": "How much mane grows along the neck after puberty.",
+          "distribution": "skew_low",
+          "heritability": 0.8000030517578125,
+          "max": 1,
+          "min": 0
+        },
+        "marking_intensity": {
+          "category": "appearance",
+          "description": "Scales the chance and contrast of marking programs.",
+          "distribution": "uniform",
+          "heritability": 0.600006103515625,
+          "max": 1,
+          "min": 0
+        },
+        "muscularity": {
+          "category": "morphology",
+          "description": "How much muscle the adult carries; expressed after weaning.",
+          "distribution": "bell",
+          "heritability": 0.600006103515625,
+          "max": 1,
+          "min": 0
+        },
+        "muzzle_length": {
+          "category": "morphology",
+          "description": "Muzzle length potential; 0 is snub, 1 is long.",
+          "distribution": "uniform",
+          "heritability": 0.850006103515625,
+          "max": 1,
+          "min": 0
+        },
+        "neck_length": {
+          "category": "morphology",
+          "description": "Neck length potential.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1,
+          "min": 0
+        },
+        "tail_bush": {
+          "category": "morphology",
+          "description": "Tail thickness potential.",
+          "distribution": "bell",
+          "heritability": 0.8000030517578125,
+          "max": 1,
+          "min": 0
+        },
+        "tail_length": {
+          "category": "morphology",
+          "description": "Tail length potential.",
+          "distribution": "uniform",
+          "heritability": 0.850006103515625,
+          "max": 1,
+          "min": 0
+        }
+      }
+    },
+    "revision": 4
+  }
+}

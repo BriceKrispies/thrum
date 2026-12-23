@@ -1,0 +1,485 @@
+{
+  "schema": "ontogen.repertoire/1",
+  "id": "creature-basic",
+  "defaults": {
+    "blend_in": 0.3,
+    "max_latency": 0.25
+  },
+  "capabilities": [
+    {
+      "id": "idle_stand",
+      "serves": [
+        "idle"
+      ],
+      "performance": {
+        "kind": "file",
+        "path": "templates/idle_stand.motion-template.json",
+        "hash": "sha256:03d86846af10c30b8cbcd66e93f76050ad69179ce2cb08e037e10870f6fdeef8"
+      },
+      "binds": [
+        {
+          "from": {
+            "kind": "manner",
+            "key": "enthusiasm",
+            "default": 0.0
+          },
+          "to": {
+            "kind": "param",
+            "name": "liveliness"
+          }
+        }
+      ],
+      "requires": [
+        {
+          "kind": "role",
+          "role": "supports",
+          "min": 2
+        }
+      ],
+      "pre": {
+        "posture": [
+          "standing"
+        ]
+      },
+      "effects": {
+        "motion": "still"
+      },
+      "interrupt": {
+        "at": {
+          "kind": "always"
+        },
+        "exit": {
+          "kind": "skip"
+        }
+      },
+      "phases": {
+        "entry": [
+          "settle"
+        ],
+        "hold": [
+          "breathe"
+        ]
+      },
+      "reached": {
+        "kind": "immediately"
+      },
+      "notes": "the default presence of a standing body"
+    },
+    {
+      "id": "investigate_walk",
+      "serves": [
+        "investigate"
+      ],
+      "performance": {
+        "kind": "file",
+        "path": "templates/investigate_walk.motion-template.json",
+        "hash": "sha256:06545dd180865b03ba6111d9bd44ad2d6cea957f20e99aa936085e22206b6493"
+      },
+      "binds": [
+        {
+          "from": {
+            "kind": "target"
+          },
+          "to": {
+            "kind": "slot",
+            "name": "subject"
+          }
+        },
+        {
+          "from": {
+            "kind": "manner",
+            "key": "caution",
+            "default": 0.3
+          },
+          "to": {
+            "kind": "param",
+            "name": "look_amount"
+          },
+          "scale": -0.6,
+          "offset": 1.1
+        },
+        {
+          "from": {
+            "kind": "manner",
+            "key": "caution",
+            "default": 0.3
+          },
+          "to": {
+            "kind": "param",
+            "name": "subject_stand_off"
+          },
+          "scale": 0.8,
+          "offset": 0.4
+        }
+      ],
+      "requires": [
+        {
+          "kind": "role",
+          "role": "supports",
+          "min": 2
+        }
+      ],
+      "pre": {
+        "posture": [
+          "standing"
+        ]
+      },
+      "effects": {
+        "posture": "standing",
+        "motion": "still"
+      },
+      "interrupt": {
+        "at": {
+          "kind": "from_beat",
+          "beat": "sniff"
+        },
+        "exit": {
+          "kind": "play"
+        }
+      },
+      "phases": {
+        "entry": [
+          "travel"
+        ],
+        "exit": [
+          "sniff",
+          "settle"
+        ]
+      },
+      "reached": {
+        "kind": "at_target",
+        "within_len": 0.25
+      },
+      "priority": 10
+    },
+    {
+      "id": "look_at_thing",
+      "serves": [
+        "look"
+      ],
+      "slot": "attention",
+      "mask": [
+        "head:*",
+        "neck:*",
+        "@ears:*"
+      ],
+      "performance": {
+        "kind": "file",
+        "path": "templates/look_at_thing.motion-template.json",
+        "hash": "sha256:f4f98e2f0cb048e1d68bd49075780f55fbaf2ff29b5ccd5f4619e0e1b1756917"
+      },
+      "binds": [
+        {
+          "from": {
+            "kind": "target"
+          },
+          "to": {
+            "kind": "slot",
+            "name": "subject"
+          }
+        },
+        {
+          "from": {
+            "kind": "manner",
+            "key": "caution",
+            "default": 0.3
+          },
+          "to": {
+            "kind": "param",
+            "name": "steadiness"
+          }
+        },
+        {
+          "from": {
+            "kind": "distance_to_target"
+          },
+          "to": {
+            "kind": "param",
+            "name": "pull_back"
+          },
+          "scale": -1.5,
+          "offset": 1.5,
+          "clamp": [
+            0,
+            1
+          ]
+        }
+      ],
+      "interrupt": {
+        "at": {
+          "kind": "always"
+        },
+        "exit": {
+          "kind": "skip"
+        }
+      },
+      "phases": {
+        "entry": [
+          "turn_head"
+        ],
+        "hold": [
+          "fixate"
+        ],
+        "exit": [
+          "release"
+        ],
+        "until": {
+          "kind": "duration_s",
+          "seconds": 1.5
+        }
+      },
+      "reached": {
+        "kind": "phase_done",
+        "beat": "turn_head"
+      }
+    },
+    {
+      "id": "startle_flinch",
+      "serves": [
+        "startle"
+      ],
+      "slot": "reflex",
+      "mask": [
+        "head:*",
+        "neck:*",
+        "@ears:*",
+        "tail:*"
+      ],
+      "performance": {
+        "kind": "file",
+        "path": "templates/startle_flinch.motion-template.json",
+        "hash": "sha256:5af355a5d15aa4181dfeb5a6e33bae91bc85db170321ede4e5ae1ec45514f922"
+      },
+      "binds": [
+        {
+          "from": {
+            "kind": "manner",
+            "key": "urgency",
+            "default": 1.0
+          },
+          "to": {
+            "kind": "param",
+            "name": "intensity"
+          }
+        },
+        {
+          "from": {
+            "kind": "target"
+          },
+          "to": {
+            "kind": "slot",
+            "name": "subject"
+          }
+        }
+      ],
+      "interrupt": {
+        "at": {
+          "kind": "never"
+        },
+        "exit": {
+          "kind": "play"
+        }
+      },
+      "phases": {
+        "entry": [
+          "flinch"
+        ],
+        "exit": [
+          "recover"
+        ]
+      },
+      "reached": {
+        "kind": "phase_done",
+        "beat": "flinch"
+      },
+      "priority": 20
+    },
+    {
+      "id": "retreat_backing",
+      "serves": [
+        "retreat"
+      ],
+      "performance": {
+        "kind": "file",
+        "path": "templates/retreat_backing.motion-template.json",
+        "hash": "sha256:b301fc03d9bd612ee572e207e17b5a8aaab3e4c46eedc36bca3495b47305d5f9"
+      },
+      "binds": [
+        {
+          "from": {
+            "kind": "target"
+          },
+          "to": {
+            "kind": "slot",
+            "name": "subject"
+          }
+        },
+        {
+          "from": {
+            "kind": "manner",
+            "key": "urgency",
+            "default": 0.5
+          },
+          "to": {
+            "kind": "param",
+            "name": "retreat_distance"
+          },
+          "scale": 1.5,
+          "offset": 0.75
+        }
+      ],
+      "requires": [
+        {
+          "kind": "role",
+          "role": "supports",
+          "min": 2
+        }
+      ],
+      "pre": {
+        "posture": [
+          "standing"
+        ]
+      },
+      "effects": {
+        "motion": "still"
+      },
+      "interrupt": {
+        "at": {
+          "kind": "always"
+        },
+        "exit": {
+          "kind": "skip"
+        }
+      },
+      "phases": {
+        "entry": [
+          "brace",
+          "back"
+        ],
+        "exit": [
+          "halt"
+        ]
+      },
+      "reached": {
+        "kind": "phase_done",
+        "beat": "back"
+      },
+      "priority": 10
+    },
+    {
+      "id": "rest_lie_down",
+      "serves": [
+        "rest"
+      ],
+      "performance": {
+        "kind": "file",
+        "path": "templates/rest_lie_down.motion-template.json",
+        "hash": "sha256:7e09518083f1ec3e0f3e9af4192db30a22f96225b2563c1fcffd1767d6815ab8"
+      },
+      "binds": [
+        {
+          "from": {
+            "kind": "manner",
+            "key": "urgency",
+            "default": 0.0
+          },
+          "to": {
+            "kind": "param",
+            "name": "depth"
+          },
+          "scale": -0.3,
+          "offset": 1.0
+        }
+      ],
+      "requires": [
+        {
+          "kind": "role",
+          "role": "supports",
+          "min": 2
+        }
+      ],
+      "pre": {
+        "motion": "still"
+      },
+      "effects": {
+        "posture": "lying",
+        "motion": "still"
+      },
+      "interrupt": {
+        "at": {
+          "kind": "from_beat",
+          "beat": "breathe"
+        },
+        "exit": {
+          "kind": "skip"
+        }
+      },
+      "phases": {
+        "entry": [
+          "settle_back",
+          "lower"
+        ],
+        "hold": [
+          "breathe"
+        ],
+        "exit": [
+          "stir"
+        ]
+      },
+      "reached": {
+        "kind": "phase_done",
+        "beat": "lower"
+      },
+      "protect": true
+    },
+    {
+      "id": "stand_up",
+      "bridge": true,
+      "performance": {
+        "kind": "file",
+        "path": "templates/stand_up.motion-template.json",
+        "hash": "sha256:edfd69c41fced7967c193e6b91305899af482563f838be921c485aeecdacffcc"
+      },
+      "requires": [
+        {
+          "kind": "role",
+          "role": "supports",
+          "min": 2
+        }
+      ],
+      "pre": {
+        "posture": [
+          "lying",
+          "sitting"
+        ],
+        "motion": "still"
+      },
+      "effects": {
+        "posture": "standing",
+        "motion": "still"
+      },
+      "interrupt": {
+        "at": {
+          "kind": "never"
+        },
+        "exit": {
+          "kind": "play"
+        }
+      },
+      "phases": {
+        "entry": [
+          "push_up",
+          "rise"
+        ],
+        "exit": [
+          "shake"
+        ]
+      },
+      "reached": {
+        "kind": "phase_done",
+        "beat": "rise"
+      },
+      "protect": true
+    }
+  ]
+}

@@ -1,0 +1,1520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/deform/1",
+  "title": "ontogen.deform/1",
+  "description": "A deform document (docs/deformation.md): a deform spec and its revision log. Mirrors DeformDocument in crates/ontogen-deform/src/spec.rs. `$defs.DeformOp` is the closed set of revision operations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "base"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ontogen.deform/1",
+      "description": "Always `ontogen.deform/1`."
+    },
+    "base": {
+      "$ref": "#/$defs/DeformSpec",
+      "description": "The spec as first created."
+    },
+    "log": {
+      "$ref": "#/$defs/DeformLog",
+      "description": "The revision log."
+    }
+  },
+  "$defs": {
+    "Along": {
+      "type": "object",
+      "description": "Signed distance along a chain from the named bone's start, in reference lengths.",
+      "additionalProperties": false,
+      "required": [
+        "bone",
+        "from_len",
+        "to_len"
+      ],
+      "properties": {
+        "bone": {
+          "type": "string",
+          "description": "Bone id."
+        },
+        "from_len": {
+          "type": "number",
+          "description": "Start distance."
+        },
+        "to_len": {
+          "type": "number",
+          "description": "End distance."
+        }
+      }
+    },
+    "Atom": {
+      "type": "object",
+      "description": "A selector atom: all set fields must hold.",
+      "additionalProperties": false,
+      "properties": {
+        "node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Anatomy node id."
+        },
+        "t": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Range along the node, 0 to 1."
+        },
+        "along": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Along"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Distance range along a chain."
+        },
+        "side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Side"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Side of the body."
+        },
+        "part": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Part name."
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Zone name."
+        },
+        "tissue": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tissue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Tissue kind."
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Vertex group."
+        }
+      }
+    },
+    "Author": {
+      "type": "object",
+      "description": "Who wrote a revision.",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/AuthorKind",
+          "description": "Kind of author."
+        },
+        "name": {
+          "type": "string",
+          "description": "Author name."
+        }
+      }
+    },
+    "AuthorKind": {
+      "description": "Who wrote a revision.",
+      "enum": [
+        "human",
+        "agent",
+        "tool"
+      ]
+    },
+    "Budget": {
+      "type": "object",
+      "description": "Limits on generated data.",
+      "additionalProperties": false,
+      "properties": {
+        "max_targets": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "64 when omitted."
+        },
+        "max_active": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "At least 1; 16 when omitted."
+        },
+        "max_delta_vertices": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total delta vertices over all targets; 0 means no limit."
+        }
+      }
+    },
+    "Bulge": {
+      "type": "object",
+      "description": "Volume bulge.",
+      "additionalProperties": false,
+      "required": [
+        "strength"
+      ],
+      "properties": {
+        "strength": {
+          "type": "number",
+          "description": "0 to 1."
+        },
+        "max_angle_deg": {
+          "type": "number",
+          "description": "Angle limit; 120 when omitted."
+        }
+      }
+    },
+    "CrossScale": {
+      "type": "object",
+      "description": "Cross-section scaling.",
+      "additionalProperties": false,
+      "required": [
+        "strength"
+      ],
+      "properties": {
+        "strength": {
+          "type": "number",
+          "description": "Strength."
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Stretch and squash channels."
+        }
+      }
+    },
+    "DeformBinding": {
+      "type": "object",
+      "description": "The articulation signature the spec was authored against.",
+      "additionalProperties": false,
+      "properties": {
+        "signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Articulation signature."
+        }
+      }
+    },
+    "DeformLog": {
+      "type": "object",
+      "description": "Append-only revisions, branch heads and the active branch.",
+      "additionalProperties": false,
+      "required": [
+        "revisions",
+        "heads",
+        "active"
+      ],
+      "properties": {
+        "revisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DeformRevision"
+          },
+          "description": "Append-only."
+        },
+        "heads": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/RevisionId"
+          },
+          "description": "Branch name to head revision."
+        },
+        "active": {
+          "type": "string",
+          "description": "The branch commands use by default."
+        }
+      }
+    },
+    "DeformOp": {
+      "description": "One edit of a deform spec, tagged by `op`.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Adds an element.",
+          "title": "add_element",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_element",
+              "description": "Variant tag."
+            },
+            "element": {
+              "$ref": "#/$defs/Element",
+              "description": "The element."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes an element.",
+          "title": "remove_element",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_element",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the named fields of the element's `spec`.",
+          "title": "set_element",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element",
+            "set"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_element",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "set": {
+              "type": "object",
+              "description": "Fields to set."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Moves the element before another; without `before`, to the end.",
+          "title": "move_element",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element"
+          ],
+          "properties": {
+            "op": {
+              "const": "move_element",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "before": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Id of the element it moves before."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the selector of an element.",
+          "title": "set_selector",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element",
+            "select"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_selector",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "select": {
+              "$ref": "#/$defs/Selector",
+              "description": "The selector."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the driver of a corrective.",
+          "title": "set_driver",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element",
+            "driver"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_driver",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "driver": {
+              "$ref": "#/$defs/Driver",
+              "description": "The driver."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the recipe of a corrective.",
+          "title": "set_recipe",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element",
+            "recipe"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_recipe",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "recipe": {
+              "$ref": "#/$defs/Recipe",
+              "description": "The recipe."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the samples of a fit recipe.",
+          "title": "set_fit_samples",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element",
+            "samples"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_fit_samples",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "samples": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Sample"
+              },
+              "description": "The samples."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Adds a sculpt operation to a sculpt recipe.",
+          "title": "add_sculpt",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element",
+            "sculpt"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_sculpt",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "sculpt": {
+              "$ref": "#/$defs/SculptOp",
+              "description": "The sculpt operation."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the named fields of a sculpt operation.",
+          "title": "set_sculpt",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element",
+            "op_id",
+            "set"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_sculpt",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "op_id": {
+              "type": "string",
+              "description": "Id of the sculpt operation."
+            },
+            "set": {
+              "type": "object",
+              "description": "Fields to set."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a sculpt operation.",
+          "title": "remove_sculpt",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "element",
+            "op_id"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_sculpt",
+              "description": "Variant tag."
+            },
+            "element": {
+              "type": "string",
+              "description": "Id of the element."
+            },
+            "op_id": {
+              "type": "string",
+              "description": "Id of the sculpt operation."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the budget.",
+          "title": "set_budget",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "budget"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_budget",
+              "description": "Variant tag."
+            },
+            "budget": {
+              "$ref": "#/$defs/Budget",
+              "description": "The budget."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The only op of its revision; the walk of the revision log continues at `to`.",
+          "title": "rollback",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "to"
+          ],
+          "properties": {
+            "op": {
+              "const": "rollback",
+              "description": "Variant tag."
+            },
+            "to": {
+              "$ref": "#/$defs/RevisionId",
+              "description": "Revision to roll back to."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets any field by JSON pointer into the spec; the result must validate.",
+          "title": "patch",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "path",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "patch",
+              "description": "Variant tag."
+            },
+            "path": {
+              "type": "string",
+              "description": "JSON pointer."
+            },
+            "value": {
+              "description": "The new value."
+            }
+          }
+        }
+      ]
+    },
+    "DeformRevision": {
+      "type": "object",
+      "description": "One recorded revision of a deform spec.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "seq",
+        "author",
+        "reason",
+        "addresses",
+        "ops",
+        "expanded"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/RevisionId",
+          "description": "Hash of (parent, seq, ops, expanded, reason, author, addresses)."
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RevisionId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The parent revision."
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The revision's index in the log."
+        },
+        "author": {
+          "$ref": "#/$defs/Author",
+          "description": "Who wrote it."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why the revision was made; never empty."
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Finding or observation ids this revision responds to."
+        },
+        "ops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DeformOp"
+          },
+          "description": "The operations as authored."
+        },
+        "expanded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DeformOp"
+          },
+          "description": "The primitive operations `ops` expanded to when applied."
+        }
+      }
+    },
+    "DeformSpec": {
+      "type": "object",
+      "description": "A deform spec.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "A slug."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name."
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Element"
+          },
+          "description": "Order is semantic: the last element selecting a vertex gives its strength."
+        },
+        "binding": {
+          "$ref": "#/$defs/DeformBinding",
+          "description": "Binding."
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget",
+          "description": "Budget."
+        }
+      }
+    },
+    "Direction": {
+      "description": "Direction of a pull.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Along the surface normal.",
+          "title": "normal",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "normal",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A named direction: up, down, forward, back, left, right, along_chain, against_chain.",
+          "title": "named",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name"
+          ],
+          "properties": {
+            "kind": {
+              "const": "named",
+              "description": "Variant tag."
+            },
+            "name": {
+              "type": "string",
+              "description": "Direction name."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "In the frame of the dominant bone of the centre vertex.",
+          "title": "vector",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "v"
+          ],
+          "properties": {
+            "kind": {
+              "const": "vector",
+              "description": "Variant tag."
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Vector."
+            }
+          }
+        }
+      ]
+    },
+    "Driver": {
+      "description": "What drives a corrective.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Always on.",
+          "title": "always",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "always",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "On inside a cone of a joint's rotation.",
+          "title": "joint_cone",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "bone",
+            "center_deg",
+            "radius_deg"
+          ],
+          "properties": {
+            "kind": {
+              "const": "joint_cone",
+              "description": "Variant tag."
+            },
+            "bone": {
+              "type": "string",
+              "description": "Bone id."
+            },
+            "center_deg": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Intrinsic XYZ degrees of the relative rotation at the centre."
+            },
+            "radius_deg": {
+              "type": "number",
+              "description": "Cone radius in degrees."
+            },
+            "kernel": {
+              "$ref": "#/$defs/Kernel",
+              "description": "Falloff kernel; cosine when omitted."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Radial basis function over several bones.",
+          "title": "rbf",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "bones",
+            "centers",
+            "sigma_deg"
+          ],
+          "properties": {
+            "kind": {
+              "const": "rbf",
+              "description": "Variant tag."
+            },
+            "bones": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Bone ids."
+            },
+            "centers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/RbfCenter"
+              },
+              "description": "Centres."
+            },
+            "sigma_deg": {
+              "type": "number",
+              "description": "Width in degrees."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A control channel.",
+          "title": "channel",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "channel",
+            "to"
+          ],
+          "properties": {
+            "kind": {
+              "const": "channel",
+              "description": "Variant tag."
+            },
+            "channel": {
+              "type": "string",
+              "description": "Channel id."
+            },
+            "from": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Value at which the driver starts."
+            },
+            "to": {
+              "type": "number",
+              "description": "Value at which the driver is full."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "All of the nested drivers.",
+          "title": "all",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "of"
+          ],
+          "properties": {
+            "kind": {
+              "const": "all",
+              "description": "Variant tag."
+            },
+            "of": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Driver"
+              },
+              "description": "The nested drivers."
+            }
+          }
+        }
+      ]
+    },
+    "Element": {
+      "type": "object",
+      "description": "One element of a deform spec.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "select",
+        "spec"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "`[a-z][a-z0-9_.-]*`, unique in the spec."
+        },
+        "note": {
+          "type": "string",
+          "description": "Free text."
+        },
+        "select": {
+          "$ref": "#/$defs/Selector",
+          "description": "The surface it applies to."
+        },
+        "spec": {
+          "$ref": "#/$defs/ElementSpec",
+          "description": "What it does."
+        }
+      }
+    },
+    "ElementSpec": {
+      "description": "What an element does.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Skinning blend, 0 linear to 1 dual quaternion.",
+          "title": "blend",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "factor"
+          ],
+          "properties": {
+            "kind": {
+              "const": "blend",
+              "description": "Variant tag."
+            },
+            "factor": {
+              "type": "number",
+              "description": "Blend factor."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Laplacian relaxation.",
+          "title": "relax",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "relax",
+              "description": "Variant tag."
+            },
+            "strength": {
+              "type": "number",
+              "description": "0.5 when omitted."
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "8 when omitted."
+            },
+            "lambda": {
+              "type": "number",
+              "description": "0.5 when omitted."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Volume preservation.",
+          "title": "volume",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "volume",
+              "description": "Variant tag."
+            },
+            "bulge": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Bulge"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Bulge on bending."
+            },
+            "cross_scale": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/CrossScale"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Cross-section scaling."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Shape preservation.",
+          "title": "preserve",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "strength"
+          ],
+          "properties": {
+            "kind": {
+              "const": "preserve",
+              "description": "Variant tag."
+            },
+            "strength": {
+              "type": "number",
+              "description": "Strength."
+            },
+            "allow_scale": {
+              "type": "boolean",
+              "description": "Whether uniform scale is allowed."
+            },
+            "max_deviation": {
+              "type": "number",
+              "description": "0.04 when omitted."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Weight editing.",
+          "title": "skin",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "skin",
+              "description": "Variant tag."
+            },
+            "smooth": {
+              "type": "number",
+              "description": "0 to 1, Laplacian smoothing strength of the weights inside the selection."
+            },
+            "bias": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/WeightBias"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Weight shift between bones."
+            },
+            "max_influences": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "1 to 4."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A helper.",
+          "title": "helper",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "helper"
+          ],
+          "properties": {
+            "kind": {
+              "const": "helper",
+              "description": "Variant tag."
+            },
+            "helper": {
+              "$ref": "#/$defs/HelperSpec",
+              "description": "The helper."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A corrective shape.",
+          "title": "corrective",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "driver",
+            "recipe"
+          ],
+          "properties": {
+            "kind": {
+              "const": "corrective",
+              "description": "Variant tag."
+            },
+            "driver": {
+              "$ref": "#/$defs/Driver",
+              "description": "What drives it."
+            },
+            "recipe": {
+              "$ref": "#/$defs/Recipe",
+              "description": "How it is made."
+            },
+            "mergeable": {
+              "type": "boolean",
+              "description": "Whether it may be merged; true when omitted."
+            }
+          }
+        }
+      ]
+    },
+    "Falloff": {
+      "description": "Falloff of a sculpt operation.",
+      "enum": [
+        "smooth",
+        "linear",
+        "gaussian"
+      ]
+    },
+    "HelperSpec": {
+      "description": "A helper bone arrangement.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Twist helpers along a bone.",
+          "title": "twist",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "bone",
+            "count"
+          ],
+          "properties": {
+            "kind": {
+              "const": "twist",
+              "description": "Variant tag."
+            },
+            "bone": {
+              "type": "string",
+              "description": "Bone id."
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "Number of helpers, 1 to 4."
+            }
+          }
+        }
+      ]
+    },
+    "Kernel": {
+      "description": "Falloff kernel of a joint cone.",
+      "enum": [
+        "cosine",
+        "linear"
+      ]
+    },
+    "RbfCenter": {
+      "type": "object",
+      "description": "A centre of a radial basis driver.",
+      "additionalProperties": false,
+      "required": [
+        "rotations_deg",
+        "value"
+      ],
+      "properties": {
+        "rotations_deg": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "description": "Per bone, intrinsic XYZ degrees."
+        },
+        "value": {
+          "type": "number",
+          "description": "Driver value at the centre."
+        }
+      }
+    },
+    "Recipe": {
+      "description": "How a corrective is made.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Fitted to samples.",
+          "title": "fit",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "fit",
+              "description": "Variant tag."
+            },
+            "samples": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Sample"
+              },
+              "description": "Samples."
+            },
+            "sweeps": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Sweeps; 2 when omitted."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Authored sculpt operations.",
+          "title": "sculpt",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "ops"
+          ],
+          "properties": {
+            "kind": {
+              "const": "sculpt",
+              "description": "Variant tag."
+            },
+            "ops": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/SculptOp"
+              },
+              "description": "Operations."
+            }
+          }
+        }
+      ]
+    },
+    "RevisionId": {
+      "description": "`rev-` followed by 16 lowercase hex digits; all zeros names the base before any revision.",
+      "type": "string",
+      "pattern": "^rev-[0-9a-f]{16}$"
+    },
+    "Sample": {
+      "description": "A sample a fit recipe is fitted to.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A generated pose-set name.",
+          "title": "pose",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name"
+          ],
+          "properties": {
+            "kind": {
+              "const": "pose",
+              "description": "Variant tag."
+            },
+            "name": {
+              "type": "string",
+              "description": "Pose-set name."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Channel values.",
+          "title": "state",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "values"
+          ],
+          "properties": {
+            "kind": {
+              "const": "state",
+              "description": "Variant tag."
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Channel id to value."
+            }
+          }
+        }
+      ]
+    },
+    "SculptKind": {
+      "description": "Kind of sculpt operation.",
+      "enum": [
+        "inflate",
+        "deflate",
+        "smooth",
+        "pull"
+      ]
+    },
+    "SculptOp": {
+      "type": "object",
+      "description": "One sculpt operation.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "region",
+        "at",
+        "radius",
+        "amount"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique within the element."
+        },
+        "kind": {
+          "$ref": "#/$defs/SculptKind",
+          "description": "What it does."
+        },
+        "region": {
+          "$ref": "#/$defs/Selector",
+          "description": "Restricts the vertices the operation may move."
+        },
+        "at": {
+          "$ref": "#/$defs/SurfacePoint",
+          "description": "Centre of the operation."
+        },
+        "radius": {
+          "type": "number",
+          "description": "Reference lengths, positive."
+        },
+        "falloff": {
+          "$ref": "#/$defs/Falloff",
+          "description": "Falloff; smooth when omitted."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Inflate, deflate, pull: reference lengths; smooth: 0 to 1."
+        },
+        "direction": {
+          "$ref": "#/$defs/Direction",
+          "description": "Pull only; normal when omitted."
+        }
+      }
+    },
+    "Selector": {
+      "type": "object",
+      "description": "Surface named by meaning: a vertex is selected when any `include` atom holds and no `exclude` atom holds.",
+      "additionalProperties": false,
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Atom"
+          },
+          "description": "Atoms that select."
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Atom"
+          },
+          "description": "Atoms that deselect."
+        },
+        "feather": {
+          "type": "number",
+          "description": "Reference lengths, 0 to 1."
+        }
+      }
+    },
+    "Side": {
+      "description": "Side of the body.",
+      "enum": [
+        "center",
+        "left",
+        "right"
+      ]
+    },
+    "SurfacePoint": {
+      "type": "object",
+      "description": "A point on the surface: along the chain and around its axis.",
+      "additionalProperties": false,
+      "required": [
+        "t",
+        "angle_deg"
+      ],
+      "properties": {
+        "t": {
+          "type": "number",
+          "description": "Position along the chain."
+        },
+        "angle_deg": {
+          "type": "number",
+          "description": "Angle around the axis."
+        }
+      }
+    },
+    "Tissue": {
+      "description": "Kind of tissue.",
+      "enum": [
+        "soft",
+        "muscle",
+        "fat",
+        "bone",
+        "keratin",
+        "pad",
+        "cartilage",
+        "membrane",
+        "eye"
+      ]
+    },
+    "WeightBias": {
+      "type": "object",
+      "description": "Shifts weight between two bones.",
+      "additionalProperties": false,
+      "required": [
+        "from_bone",
+        "to_bone",
+        "shift"
+      ],
+      "properties": {
+        "from_bone": {
+          "type": "string",
+          "description": "Bone id weight moves from."
+        },
+        "to_bone": {
+          "type": "string",
+          "description": "Bone id weight moves to."
+        },
+        "shift": {
+          "type": "number",
+          "description": "-1 to 1."
+        }
+      }
+    }
+  }
+}

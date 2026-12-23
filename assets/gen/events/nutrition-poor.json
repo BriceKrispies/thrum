@@ -1,0 +1,3 @@
+[
+  { "type": "nutrition", "params": { "quality": 0.4, "duration": 300 }, "source": { "origin": "example", "note": "a lean season" } }
+]

@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/species/1",
+  "title": "ontogen.species/1",
+  "description": "Versioned, data-driven species definition. Mirrors SpeciesDefinition and the types it contains in crates/ontogen-core/src/species.rs; the Rust types are the source of truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "revision", "name", "family", "traits", "life_stages", "growth", "phenotype", "body_plan", "material", "animation"],
+  "properties": {
+    "schema": {
+      "const": "ontogen.species/1",
+      "description": "Must equal ontogen.species/1."
+    },
+    "id": {
+      "type": "string",
+      "description": "Stable identifier, e.g. quadruped.lurra."
+    },
+    "revision": {
+      "$ref": "#/$defs/u32",
+      "description": "Monotonic revision. Any semantic change must bump it."
+    },
+    "name": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string",
+      "description": "Body-plan family: a lowercase name such as quadruped, biped, hexapod or serpent."
+    },
+    "description": {
+      "type": "string"
+    },
+    "traits": {
+      "type": "object",
+      "description": "Inherited traits keyed by trait id. Values express potential, usually in 0..1.",
+      "additionalProperties": { "$ref": "#/$defs/trait" }
+    },
+    "correlations": {
+      "type": "array",
+      "description": "Correlated traits: `to` is pulled toward the normalized position of `from`.",
+      "items": { "$ref": "#/$defs/correlation" }
+    },
+    "trait_constraints": {
+      "type": "array",
+      "description": "Mutual constraints applied in order after sampling and correlation.",
+      "items": { "$ref": "#/$defs/trait_constraint" }
+    },
+    "life_stages": {
+      "type": "array",
+      "description": "Life stages ordered by from_tick; the first must start at tick 0.",
+      "items": { "$ref": "#/$defs/life_stage" }
+    },
+    "growth": { "$ref": "#/$defs/growth" },
+    "responses": {
+      "type": "array",
+      "description": "How events move persistent adaptation variables.",
+      "items": { "$ref": "#/$defs/response_rule" }
+    },
+    "features": {
+      "type": "array",
+      "description": "Dormant or conditional anatomical features.",
+      "items": { "$ref": "#/$defs/feature" }
+    },
+    "phenotype": {
+      "type": "array",
+      "description": "Trait expression rules, evaluated in order. Later entries may read earlier ones as p.<id>.",
+      "items": { "$ref": "#/$defs/phenotype_param" }
+    },
+    "body_plan": { "$ref": "#/$defs/body_plan" },
+    "integrity": {
+      "type": "array",
+      "description": "Anatomical integrity and visual coherence constraints over phenotype parameters.",
+      "items": { "$ref": "#/$defs/integrity_constraint" }
+    },
+    "material": { "$ref": "#/$defs/material_rules" },
+    "animation": { "$ref": "#/$defs/animation_def" },
+    "topology_transitions": {
+      "type": "array",
+      "description": "The only topology changes development is allowed to make.",
+      "items": { "$ref": "#/$defs/topology_transition" }
+    },
+    "shape_language": {
+      "$ref": "#/$defs/shape_language",
+      "description": "Shape vocabulary individuals inherit (docs/organism.md, section 1)."
+    },
+    "personality": {
+      "type": "object",
+      "description": "Personality axes, each an expression over trait.*, cond.*, social.*, skill.*, adapt.*, injury.*, nutrition (and p.*, growth, stage_t, ...), clamped to 0..1.",
+      "additionalProperties": { "type": "string" }
+    },
+    "archetypes": {
+      "type": "array",
+      "description": "Character sheets, one per shape family id: ratio targets, line of action, signature motif and part designs (docs/organism.md, section 12.1).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "targets", "gesture", "motif"],
+        "properties": {
+          "id": { "type": "string", "description": "Equals the shape family id it belongs to." },
+          "description": { "type": "string" },
+          "targets": {
+            "type": "object",
+            "description": "Named ratio targets (heads_tall, leg_clearance, neck_trunk, hind_fore, trunk_depth, ...).",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value"],
+              "properties": {
+                "value": { "type": "number" },
+                "band": { "type": "number", "description": "Half-width of the band; the position inside it follows `trait`." },
+                "trait": { "type": "string" }
+              }
+            }
+          },
+          "gesture": {
+            "type": "array",
+            "description": "Line of action in side view: four cubic Bezier control points [forward, up] in trunk lengths, tail root to nose.",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+          },
+          "motif": { "type": "string", "description": "Signature feature to exaggerate: ears, crest, tail_plume, horns, ruff." },
+          "designs": { "type": "object", "additionalProperties": { "type": "string" } },
+          "face": { "type": "object", "description": "Face vocabulary values (docs/face-vocabulary.md), keyed `<part>.<param>`.", "additionalProperties": { "type": "number" } },
+          "junctions": { "type": "object", "description": "Edits of the head form's junctions (docs/sculptural-anatomy.md section 2.5), keyed by junction id (`face.muzzle`) or relation id (`emerge:head/face->head/muzzle`).", "additionalProperties": { "type": "object", "additionalProperties": false, "description": "Fields set on the junction's default record (docs/sculptural-anatomy.md section 2.3); the rest keep their defaults.", "properties": { "width": { "type": "number", "minimum": 0 }, "valley": { "type": "number" }, "strength": { "type": "number", "minimum": 0, "maximum": 1 }, "reach": { "type": "number", "minimum": 0 }, "profile": { "enum": ["quadratic", "cubic", "circular"] }, "continuity": { "enum": ["smooth", "crease", "lip"] }, "continuity_deg": { "type": "number", "minimum": 0, "maximum": 180 } } } },
+          "palettes": { "type": "array", "items": { "type": "string" } },
+          "forms": {
+            "type": "object",
+            "description": "Form profiles by body region (docs/organism.md, section 13): region id to named numeric controls.",
+            "additionalProperties": { "type": "object", "additionalProperties": { "type": "number" } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "u32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "u64": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fx": {
+      "type": "number",
+      "minimum": -32767,
+      "maximum": 32767,
+      "description": "Fixed-point value, written as a JSON number."
+    },
+    "hex_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "sRGB colour written #rrggbb."
+    },
+    "distribution": {
+      "type": "string",
+      "enum": ["uniform", "bell", "skew_low", "skew_high"],
+      "description": "bell: concentrated around the middle of the range. skew_low: concentrated near min. skew_high: concentrated near max."
+    },
+    "shape_language": {
+      "type": "object",
+      "description": "Axes and families of the shape vocabulary of a species. Each axis becomes a trait shape.<axis> in 0..1.",
+      "additionalProperties": false,
+      "required": ["axes", "families"],
+      "properties": {
+        "axes": {
+          "type": "array",
+          "description": "Axis names, unique; each becomes a trait shape.<axis> in 0..1.",
+          "items": { "type": "string" }
+        },
+        "families": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/shape_family" }
+        },
+        "jitter": { "$ref": "#/$defs/fx", "description": "Largest per-axis deviation of an individual from its blended families, 0..0.5. Defaults to 0." }
+      }
+    },
+    "shape_family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "weight", "values"],
+      "properties": {
+        "id": { "type": "string", "description": "Unique within the shape language." },
+        "weight": { "$ref": "#/$defs/fx", "description": "Relative selection weight, greater than 0." },
+        "values": {
+          "type": "object",
+          "description": "Value per axis, 0..1. Missing axes default to 0.5.",
+          "additionalProperties": { "$ref": "#/$defs/fx" }
+        }
+      }
+    },
+    "trait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": {
+        "min": { "$ref": "#/$defs/fx" },
+        "max": { "$ref": "#/$defs/fx" },
+        "distribution": { "$ref": "#/$defs/distribution", "description": "Sampling distribution. Defaults to bell." },
+        "category": { "type": "string", "description": "morphology, appearance, behavior or response." },
+        "heritability": { "$ref": "#/$defs/fx", "description": "Share of a parent value kept when inheriting (0..1); the rest is re-sampled. Defaults to 1." },
+        "description": { "type": "string" }
+      }
+    },
+    "correlation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "strength"],
+      "properties": {
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "strength": { "$ref": "#/$defs/fx", "description": "-1..1. Positive pulls `to` toward `from`'s normalized position, negative toward its mirror." }
+      }
+    },
+    "trait_constraint": {
+      "type": "object",
+      "description": "Clamp `trait` into [min, max], where each bound is an expression over trait.*.",
+      "additionalProperties": false,
+      "required": ["trait"],
+      "properties": {
+        "trait": { "type": "string" },
+        "min": { "type": "string", "description": "Expression over trait.*." },
+        "max": { "type": "string", "description": "Expression over trait.*." },
+        "description": { "type": "string" }
+      }
+    },
+    "life_stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "from_tick"],
+      "properties": {
+        "id": { "type": "string", "description": "e.g. infant, juvenile, adolescent, adult, elder." },
+        "from_tick": { "$ref": "#/$defs/u64" },
+        "sensitivity": { "$ref": "#/$defs/fx", "description": "Multiplier on every response rule while in this stage (age-dependent sensitivity). Defaults to 1." }
+      }
+    },
+    "curve": {
+      "type": "string",
+      "enum": ["linear", "smooth", "ease_out"],
+      "description": "Growth curve. ease_out is fast early growth that levels off. Defaults to smooth."
+    },
+    "growth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maturity_tick", "elder_tick", "elder_span"],
+      "properties": {
+        "maturity_tick": { "$ref": "#/$defs/u64", "description": "Tick at which a well-fed creature reaches growth == 1." },
+        "elder_tick": { "$ref": "#/$defs/u64", "description": "Tick from which elder rises from 0 toward 1." },
+        "elder_span": { "$ref": "#/$defs/u64", "description": "Ticks over which elder goes from 0 to 1." },
+        "curve": { "$ref": "#/$defs/curve" },
+        "nutrition_weight": { "$ref": "#/$defs/fx", "description": "How strongly nutrition scales the growth rate (0 ignores nutrition)." },
+        "nutrition_recovery": { "$ref": "#/$defs/fx", "description": "Per-tick drift of the nutrition level back toward 1 (neutral)." }
+      }
+    },
+    "response_rule": {
+      "type": "object",
+      "description": "A bounded rule moving one persistent adaptation variable in response to events. Matching events add intensity * duration to a temporary exposure temp.<rule id>.",
+      "additionalProperties": false,
+      "required": ["id", "event", "key", "target", "rate", "decay"],
+      "properties": {
+        "id": { "type": "string" },
+        "event": { "type": "string", "description": "Event type: environment, activity, nutrition or conditioning." },
+        "key": { "type": "string", "description": "Event key: the environment factor, activity name or behaviour name." },
+        "target": { "type": "string", "description": "Adaptation variable name (read in expressions as adapt.<target>)." },
+        "rate": { "$ref": "#/$defs/fx", "description": "Gain per tick at full exposure, before sensitivity." },
+        "threshold": { "$ref": "#/$defs/fx", "description": "Exposure that must be exceeded before adaptation moves at all. Defaults to 0." },
+        "saturation": { "$ref": "#/$defs/fx", "description": "Upper bound of the adaptation variable. Defaults to 1." },
+        "inertia": { "$ref": "#/$defs/fx", "description": "Largest change of the adaptation variable in one tick. Defaults to 1." },
+        "decay": { "$ref": "#/$defs/fx", "description": "Fraction of the temporary exposure lost each tick (0..1)." },
+        "sensitivity": { "type": "string", "description": "Optional expression over trait.* scaling the response (inherited responsiveness)." },
+        "regression": { "$ref": "#/$defs/fx", "description": "Per-tick regression of the adaptation when there is no exposure (0 = permanent). Defaults to 0." },
+        "description": { "type": "string" }
+      }
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string" },
+        "min_stage": { "type": "string", "description": "Earliest life stage at which the feature can activate." },
+        "condition": { "type": "string", "description": "Expression over trait.*, shape.*, adapt.*, cond.*, social.*, skill.*, growth, age, elder, stage_t, nutrition (never p.*); the feature needs it > 0." },
+        "rare": { "type": "boolean", "description": "When true the feature only activates through a rare_activation event (which still has to satisfy min_stage and condition). Defaults to false." },
+        "milestone": { "type": "boolean", "description": "A developmental milestone (weaning, puberty, maturity, senescence) reported in timelines. It activates automatically, so it cannot also be rare, and needs a min_stage or a condition. Defaults to false." },
+        "description": { "type": "string" }
+      }
+    },
+    "phenotype_param": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "expr", "min", "max"],
+      "properties": {
+        "id": { "type": "string" },
+        "expr": { "type": "string", "description": "Expression giving the current value." },
+        "min": { "$ref": "#/$defs/fx" },
+        "max": { "$ref": "#/$defs/fx" },
+        "unit": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "structure_kind": {
+      "type": "string",
+      "enum": ["torso", "neck", "head", "limb", "tail", "ear", "horn", "fin", "jaw", "eye", "eyelid", "brow", "digit"]
+    },
+    "symmetry": {
+      "type": "string",
+      "enum": ["none", "pair"],
+      "description": "none: a single structure on the sagittal plane. pair: mirrored left/right pair; node ids get .left and .right suffixes. Defaults to none."
+    },
+    "structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "role"],
+      "properties": {
+        "id": { "type": "string", "description": "Stable semantic identifier, e.g. leg.front." },
+        "kind": { "$ref": "#/$defs/structure_kind" },
+        "role": { "type": "string", "description": "Semantic role, e.g. core, locomotion.front, sensory.ear, ornament.horn." },
+        "parent": { "type": "string", "description": "Structure id of the parent. A parent must be declared before its children." },
+        "anchor": { "type": "string", "description": "Name of the attachment anchor on the parent (see docs/geometry.md for anchors per kind)." },
+        "symmetry": { "$ref": "#/$defs/symmetry" },
+        "requires_feature": { "type": "string", "description": "When set, the structure exists only while this feature is active." },
+        "params": {
+          "type": "object",
+          "description": "Kind-specific named dimensions, each an expression (see docs/geometry.md).",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "body_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structures"],
+      "properties": {
+        "structures": {
+          "type": "array",
+          "description": "Structures in declaration order; a parent must be declared before its children.",
+          "items": { "$ref": "#/$defs/structure" }
+        }
+      }
+    },
+    "integrity_constraint": {
+      "type": "object",
+      "description": "expr (over p.*, trait.*, growth) must evaluate >= 0.",
+      "additionalProperties": false,
+      "required": ["id", "expr", "message"],
+      "properties": {
+        "id": { "type": "string" },
+        "expr": { "type": "string" },
+        "message": { "type": "string" },
+        "structures": {
+          "type": "array",
+          "description": "Structure ids named in the diagnostic when the constraint fails.",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "transition_kind": {
+      "type": "string",
+      "enum": ["emerge", "truncate", "loss"],
+      "description": "emerge: a structure appears when a feature activates. truncate: a structure is shortened by injury. loss: a structure is removed by injury."
+    },
+    "topology_transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "structure"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/transition_kind" },
+        "structure": { "type": "string", "description": "Structure id the transition applies to." },
+        "description": { "type": "string" }
+      }
+    },
+    "surface_treatment": {
+      "type": "string",
+      "enum": ["fur", "scales", "skin"]
+    },
+    "pattern_kind": {
+      "type": "string",
+      "enum": ["none", "spots", "stripes", "patches"]
+    },
+    "color_range": {
+      "type": "object",
+      "description": "Inclusive range between two sRGB colours written #rrggbb.",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "$ref": "#/$defs/hex_color" },
+        "to": { "$ref": "#/$defs/hex_color" }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "weight", "base", "belly", "accent", "feature", "eye"],
+      "properties": {
+        "id": { "type": "string" },
+        "weight": { "$ref": "#/$defs/fx", "description": "Relative selection weight." },
+        "base": { "$ref": "#/$defs/color_range", "description": "Main coat colour." },
+        "belly": { "$ref": "#/$defs/color_range", "description": "Underside colour (countershading target)." },
+        "accent": { "$ref": "#/$defs/color_range", "description": "Marking colour." },
+        "feature": { "$ref": "#/$defs/color_range", "description": "Horns, claws and other keratin." },
+        "eye": { "$ref": "#/$defs/color_range" }
+      }
+    },
+    "pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "weight", "scale", "contrast"],
+      "properties": {
+        "kind": { "$ref": "#/$defs/pattern_kind" },
+        "weight": { "$ref": "#/$defs/fx" },
+        "scale": {
+          "type": "array",
+          "description": "Feature size range in metres [min, max].",
+          "items": { "$ref": "#/$defs/fx" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "contrast": {
+          "type": "array",
+          "description": "Blend strength range [min, max] in 0..1.",
+          "items": { "$ref": "#/$defs/fx" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "regions": {
+          "type": "array",
+          "description": "Structure kinds the pattern covers (snake_case kind names); empty means the whole body.",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "region_rule": {
+      "type": "object",
+      "description": "Colour override for anatomical regions.",
+      "additionalProperties": false,
+      "required": ["select", "color"],
+      "properties": {
+        "select": { "type": "string", "description": "Structure kind (horn), structure id (leg.front) or node id (ear.left)." },
+        "color": {
+          "type": "string",
+          "pattern": "^(base|belly|accent|feature|#[0-9a-fA-F]{6})$",
+          "description": "base, belly, accent, feature, or a literal #rrggbb."
+        },
+        "from_t": { "$ref": "#/$defs/fx", "description": "0..1; how far along the structure (root to tip) the colour starts. Defaults to 0." },
+        "strength": { "$ref": "#/$defs/fx", "description": "Blend strength 0..1. Defaults to 1." },
+        "roughness": { "$ref": "#/$defs/fx" }
+      }
+    },
+    "marking_program": {
+      "type": "string",
+      "enum": ["dorsal_stripe", "saddle", "mask", "blaze", "socks", "tail_rings", "rosettes", "brindle", "points", "belly"]
+    },
+    "marking": {
+      "type": "object",
+      "description": "A landmark-placed marking program with its chance and strength (docs/organism.md, section 7).",
+      "additionalProperties": false,
+      "required": ["program", "chance", "strength"],
+      "properties": {
+        "program": { "$ref": "#/$defs/marking_program" },
+        "chance": { "type": "string", "description": "Expression giving the probability 0..1 that an individual carries it." },
+        "strength": { "type": "string", "description": "Expression giving the strength 0..1 (so development can fade or deepen it)." },
+        "color": {
+          "type": "string",
+          "pattern": "^(|accent|belly|feature|base|#[0-9a-fA-F]{6})$",
+          "description": "Colour role (accent, belly, feature) or #rrggbb. Empty uses the accent."
+        },
+        "excludes": {
+          "type": "array",
+          "description": "Programs that cannot co-occur with this one; each must be declared in markings.",
+          "items": { "$ref": "#/$defs/marking_program" }
+        }
+      }
+    },
+    "material_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surface", "palettes", "roughness"],
+      "properties": {
+        "surface": { "$ref": "#/$defs/surface_treatment" },
+        "palettes": { "type": "array", "items": { "$ref": "#/$defs/palette" } },
+        "patterns": { "type": "array", "items": { "$ref": "#/$defs/pattern" } },
+        "regions": { "type": "array", "items": { "$ref": "#/$defs/region_rule" } },
+        "roughness": { "$ref": "#/$defs/fx", "description": "Base roughness 0..1." },
+        "countershade": { "$ref": "#/$defs/fx", "description": "Strength of the dorsal-to-ventral gradient toward the belly colour." },
+        "coat": { "type": "string", "description": "Expression for coat thickness 0..1 (drives fur shading and roughness)." },
+        "greying": { "type": "string", "description": "Expression for age greying 0..1." },
+        "sheen": { "type": "string", "description": "Expression for skin sheen 0..1 (aquatic adaptation lowers roughness)." },
+        "markings": {
+          "type": "array",
+          "description": "Marking programs an individual may carry.",
+          "items": { "$ref": "#/$defs/marking" }
+        }
+      }
+    },
+    "animation_def": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locomotion", "capabilities"],
+      "properties": {
+        "locomotion": { "type": "string", "description": "Locomotion controller named after the gait family, such as quadruped or biped." },
+        "capabilities": {
+          "type": "array",
+          "description": "Animations this species supports: idle, walk, run, turn, sit, rest, look, express.",
+          "items": { "type": "string" }
+        },
+        "params": {
+          "type": "object",
+          "description": "Tunable controller parameters, each an expression over p.*, trait.*, shape.*, cond.*, adapt.*, social.*, skill.*, personality.*, art.*, growth and stage_t (see docs/geometry.md).",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}

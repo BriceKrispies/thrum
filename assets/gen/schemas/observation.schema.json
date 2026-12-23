@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/observation/1",
+  "title": "ontogen.observation/1",
+  "description": "A subjective observation submitted from outside (critique observe; docs/design-ir.md, section 10). Mirrors Observation in crates/ontogen-design/src/critique.rs. The subject must exist in the design; observations are kept apart from deterministic findings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "observer",
+    "subject",
+    "category",
+    "severity",
+    "confidence",
+    "summary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ontogen.observation/1"
+    },
+    "observer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "$ref": "#/$defs/subject"
+    },
+    "category": {
+      "enum": [
+        "silhouette",
+        "anatomy",
+        "form",
+        "detail",
+        "surface",
+        "deformation",
+        "art_direction"
+      ],
+      "description": "Categories A to G."
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "violated": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendation": {
+      "type": "array",
+      "items": {
+        "$ref": "https://ontogen.dev/schemas/revision/1#/$defs/op"
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parts"
+      ],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "https://ontogen.dev/schemas/design/1#/$defs/partId"
+          }
+        },
+        "vertices": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    }
+  },
+  "$defs": {
+    "subject": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "part"
+          ],
+          "properties": {
+            "part": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/partId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relation"
+          ],
+          "properties": {
+            "relation": {
+              "$ref": "https://ontogen.dev/schemas/design/1#/$defs/relationId"
+            }
+          }
+        },
+        {
+          "const": "design"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric"
+      ],
+      "properties": {
+        "metric": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "expected": {
+          "$ref": "https://ontogen.dev/schemas/design/1#/$defs/band"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

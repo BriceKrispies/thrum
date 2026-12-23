@@ -1,0 +1,97 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "tail_sway",
+  "params": {},
+  "slots": [],
+  "performance": {
+    "id": "tail-sway",
+    "name": "tail sway",
+    "intent": {
+      "brief": "the tail sways slowly from side to side",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "sway",
+          "label": "sway",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 2.5
+          },
+          "purpose": "one sway of the tail"
+        }
+      ],
+      "looping": true
+    },
+    "layers": [
+      {
+        "id": "tail",
+        "label": "tail",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "cycle",
+            "id": "tail",
+            "span": {
+              "from": {
+                "beat": "sway",
+                "at": 0
+              },
+              "to": {
+                "beat": "sway",
+                "at": 1
+              }
+            },
+            "cycle": "tail_idle",
+            "params": {
+              "rate": {
+                "kind": "value",
+                "value": 0.4
+              },
+              "amount": {
+                "kind": "value",
+                "value": 1.0
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 7
+  }
+}

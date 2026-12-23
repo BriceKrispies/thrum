@@ -1,0 +1,554 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/creature/1",
+  "title": "ontogen.creature/1",
+  "description": "Canonical creature document, the versioned interchange contract. Mirrors CreatureDocument and the types it embeds (DevelopmentState, FeatureAnchor, Injury, FeatureActivation, Contribution and EventLogRef in crates/ontogen-core/src/event.rs; MaterialDescriptor, PatternInstance and ResolvedRegionRule in crates/ontogen-core/src/artifact.rs; and the rest of crates/ontogen-core/src/document.rs). The Rust types are the source of truth. Object types are open: unknown fields are not rejected.",
+  "type": "object",
+  "required": ["contract", "creature_id", "species", "seed", "generator", "anatomy_schema", "genome", "development", "events", "morphology", "material", "rig", "animation", "features", "hashes", "provenance"],
+  "properties": {
+    "contract": {
+      "const": "ontogen.creature/1",
+      "description": "Contract version."
+    },
+    "creature_id": {
+      "type": "string",
+      "description": "Stable creature id derived from species identity, seed and generator version. Branches get a ~<suffix>."
+    },
+    "species": { "$ref": "#/$defs/species_ref" },
+    "seed": {
+      "$ref": "#/$defs/u64",
+      "description": "Genesis seed."
+    },
+    "generator": { "$ref": "#/$defs/generator_info" },
+    "anatomy_schema": {
+      "type": "string",
+      "description": "Anatomical schema reference."
+    },
+    "genome": { "$ref": "#/$defs/genome" },
+    "development": { "$ref": "#/$defs/development_state" },
+    "events": { "$ref": "#/$defs/event_log_ref" },
+    "morphology": { "$ref": "#/$defs/morphology_descriptor" },
+    "material": { "$ref": "#/$defs/material_descriptor" },
+    "rig": { "$ref": "#/$defs/rig_descriptor" },
+    "animation": { "$ref": "#/$defs/animation_capabilities" },
+    "personality": {
+      "description": "Derived personality axes in 0..1 (docs/organism.md, section 2).",
+      "$ref": "#/$defs/fx_map"
+    },
+    "features": { "$ref": "#/$defs/semantic_features" },
+    "assets": {
+      "type": "array",
+      "description": "Typed references to generated assets.",
+      "items": { "$ref": "#/$defs/asset_ref" }
+    },
+    "hashes": { "$ref": "#/$defs/hashes" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "design": { "$ref": "#/$defs/design_record" }
+  },
+  "$defs": {
+    "u32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "u64": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fx": {
+      "type": "number",
+      "minimum": -32768,
+      "exclusiveMaximum": 32768,
+      "description": "Fixed-point value, written as a JSON number."
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 content hash, sha256: followed by 64 lowercase hex digits."
+    },
+    "rgb": {
+      "type": "array",
+      "description": "sRGB colour, components 0..1.",
+      "items": { "$ref": "#/$defs/fx" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "fx_map": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/fx" }
+    },
+    "species_ref": {
+      "type": "object",
+      "required": ["id", "revision", "content_hash"],
+      "properties": {
+        "id": { "type": "string" },
+        "revision": { "$ref": "#/$defs/u32" },
+        "content_hash": {
+          "$ref": "#/$defs/content_hash",
+          "description": "Hash of the canonical species definition; part of the reconstruction identity."
+        },
+        "inline": {
+          "$ref": "https://ontogen.dev/schemas/species/1",
+          "description": "The species definition, inlined so a saved creature stays pinned to its rules."
+        },
+        "uri": {
+          "type": "string",
+          "description": "Relative path to the definition inside an interchange package."
+        }
+      }
+    },
+    "generator_info": {
+      "type": "object",
+      "required": ["version", "rng", "build"],
+      "properties": {
+        "version": { "type": "string", "description": "Generation semantics version." },
+        "rng": { "type": "string", "description": "Random algorithm tag." },
+        "build": { "type": "string", "description": "Crate version of the build that wrote the document (informational, not hashed)." }
+      }
+    },
+    "genome": {
+      "type": "object",
+      "description": "Inherited trait values keyed by trait id.",
+      "required": ["traits"],
+      "properties": {
+        "traits": { "$ref": "#/$defs/fx_map" },
+        "shape_families": {
+          "type": "array",
+          "description": "Shape families the individual inherited: primary first, then secondary. Absent when the species has no shape language.",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "injury": {
+      "type": "object",
+      "required": ["id", "target", "injury", "severity", "healed", "tick"],
+      "properties": {
+        "id": { "type": "string", "description": "Id of the injury event." },
+        "target": { "type": "string" },
+        "injury": { "$ref": "https://ontogen.dev/schemas/event/1#/$defs/injury_kind" },
+        "severity": { "$ref": "#/$defs/fx" },
+        "healed": { "$ref": "#/$defs/fx", "description": "0..1 share of the non-permanent part that has healed." },
+        "tick": { "$ref": "#/$defs/u64" }
+      }
+    },
+    "feature_activation": {
+      "type": "object",
+      "required": ["tick", "event_id"],
+      "properties": {
+        "tick": { "$ref": "#/$defs/u64" },
+        "event_id": {
+          "type": "string",
+          "description": "Event that caused the activation (the time-advancing event for automatic ones)."
+        }
+      }
+    },
+    "contribution": {
+      "type": "object",
+      "description": "One bounded change to one state variable, attributed to the event that caused it.",
+      "required": ["event_id", "variable", "delta", "tick"],
+      "properties": {
+        "event_id": { "type": "string" },
+        "variable": {
+          "type": "string",
+          "description": "State variable, e.g. adapt.aquatic, growth, feature.horns, injury.horn.left."
+        },
+        "delta": { "$ref": "#/$defs/fx" },
+        "tick": {
+          "$ref": "#/$defs/u64",
+          "description": "Tick at which the event's influence on this variable ended."
+        }
+      }
+    },
+    "anchor_coord": {
+      "$ref": "https://ontogen.dev/schemas/event/1#/$defs/anchor_coord"
+    },
+    "feature_anchor": {
+      "type": "object",
+      "description": "A persistent feature tied to semantic anatomy rather than vertex indices.",
+      "required": ["id", "kind", "node", "coord", "size", "strength", "created_tick", "status"],
+      "properties": {
+        "id": { "type": "string", "description": "Stable id (the id of the event that created it)." },
+        "kind": { "type": "string", "description": "scar, truncation, marking, dye, tag or band." },
+        "node": { "type": "string", "description": "Anatomical node id the anchor lives on." },
+        "coord": { "$ref": "#/$defs/anchor_coord" },
+        "size": { "$ref": "#/$defs/fx", "description": "Radius in metres." },
+        "strength": {
+          "$ref": "#/$defs/fx",
+          "description": "0..1 visual strength (scars fade with recovery but never below their permanent floor)."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^(#[0-9a-fA-F]{6})?$",
+          "description": "#rrggbb for cosmetics; empty for scars. Defaults to empty."
+        },
+        "created_tick": { "$ref": "#/$defs/u64" },
+        "status": {
+          "type": "string",
+          "enum": ["active", "migrated", "orphaned"],
+          "description": "active: the anchored node exists. migrated: the node was truncated past the anchor and moved to the new tip. orphaned: the node no longer exists; the anchor is kept but not drawn."
+        }
+      }
+    },
+    "development_state": {
+      "type": "object",
+      "description": "Canonical developmental state. Everything here is deterministic fixed-point data.",
+      "required": [
+        "tick", "stage", "maturation", "growth", "elder", "nutrition", "nutrition_hold", "nourishment",
+        "exposure", "exposure_source", "adaptations", "conditioning", "features", "injuries", "anchors",
+        "removed", "truncated", "applied", "last_order", "ledger"
+      ],
+      "properties": {
+        "tick": { "$ref": "#/$defs/u64" },
+        "stage": { "type": "string", "description": "Current life-stage id." },
+        "maturation": { "$ref": "#/$defs/fx", "description": "Maturation progress 0..1 (integrated growth, before the growth curve)." },
+        "growth": { "$ref": "#/$defs/fx", "description": "Shaped growth 0..1 (maturation through the species growth curve)." },
+        "elder": { "$ref": "#/$defs/fx", "description": "0..1, rises after the species elder_tick." },
+        "nutrition": { "$ref": "#/$defs/fx", "description": "Current nutrition level (1 is neutral)." },
+        "nutrition_hold": { "$ref": "#/$defs/u32", "description": "Ticks the current nutrition level is still held before drifting back." },
+        "nourishment": { "$ref": "#/$defs/fx", "description": "Lifetime mean nutrition, read in expressions as adapt.nourishment (-1..1 around neutral)." },
+        "exposure": {
+          "description": "Temporary exposure per response rule id (read in expressions as temp.<rule id>).",
+          "$ref": "#/$defs/fx_map"
+        },
+        "exposure_source": {
+          "type": "object",
+          "description": "Per response rule id, the id of the last event that added exposure to it.",
+          "additionalProperties": { "type": "string" }
+        },
+        "adaptations": {
+          "description": "Persistent adaptation per response target.",
+          "$ref": "#/$defs/fx_map"
+        },
+        "conditioning": {
+          "description": "Behavioural conditioning per behaviour, -1..1.",
+          "$ref": "#/$defs/fx_map"
+        },
+        "features": {
+          "type": "object",
+          "description": "Active features keyed by feature id.",
+          "additionalProperties": { "$ref": "#/$defs/feature_activation" }
+        },
+        "injuries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/injury" }
+        },
+        "anchors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/feature_anchor" }
+        },
+        "removed": {
+          "type": "array",
+          "description": "Node ids removed by loss injuries.",
+          "items": { "type": "string" }
+        },
+        "truncated": {
+          "type": "object",
+          "description": "Remaining length fraction of truncated nodes, keyed by node id.",
+          "additionalProperties": { "$ref": "#/$defs/fx" }
+        },
+        "social": {
+          "description": "Social experience balance per kind, -1..1 (read in expressions as social.<kind>).",
+          "$ref": "#/$defs/fx_map"
+        },
+        "skills": {
+          "description": "Learned skills, 0..1 (read in expressions as skill.<name>).",
+          "$ref": "#/$defs/fx_map"
+        },
+        "applied": {
+          "type": "array",
+          "description": "Ids of every applied event, in application order (idempotency ledger).",
+          "items": { "type": "string" }
+        },
+        "last_order": {
+          "type": "array",
+          "description": "Full ordering key [tick, seq, id] of the last applied event.",
+          "prefixItems": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "integer", "minimum": 0 },
+            { "type": "string" }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "ledger": {
+          "type": "array",
+          "description": "Causal ledger: which event moved which variable by how much.",
+          "items": { "$ref": "#/$defs/contribution" }
+        }
+      }
+    },
+    "event_log_ref": {
+      "type": "object",
+      "description": "Reference to (and optionally the content of) an ordered event log.",
+      "required": ["count", "hash"],
+      "properties": {
+        "count": { "$ref": "#/$defs/u64" },
+        "hash": {
+          "$ref": "#/$defs/content_hash",
+          "description": "Hash of the canonical JSON array of events."
+        },
+        "inline": {
+          "type": "array",
+          "description": "Events inlined in standalone creature files.",
+          "items": { "$ref": "https://ontogen.dev/schemas/event/1" }
+        },
+        "uri": {
+          "type": "string",
+          "description": "Relative path to an NDJSON log inside an interchange package."
+        }
+      }
+    },
+    "node_summary": {
+      "type": "object",
+      "required": ["id", "structure", "kind", "role", "parent", "length"],
+      "properties": {
+        "id": { "type": "string" },
+        "structure": { "type": "string" },
+        "kind": { "type": "string" },
+        "role": { "type": "string" },
+        "parent": { "type": ["string", "null"] },
+        "length": { "$ref": "#/$defs/fx", "description": "Chain length in metres, quantized." }
+      }
+    },
+    "morphology_descriptor": {
+      "type": "object",
+      "description": "What the creature currently looks like, in semantic terms.",
+      "required": ["params", "nodes", "topology_hash", "height", "length"],
+      "properties": {
+        "params": {
+          "description": "Phenotype parameter values.",
+          "$ref": "#/$defs/fx_map"
+        },
+        "nodes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/node_summary" }
+        },
+        "topology_hash": {
+          "$ref": "#/$defs/content_hash",
+          "description": "Hash over the node ids and parent links (changes only when topology changes)."
+        },
+        "height": { "$ref": "#/$defs/fx" },
+        "length": { "$ref": "#/$defs/fx" }
+      }
+    },
+    "pattern_instance": {
+      "type": "object",
+      "required": ["kind", "scale", "contrast", "seed", "regions"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["none", "spots", "stripes", "patches"]
+        },
+        "scale": { "$ref": "#/$defs/fx", "description": "Feature size in metres." },
+        "contrast": { "$ref": "#/$defs/fx" },
+        "seed": {
+          "$ref": "#/$defs/u64",
+          "description": "Seed of the pattern's own noise stream."
+        },
+        "regions": {
+          "type": "array",
+          "description": "Structure kinds covered; empty means the whole body.",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "resolved_region_rule": {
+      "type": "object",
+      "required": ["select", "color", "from_t", "strength", "roughness"],
+      "properties": {
+        "select": { "type": "string" },
+        "color": { "$ref": "#/$defs/rgb" },
+        "from_t": { "$ref": "#/$defs/fx" },
+        "strength": { "$ref": "#/$defs/fx" },
+        "roughness": {
+          "anyOf": [{ "$ref": "#/$defs/fx" }, { "type": "null" }]
+        }
+      }
+    },
+    "material_descriptor": {
+      "type": "object",
+      "description": "Fully resolved, renderer-independent description of a creature's surface.",
+      "required": [
+        "surface", "palette", "base", "belly", "accent", "feature", "eye", "pattern", "region_rules",
+        "countershade", "roughness", "metallic", "coat", "greying", "sheen", "marks"
+      ],
+      "properties": {
+        "surface": {
+          "type": "string",
+          "enum": ["fur", "scales", "skin"]
+        },
+        "palette": { "type": "string" },
+        "base": { "$ref": "#/$defs/rgb" },
+        "belly": { "$ref": "#/$defs/rgb" },
+        "accent": { "$ref": "#/$defs/rgb" },
+        "feature": { "$ref": "#/$defs/rgb" },
+        "eye": { "$ref": "#/$defs/rgb" },
+        "pattern": { "$ref": "#/$defs/pattern_instance" },
+        "region_rules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/resolved_region_rule" }
+        },
+        "countershade": { "$ref": "#/$defs/fx" },
+        "roughness": { "$ref": "#/$defs/fx" },
+        "metallic": { "$ref": "#/$defs/fx" },
+        "coat": { "$ref": "#/$defs/fx", "description": "Coat thickness 0..1." },
+        "greying": { "$ref": "#/$defs/fx", "description": "Age greying 0..1." },
+        "sheen": { "$ref": "#/$defs/fx", "description": "Wet or sleek sheen 0..1." },
+        "marks": {
+          "type": "array",
+          "description": "Scars and cosmetic marks, anchored to semantic anatomy.",
+          "items": { "$ref": "#/$defs/feature_anchor" }
+        }
+      }
+    },
+    "bone_summary": {
+      "type": "object",
+      "required": ["id", "parent", "role"],
+      "properties": {
+        "id": { "type": "string" },
+        "parent": { "type": ["string", "null"] },
+        "role": { "type": "string" }
+      }
+    },
+    "rig_descriptor": {
+      "type": "object",
+      "required": ["bones", "topology_hash"],
+      "properties": {
+        "bones": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/bone_summary" }
+        },
+        "topology_hash": { "$ref": "#/$defs/content_hash" }
+      }
+    },
+    "animation_capabilities": {
+      "type": "object",
+      "required": ["locomotion", "animations", "params"],
+      "properties": {
+        "locomotion": { "type": "string" },
+        "animations": {
+          "type": "array",
+          "description": "Animations that can be evaluated and baked.",
+          "items": { "type": "string" }
+        },
+        "params": {
+          "description": "Resolved controller parameters.",
+          "$ref": "#/$defs/fx_map"
+        }
+      }
+    },
+    "semantic_features": {
+      "type": "object",
+      "required": ["active", "anchors"],
+      "properties": {
+        "active": {
+          "type": "array",
+          "description": "Active feature ids.",
+          "items": { "type": "string" }
+        },
+        "anchors": {
+          "type": "array",
+          "description": "Ids of persistent anchors (scars, marks, truncations); details live in development.anchors.",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "asset_ref": {
+      "type": "object",
+      "description": "Typed reference to a generated asset.",
+      "required": ["id", "kind", "role", "uri", "hash"],
+      "properties": {
+        "id": { "type": "string", "description": "asset:<kind>/<name>." },
+        "kind": { "type": "string", "description": "glb, png, events, species or schema." },
+        "role": { "type": "string", "description": "current, stage:<id>, screenshot:<view>, ..." },
+        "uri": { "type": "string", "description": "Relative path." },
+        "hash": { "$ref": "#/$defs/content_hash" }
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "required": ["state", "genome", "events", "species"],
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/content_hash",
+          "description": "Hash of the reconstruction identity plus canonical state."
+        },
+        "genome": { "$ref": "#/$defs/content_hash" },
+        "events": { "$ref": "#/$defs/content_hash" },
+        "species": { "$ref": "#/$defs/content_hash" },
+        "geometry": {
+          "$ref": "#/$defs/content_hash",
+          "description": "Geometry hash at medium quality, when geometry has been generated."
+        },
+        "rig": { "$ref": "#/$defs/content_hash" }
+      }
+    },
+    "branch_origin": {
+      "type": "object",
+      "required": ["creature_id", "tick", "state_hash", "event_count"],
+      "properties": {
+        "creature_id": { "type": "string" },
+        "tick": { "$ref": "#/$defs/u64" },
+        "state_hash": { "$ref": "#/$defs/content_hash" },
+        "event_count": { "$ref": "#/$defs/u64" }
+      }
+    },
+    "design_record": {
+      "type": "object",
+      "description": "Authoring state (docs/design-ir.md, section 9; DesignRecord in crates/ontogen-core/src/document.rs): the art-direction profile the creature's design is resolved under and its append-only log of recorded design revisions. Absent for a creature as generated. A design section with the default profile and an empty log hashes like an absent one; any other enters the state hash.",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "description": "Art-direction profile id (ontogen.artprofile/1); storybook when omitted."
+        },
+        "revisions": {
+          "type": "object",
+          "description": "The revision log, as schemas/revision.schema.json describes it: the revisions in log order and the effective head. Applying the log re-checks every revision id.",
+          "required": ["revisions"],
+          "properties": {
+            "revisions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "seq", "ops", "reason", "author"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^rev-[0-9a-f]{16}$" },
+                  "parent": { "type": ["string", "null"] },
+                  "seq": { "$ref": "#/$defs/u32" },
+                  "ops": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["op"] } },
+                  "reason": { "type": "string" },
+                  "author": { "type": "object", "required": ["kind", "name"] }
+                }
+              }
+            },
+            "head": {
+              "type": ["string", "null"],
+              "pattern": "^rev-[0-9a-f]{16}$"
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["created_by", "operations"],
+      "properties": {
+        "created_by": {
+          "type": "string",
+          "description": "Tool that created the document, e.g. ontogen-cli 0.1.0."
+        },
+        "operations": {
+          "type": "array",
+          "description": "Operations that produced this document, oldest first (generate, event:<id>, import, ...).",
+          "items": { "type": "string" }
+        },
+        "branched_from": { "$ref": "#/$defs/branch_origin" },
+        "imported_from": {
+          "type": "string",
+          "description": "Package or file this document was imported from."
+        }
+      }
+    }
+  }
+}

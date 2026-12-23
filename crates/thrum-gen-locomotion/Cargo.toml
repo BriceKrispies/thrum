@@ -1,0 +1,18 @@
+[package]
+name = "thrum-gen-locomotion"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Locomotion planning: mechanisms chosen from the articulation, gait patterns on girdles, root trajectories, footfalls on the scene's ground, swing arcs, steps and leaps."
+
+[dependencies]
+thrum-gen-core.workspace = true
+thrum-gen-rig.workspace = true
+thrum-gen-motion.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+thrum-gen-animation.workspace = true

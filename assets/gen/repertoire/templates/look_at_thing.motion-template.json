@@ -1,0 +1,245 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "look_at_thing",
+  "params": {
+    "steadiness": {
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "doc": "how much the ears perk while looking"
+    },
+    "pull_back": {
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "how far the head draws up and back for a target close to the body"
+    }
+  },
+  "slots": [
+    {
+      "name": "subject",
+      "doc": "what the intention is about"
+    }
+  ],
+  "performance": {
+    "id": "look-at-thing",
+    "name": "look at thing",
+    "intent": {
+      "brief": "turn the head to something and keep looking",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "turn_head",
+          "label": "turn head",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.4
+          },
+          "purpose": "orient to it"
+        },
+        {
+          "id": "fixate",
+          "label": "fixate",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 1
+          },
+          "purpose": "keep watching"
+        },
+        {
+          "id": "release",
+          "label": "release",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.3
+          },
+          "purpose": "let go"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "attention",
+        "label": "attention",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "gesture",
+            "id": "ears_up",
+            "at": {
+              "beat": "turn_head",
+              "at": 0
+            },
+            "gesture": "ear_perk",
+            "duration": 0.24,
+            "params": {
+              "amount": {
+                "$": "steadiness"
+              }
+            }
+          },
+          {
+            "kind": "poses",
+            "id": "draw_back",
+            "span": null,
+            "keys": [
+              {
+                "id": "neutral",
+                "at": {
+                  "beat": "turn_head",
+                  "at": 0
+                },
+                "role": "key",
+                "pose": {
+                  "neck:lift": 0,
+                  "head:pitch": 0
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "the body's own carriage"
+              },
+              {
+                "id": "drawn",
+                "at": {
+                  "beat": "turn_head",
+                  "at": 1
+                },
+                "role": "key",
+                "pose": {
+                  "neck:lift": {
+                    "$": "pull_back",
+                    "scale": 0.4
+                  },
+                  "head:pitch": {
+                    "$": "pull_back",
+                    "scale": 8
+                  }
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "neck up, head back for a near target"
+              },
+              {
+                "id": "drawn_held",
+                "at": {
+                  "beat": "release",
+                  "at": 0
+                },
+                "role": "key",
+                "pose": {
+                  "neck:lift": {
+                    "$": "pull_back",
+                    "scale": 0.4
+                  },
+                  "head:pitch": {
+                    "$": "pull_back",
+                    "scale": 8
+                  }
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "held through the look"
+              },
+              {
+                "id": "released",
+                "at": {
+                  "beat": "release",
+                  "at": 1
+                },
+                "role": "key",
+                "pose": {
+                  "neck:lift": 0,
+                  "head:pitch": 0
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "back to the body's carriage"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "watch",
+        "spec": {
+          "kind": "look_at",
+          "target": {
+            "kind": "scene",
+            "id": "subject"
+          },
+          "head_share": 0.4,
+          "eyes": true
+        },
+        "span": {
+          "from": {
+            "beat": "turn_head",
+            "at": 0
+          },
+          "to": {
+            "beat": "release",
+            "at": 1
+          }
+        },
+        "blend_in": 0.3,
+        "blend_out": 0.25,
+        "weight": 1,
+        "tolerance": 4
+      }
+    ],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 13
+  }
+}

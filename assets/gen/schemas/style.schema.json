@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/style/1",
+  "title": "ontogen.style/1",
+  "description": "A style (docs/motion-ir.md section 8): reusable movement characteristics. Mirrors Style in crates/ontogen-motion/src/style.rs. The type carries no schema string, so the document has none.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "values",
+    "notes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identifier, a slug."
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Style key to value; `tempo.<beat id>` keys are valid for any beat."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free text."
+    }
+  },
+  "$defs": {}
+}

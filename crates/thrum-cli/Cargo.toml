@@ -1,0 +1,20 @@
+[package]
+name = "thrum-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "thrum"
+path = "src/main.rs"
+
+[dependencies]
+thrum-core.workspace = true
+thrum-sim.workspace = true
+thrum-render.workspace = true
+thrum-tools.workspace = true
+thrum-live.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+clap = { version = "4", features = ["derive"] }

@@ -1,0 +1,16 @@
+[package]
+name = "thrum-gen-deform-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+thrum-core.workspace = true
+thrum-gen.workspace = true
+thrum-gen-bridge.workspace = true
+thrum-gen-core.workspace = true
+thrum-gen-deform = { path = "../thrum-gen-deform" }
+thrum-gen-rig = { path = "../thrum-gen-rig" }

@@ -1,0 +1,4041 @@
+{
+  "schema": "ontogen.graph/1",
+  "base": {
+    "id": "quadruped",
+    "name": "Postures of a quadruped",
+    "postures": [
+      {
+        "id": "stand",
+        "family": "upright",
+        "class": "standing",
+        "stable": true,
+        "notes": "four or more supports bear weight, legs bent a little",
+        "supports": [
+          {
+            "select": "@supports",
+            "state": "planted",
+            "count": [
+              4,
+              99
+            ]
+          }
+        ],
+        "rests": [],
+        "reach": [
+          {
+            "select": "@supports",
+            "ratio": [
+              0.8,
+              0.97
+            ]
+          }
+        ],
+        "placement": [
+          {
+            "select": "@supports",
+            "fore_aft_len": [
+              -0.15,
+              0.15
+            ],
+            "lateral_len": [
+              -0.1,
+              0.1
+            ]
+          }
+        ],
+        "body": {
+          "height": [
+            0.88,
+            1.0
+          ],
+          "fore_aft_len": [
+            -0.2,
+            0.2
+          ],
+          "pitch_deg": [
+            -8.0,
+            8.0
+          ],
+          "roll_deg": [
+            -5.0,
+            5.0
+          ]
+        },
+        "motion": {
+          "speed": [
+            0.0,
+            0.15
+          ],
+          "yaw_rate_deg": [
+            -30.0,
+            30.0
+          ]
+        },
+        "pose": {
+          "neck:bend": 0.0,
+          "head:pitch": 0.0,
+          "tail:lift": 0.0
+        }
+      },
+      {
+        "id": "stand_alert",
+        "family": "upright",
+        "class": "standing",
+        "stable": true,
+        "notes": "taller: legs straight, chest and head up",
+        "supports": [
+          {
+            "select": "@supports",
+            "state": "planted",
+            "count": [
+              4,
+              99
+            ]
+          }
+        ],
+        "rests": [],
+        "reach": [
+          {
+            "select": "@supports",
+            "ratio": [
+              0.88,
+              0.97
+            ]
+          }
+        ],
+        "placement": [
+          {
+            "select": "@supports",
+            "fore_aft_len": [
+              -0.15,
+              0.15
+            ],
+            "lateral_len": [
+              -0.1,
+              0.1
+            ]
+          }
+        ],
+        "body": {
+          "height": [
+            0.93,
+            1.0
+          ],
+          "fore_aft_len": [
+            -0.2,
+            0.2
+          ],
+          "pitch_deg": [
+            -10.0,
+            0.0
+          ],
+          "roll_deg": [
+            -5.0,
+            5.0
+          ]
+        },
+        "motion": {
+          "speed": [
+            0.0,
+            0.15
+          ],
+          "yaw_rate_deg": [
+            -30.0,
+            30.0
+          ]
+        },
+        "pose": {
+          "neck:bend": 0.35,
+          "head:pitch": 6.0,
+          "tail:lift": 0.5
+        }
+      },
+      {
+        "id": "sit",
+        "family": "seated",
+        "class": "sitting",
+        "stable": true,
+        "notes": "haunches down, back sloped up toward the head, forelegs straight, hind feet lying forward with the hocks on the ground",
+        "supports": [
+          {
+            "select": "girdle:0",
+            "state": "planted",
+            "count": [
+              2,
+              2
+            ]
+          },
+          {
+            "select": "girdle:last",
+            "state": "resting",
+            "count": [
+              2,
+              2
+            ]
+          }
+        ],
+        "rests": [
+          {
+            "id": "haunch_left",
+            "on": "rump.left",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          },
+          {
+            "id": "haunch_right",
+            "on": "rump.right",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          },
+          {
+            "id": "hock_left",
+            "on": "hock.left",
+            "offset_len": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius_len": 0.0,
+            "required": true,
+            "tolerance_len": 0.07
+          },
+          {
+            "id": "hock_right",
+            "on": "hock.right",
+            "offset_len": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius_len": 0.0,
+            "required": true,
+            "tolerance_len": 0.07
+          }
+        ],
+        "reach": [
+          {
+            "select": "girdle:0",
+            "ratio": [
+              0.85,
+              0.97
+            ]
+          },
+          {
+            "select": "girdle:last",
+            "ratio": [
+              0.0,
+              0.76
+            ]
+          }
+        ],
+        "placement": [
+          {
+            "select": "girdle:0",
+            "fore_aft_len": [
+              -0.8,
+              0.0
+            ],
+            "lateral_len": [
+              -0.3,
+              0.3
+            ]
+          },
+          {
+            "select": "girdle:last",
+            "fore_aft_len": [
+              -0.8,
+              1.8
+            ],
+            "lateral_len": [
+              -0.8,
+              0.8
+            ]
+          }
+        ],
+        "body": {
+          "height": [
+            0.15,
+            0.9
+          ],
+          "fore_aft_len": [
+            -1.6,
+            0.6
+          ],
+          "pitch_deg": [
+            -35.0,
+            -8.0
+          ],
+          "roll_deg": [
+            -5.0,
+            5.0
+          ]
+        },
+        "motion": {
+          "speed": [
+            0.0,
+            0.15
+          ],
+          "yaw_rate_deg": [
+            -30.0,
+            30.0
+          ]
+        },
+        "pose": {
+          "torso:bend": 0.2,
+          "neck:bend": 0.0,
+          "tail:lift": -0.3,
+          "leg.hind.left/foot:pitch": -90.0,
+          "leg.hind.right/foot:pitch": -90.0
+        }
+      },
+      {
+        "id": "lie",
+        "family": "recumbent",
+        "class": "lying",
+        "stable": true,
+        "notes": "sphinx: belly, chest and haunches on the ground, forelegs lying forward, hind feet lying forward beside the haunches, head up",
+        "supports": [
+          {
+            "select": "girdle:0",
+            "state": "resting",
+            "count": [
+              2,
+              2
+            ]
+          },
+          {
+            "select": "girdle:last",
+            "state": "resting",
+            "count": [
+              2,
+              2
+            ]
+          }
+        ],
+        "rests": [
+          {
+            "id": "belly",
+            "on": "belly",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          },
+          {
+            "id": "chest",
+            "on": "chest",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          },
+          {
+            "id": "haunch_left",
+            "on": "rump.left",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          },
+          {
+            "id": "haunch_right",
+            "on": "rump.right",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          }
+        ],
+        "reach": [
+          {
+            "select": "@supports",
+            "ratio": [
+              0.0,
+              0.97
+            ]
+          }
+        ],
+        "placement": [
+          {
+            "select": "girdle:0&side:left",
+            "fore_aft_len": [
+              0.35,
+              0.9
+            ],
+            "lateral_len": [
+              -0.1,
+              0.6
+            ]
+          },
+          {
+            "select": "girdle:0&side:right",
+            "fore_aft_len": [
+              0.35,
+              0.9
+            ],
+            "lateral_len": [
+              -0.6,
+              0.1
+            ]
+          },
+          {
+            "select": "girdle:last&side:left",
+            "fore_aft_len": [
+              0.0,
+              0.8
+            ],
+            "lateral_len": [
+              0.0,
+              0.9
+            ]
+          },
+          {
+            "select": "girdle:last&side:right",
+            "fore_aft_len": [
+              0.0,
+              0.8
+            ],
+            "lateral_len": [
+              -0.9,
+              0.0
+            ]
+          }
+        ],
+        "body": {
+          "height": [
+            0.1,
+            0.6
+          ],
+          "fore_aft_len": [
+            -0.1,
+            0.1
+          ],
+          "pitch_deg": [
+            -35.0,
+            25.0
+          ],
+          "roll_deg": [
+            -6.0,
+            6.0
+          ]
+        },
+        "motion": {
+          "speed": [
+            0.0,
+            0.15
+          ],
+          "yaw_rate_deg": [
+            -30.0,
+            30.0
+          ]
+        },
+        "pose": {
+          "torso:bend": -0.25,
+          "neck:bend": 0.5,
+          "neck:lift": 0.2,
+          "head:pitch": 0.0,
+          "tail:lift": -0.3
+        }
+      },
+      {
+        "id": "crouch",
+        "family": "crouched",
+        "class": "crouching",
+        "stable": true,
+        "notes": "low over bent legs, ready to move",
+        "supports": [
+          {
+            "select": "@supports",
+            "state": "planted",
+            "count": [
+              4,
+              4
+            ]
+          }
+        ],
+        "rests": [],
+        "reach": [
+          {
+            "select": "@supports",
+            "ratio": [
+              0.8,
+              0.92
+            ]
+          }
+        ],
+        "placement": [
+          {
+            "select": "@supports",
+            "fore_aft_len": [
+              -0.2,
+              0.3
+            ],
+            "lateral_len": [
+              -0.15,
+              0.15
+            ]
+          }
+        ],
+        "body": {
+          "height": [
+            0.55,
+            0.8
+          ],
+          "fore_aft_len": [
+            -0.3,
+            0.3
+          ],
+          "pitch_deg": [
+            0.0,
+            15.0
+          ],
+          "roll_deg": [
+            -5.0,
+            5.0
+          ]
+        },
+        "motion": {
+          "speed": [
+            0.0,
+            0.15
+          ],
+          "yaw_rate_deg": [
+            -30.0,
+            30.0
+          ]
+        },
+        "pose": {
+          "neck:bend": -0.2,
+          "tail:lift": -0.2
+        }
+      },
+      {
+        "id": "stand_free_hind_right",
+        "family": "upright",
+        "class": "standing",
+        "stable": true,
+        "notes": "three-legged stand: weight over the left hind and both front feet, the right hind foot held up",
+        "supports": [
+          {
+            "select": "leg.hind.right/foot",
+            "state": "free",
+            "count": [
+              1,
+              1
+            ]
+          },
+          {
+            "select": "@supports&!leg.hind.right/foot",
+            "state": "planted",
+            "count": [
+              3,
+              3
+            ]
+          }
+        ],
+        "rests": [],
+        "reach": [
+          {
+            "select": "@supports&!leg.hind.right/foot",
+            "ratio": [
+              0.8,
+              0.97
+            ]
+          },
+          {
+            "select": "leg.hind.right/foot",
+            "ratio": [
+              0.3,
+              0.8
+            ]
+          }
+        ],
+        "placement": [
+          {
+            "select": "@supports&!leg.hind.right/foot",
+            "fore_aft_len": [
+              -0.15,
+              0.15
+            ],
+            "lateral_len": [
+              -0.1,
+              0.1
+            ]
+          }
+        ],
+        "body": {
+          "height": [
+            0.88,
+            1.0
+          ],
+          "fore_aft_len": [
+            -0.2,
+            0.2
+          ],
+          "pitch_deg": [
+            -8.0,
+            8.0
+          ],
+          "roll_deg": [
+            -12.0,
+            12.0
+          ]
+        },
+        "motion": {
+          "speed": [
+            0.0,
+            0.15
+          ],
+          "yaw_rate_deg": [
+            -30.0,
+            30.0
+          ]
+        },
+        "pose": {
+          "attitude:shift": 0.8,
+          "leg.hind.right/foot:pos.y": 0.45,
+          "leg.hind.right/foot:pos.z": 0.25
+        }
+      }
+    ],
+    "performances": [
+      {
+        "id": "stand_idle",
+        "family": "idle",
+        "kind": "hold",
+        "performance": {
+          "kind": "file",
+          "path": "templates/stand_idle.motion-template.json",
+          "hash": "sha256:5a26eb31c3809fd765ecd12223a9a4515eb6905de6390ee9605d9a498b3565d5"
+        },
+        "contract": {
+          "entry": [
+            {
+              "posture": "stand"
+            }
+          ],
+          "holds": "stand",
+          "claims": [],
+          "exit": [
+            {
+              "posture": "stand",
+              "when": {
+                "kind": "end"
+              }
+            }
+          ],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 1,
+        "styles": [],
+        "schedule": null,
+        "notes": "standing at ease over the realised stand"
+      },
+      {
+        "id": "stand_alert",
+        "family": "idle",
+        "kind": "hold",
+        "performance": {
+          "kind": "file",
+          "path": "templates/stand_alert.motion-template.json",
+          "hash": "sha256:99097676aec3dc16c0588a1ce535963faf40230af12d216dbea2b789e7464a39"
+        },
+        "contract": {
+          "entry": [
+            {
+              "posture": "stand_alert"
+            }
+          ],
+          "holds": "stand_alert",
+          "claims": [],
+          "exit": [
+            {
+              "posture": "stand_alert",
+              "when": {
+                "kind": "end"
+              }
+            }
+          ],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 1,
+        "styles": [],
+        "schedule": null,
+        "notes": "standing alert: ears up, head held, small scans"
+      },
+      {
+        "id": "sit_idle",
+        "family": "idle",
+        "kind": "hold",
+        "performance": {
+          "kind": "file",
+          "path": "templates/sit_idle.motion-template.json",
+          "hash": "sha256:ba1eac5a84d7971321add0945e847d1412a83f82c18e80ab717266f0322c8984"
+        },
+        "contract": {
+          "entry": [
+            {
+              "posture": "sit"
+            }
+          ],
+          "holds": "sit",
+          "claims": [],
+          "exit": [
+            {
+              "posture": "sit",
+              "when": {
+                "kind": "end"
+              }
+            }
+          ],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 1,
+        "styles": [],
+        "schedule": null,
+        "notes": "sitting at ease over the realised sit"
+      },
+      {
+        "id": "lie_rest",
+        "family": "rest",
+        "kind": "hold",
+        "performance": {
+          "kind": "file",
+          "path": "templates/lie_rest.motion-template.json",
+          "hash": "sha256:450af0da7c15dfd988e2b4da12455b2c3d186bdc0f99b7506bafa5cd9a5aceeb"
+        },
+        "contract": {
+          "entry": [
+            {
+              "posture": "lie"
+            }
+          ],
+          "holds": "lie",
+          "claims": [],
+          "exit": [
+            {
+              "posture": "lie",
+              "when": {
+                "kind": "end"
+              }
+            }
+          ],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 1,
+        "styles": [],
+        "schedule": null,
+        "notes": "lying at rest over the realised lie (needs the lie posture to realise)"
+      },
+      {
+        "id": "breathe",
+        "family": "idle",
+        "kind": "activity",
+        "performance": {
+          "kind": "file",
+          "path": "templates/breathe.motion-template.json",
+          "hash": "sha256:df44e29e958611d9429dafc61191ea04f0f0ecd54850868ca25ebefe256c2a12"
+        },
+        "contract": {
+          "entry": [],
+          "holds": null,
+          "claims": [
+            {
+              "resource": "torso",
+              "mode": "additive"
+            },
+            {
+              "resource": "body",
+              "mode": "additive"
+            }
+          ],
+          "exit": [],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "continue",
+            "max_age_s": 1000.0,
+            "posture": "*"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 0,
+        "styles": [],
+        "schedule": null,
+        "notes": "ambient: started at the start, runs in every posture"
+      },
+      {
+        "id": "look_around",
+        "family": "attend",
+        "kind": "activity",
+        "performance": {
+          "kind": "file",
+          "path": "templates/look_around.motion-template.json",
+          "hash": "sha256:8aaddf2c882210465d32fe58f15de287155dbe036eefa7c208b0829c28577984"
+        },
+        "contract": {
+          "entry": [],
+          "holds": "family:upright",
+          "claims": [
+            {
+              "resource": "head",
+              "mode": "additive"
+            },
+            {
+              "resource": "neck",
+              "mode": "additive"
+            }
+          ],
+          "exit": [],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "continue",
+            "max_age_s": 1000.0,
+            "posture": "*"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 0,
+        "styles": [],
+        "schedule": null,
+        "notes": "ambient: an occasional glance to each side; suspended while the body is not upright"
+      },
+      {
+        "id": "tail_sway",
+        "family": "idle",
+        "kind": "activity",
+        "performance": {
+          "kind": "file",
+          "path": "templates/tail_sway.motion-template.json",
+          "hash": "sha256:dc1aa3f38b6e1c5effc3a1a2dceedc644d32677d394ebf3df1fe305e48f5e8a8"
+        },
+        "contract": {
+          "entry": [],
+          "holds": null,
+          "claims": [
+            {
+              "resource": "tail",
+              "mode": "additive"
+            }
+          ],
+          "exit": [],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "continue",
+            "max_age_s": 1000.0,
+            "posture": "*"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 0,
+        "styles": [],
+        "schedule": null,
+        "notes": "ambient: slow tail sway"
+      },
+      {
+        "id": "ear_twitch",
+        "family": "idle",
+        "kind": "activity",
+        "performance": {
+          "kind": "file",
+          "path": "templates/ear_twitch.motion-template.json",
+          "hash": "sha256:258078a484b4c6f948ad3374c771010fe57a9b5b044bb49fc3e559f33623d280"
+        },
+        "contract": {
+          "entry": [],
+          "holds": null,
+          "claims": [
+            {
+              "resource": "@ears",
+              "mode": "additive"
+            }
+          ],
+          "exit": [],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 0,
+        "styles": [],
+        "schedule": {
+          "every_s": [
+            1.5,
+            4.0
+          ],
+          "when": [],
+          "weight": 1.0,
+          "cooldown_s": 0.5
+        },
+        "notes": "scheduled: a quick flick of the ears"
+      },
+      {
+        "id": "weight_shift",
+        "family": "idle",
+        "kind": "activity",
+        "performance": {
+          "kind": "file",
+          "path": "templates/weight_shift.motion-template.json",
+          "hash": "sha256:12180a7c1823aebc8e4fc32aa444e03cef5b7380f4d06cdc53d6f6278c5c6b8a"
+        },
+        "contract": {
+          "entry": [],
+          "holds": "family:upright",
+          "claims": [
+            {
+              "resource": "body",
+              "mode": "additive"
+            }
+          ],
+          "exit": [],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [],
+        "binds": [],
+        "priority": 0,
+        "styles": [],
+        "schedule": {
+          "every_s": [
+            4.0,
+            8.0
+          ],
+          "when": [],
+          "weight": 1.0,
+          "cooldown_s": 1.0
+        },
+        "notes": "scheduled: the body eases to one side and back"
+      },
+      {
+        "id": "scratch_ear",
+        "family": "groom",
+        "kind": "action",
+        "performance": {
+          "kind": "file",
+          "path": "templates/scratch_ear.motion-template.json",
+          "hash": "sha256:f970e94cfd48a3a715f5cd00ec1c63bff51ea0038d62457b6d9531430419d697"
+        },
+        "contract": {
+          "entry": [
+            {
+              "posture": "family:upright"
+            }
+          ],
+          "holds": null,
+          "claims": [
+            {
+              "resource": "girdle:last&side:right",
+              "mode": "support_free",
+              "beats": [
+                "reach",
+                "scratch"
+              ]
+            },
+            {
+              "resource": "head",
+              "mode": "exclusive"
+            },
+            {
+              "resource": "neck",
+              "mode": "exclusive"
+            }
+          ],
+          "exit": [
+            {
+              "posture": "entry",
+              "when": {
+                "kind": "end"
+              }
+            }
+          ],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [
+          "groom"
+        ],
+        "binds": [],
+        "priority": 1,
+        "styles": [],
+        "schedule": null,
+        "notes": "needs the rear right support free: from a stand the hold reorganises onto three supports first"
+      },
+      {
+        "id": "shake",
+        "family": "groom",
+        "kind": "action",
+        "performance": {
+          "kind": "file",
+          "path": "templates/shake.motion-template.json",
+          "hash": "sha256:e807fe72e048bd1c1c8d6273f03bde90fde588cddca89a1c99722ab691ed0d78"
+        },
+        "contract": {
+          "entry": [],
+          "holds": null,
+          "claims": [
+            {
+              "resource": "head",
+              "mode": "exclusive"
+            },
+            {
+              "resource": "@ears",
+              "mode": "exclusive"
+            },
+            {
+              "resource": "body",
+              "mode": "additive"
+            }
+          ],
+          "exit": [
+            {
+              "posture": "entry",
+              "when": {
+                "kind": "end"
+              }
+            }
+          ],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [
+          "shake"
+        ],
+        "binds": [],
+        "priority": 1,
+        "styles": [],
+        "schedule": null,
+        "notes": "a head shake, from any posture"
+      },
+      {
+        "id": "startle",
+        "family": "react",
+        "kind": "reaction",
+        "performance": {
+          "kind": "file",
+          "path": "templates/startle.motion-template.json",
+          "hash": "sha256:e4ad0547b4e4b33ad8cf4e8273568b963092a4dec48427f738ab7da0ec1218b4"
+        },
+        "contract": {
+          "entry": [],
+          "holds": null,
+          "claims": [
+            {
+              "resource": "head",
+              "mode": "exclusive",
+              "beats": [
+                "flinch",
+                "freeze"
+              ]
+            },
+            {
+              "resource": "neck",
+              "mode": "exclusive",
+              "beats": [
+                "flinch",
+                "freeze"
+              ]
+            },
+            {
+              "resource": "@ears",
+              "mode": "exclusive",
+              "beats": [
+                "flinch",
+                "freeze"
+              ]
+            },
+            {
+              "resource": "tail",
+              "mode": "exclusive",
+              "beats": [
+                "flinch",
+                "freeze"
+              ]
+            },
+            {
+              "resource": "body",
+              "mode": "additive",
+              "beats": [
+                "flinch"
+              ]
+            }
+          ],
+          "exit": [
+            {
+              "posture": "entry",
+              "when": {
+                "kind": "end"
+              }
+            }
+          ],
+          "interrupts": {
+            "default": {
+              "kind": "free"
+            }
+          },
+          "resume": {
+            "kind": "none"
+          },
+          "effects": [],
+          "sync": []
+        },
+        "serves": [
+          "startle"
+        ],
+        "binds": [],
+        "priority": 10,
+        "styles": [],
+        "schedule": null,
+        "notes": "pre-empts: composes over anything; a request may chain a hold to it (startle then stand_alert)"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "sit_down",
+        "from": "family:upright",
+        "to": "family:seated",
+        "when": [],
+        "priority": 0,
+        "intent": "Lower the hindquarters under control and settle onto the haunches.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "ready",
+              "act": {
+                "kind": "anticipate",
+                "amount": 0.3
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "shift",
+              "act": {
+                "kind": "shift_weight",
+                "off": "girdle:last",
+                "onto": "girdle:0",
+                "amount": 0.45
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.6,
+                "offset_s": 0
+              },
+              "share": 0.12,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [
+                {
+                  "kind": "loaded",
+                  "select": "girdle:last",
+                  "load": [
+                    0,
+                    0.08
+                  ]
+                }
+              ],
+              "guarantees": [
+                {
+                  "kind": "loaded",
+                  "select": "girdle:last",
+                  "load": [
+                    0,
+                    0.1
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "test",
+              "act": {
+                "kind": "hold",
+                "seconds": 0.2
+              },
+              "start": {
+                "kind": "after",
+                "phase": "shift",
+                "at": 1.0,
+                "offset_s": 0
+              },
+              "share": 0.06,
+              "ease": {
+                "kind": "linear"
+              },
+              "gate": [
+                {
+                  "kind": "style",
+                  "key": "rel.care",
+                  "range": [
+                    0.6,
+                    1
+                  ]
+                }
+              ],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "adjust",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:last",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.06,
+                    "lift": 0.12,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 0.0,
+                    "tolerance_len": 0.06
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "test",
+                "at": 1.0,
+                "offset_s": 0
+              },
+              "share": 0.12,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "lower",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "destination"
+                },
+                "lead": "rear",
+                "via": [
+                  {
+                    "at": 0.5,
+                    "height": 0.55,
+                    "fore_aft_len": 0.3,
+                    "pitch_deg": null
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "adjust",
+                "at": 0.6,
+                "offset_s": 0
+              },
+              "share": 0.38,
+              "ease": {
+                "kind": "in_out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "sit",
+              "act": {
+                "kind": "rest",
+                "rests": [
+                  "haunch_left",
+                  "haunch_right"
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "lower",
+                "at": 0.85,
+                "offset_s": 0
+              },
+              "share": 0.08,
+              "ease": {
+                "kind": "out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "pivot",
+              "act": {
+                "kind": "pivot",
+                "about": [
+                  "haunch_left",
+                  "haunch_right"
+                ],
+                "pitch": {
+                  "kind": "destination"
+                },
+                "yaw": {
+                  "kind": "keep"
+                }
+              },
+              "start": {
+                "kind": "event",
+                "event": "contact:haunch_left",
+                "offset_s": 0
+              },
+              "share": 0.15,
+              "ease": {
+                "kind": "in_out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "carry",
+              "act": {
+                "kind": "shape",
+                "chains": [
+                  {
+                    "select": "tail",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.4,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.2,
+                    "settle": 0.3
+                  },
+                  {
+                    "select": "neck",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.1,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.0,
+                    "settle": 0.0
+                  },
+                  {
+                    "select": "torso",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.2,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.0,
+                    "settle": 0.0
+                  }
+                ]
+              },
+              "start": {
+                "kind": "with",
+                "phase": "pivot",
+                "offset_s": 0
+              },
+              "share": 0.3,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "settle",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.5,
+                "time_s": 0.4
+              },
+              "start": {
+                "kind": "after",
+                "phase": "pivot",
+                "at": 0.8,
+                "offset_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [
+            {
+              "select": "girdle:last",
+              "fore_aft_len": [
+                -0.1,
+                0.22
+              ],
+              "lateral_len": [
+                -0.3,
+                0.3
+              ]
+            }
+          ],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [
+            "girdle:0",
+            "girdle:last"
+          ],
+          "min_planted": 3,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": [
+            "imbalance"
+          ]
+        },
+        "timing": {
+          "duration_s": [
+            0.8,
+            3.0
+          ],
+          "settle_s": 0.4
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {
+            "sit": {
+              "kind": "finish"
+            }
+          },
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {
+          "relaxed": {
+            "style": {
+              "tempo": 0.8,
+              "weight": 0.1,
+              "rel.care": 0.7,
+              "settle": 1.2
+            },
+            "phases": [
+              {
+                "kind": "edit",
+                "phase": "lower",
+                "set": {
+                  "ease": {
+                    "kind": "in_out",
+                    "power": 1.6
+                  }
+                }
+              },
+              {
+                "kind": "insert",
+                "after": "settle",
+                "spec": {
+                  "id": "unwind",
+                  "act": {
+                    "kind": "shape",
+                    "chains": [
+                      {
+                        "select": "tail",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "tail:lift": -0.4
+                          }
+                        },
+                        "delay": 0.0,
+                        "ease": {
+                          "kind": "smooth"
+                        },
+                        "overshoot": 0.0,
+                        "settle": 0.0
+                      },
+                      {
+                        "select": "neck",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "neck:lift": 0.1
+                          }
+                        },
+                        "delay": 0.2,
+                        "ease": {
+                          "kind": "smooth"
+                        },
+                        "overshoot": 0.0,
+                        "settle": 0.0
+                      }
+                    ]
+                  },
+                  "start": {
+                    "kind": "after",
+                    "phase": "settle",
+                    "at": 0.3,
+                    "offset_s": 0
+                  },
+                  "share": 0.2,
+                  "ease": {
+                    "kind": "smooth"
+                  },
+                  "gate": [],
+                  "skip_if": [],
+                  "guarantees": []
+                }
+              }
+            ]
+          },
+          "exhausted": {
+            "style": {
+              "tempo": 0.6,
+              "weight": 0.8,
+              "rel.collapse": 0.5,
+              "anticipation": 0,
+              "settle": 1.8
+            },
+            "phases": [
+              {
+                "kind": "skip",
+                "phase": "ready"
+              },
+              {
+                "kind": "edit",
+                "phase": "lower",
+                "set": {
+                  "share": 0.25,
+                  "ease": {
+                    "kind": "in",
+                    "power": 3
+                  }
+                }
+              },
+              {
+                "kind": "insert",
+                "after": "lower",
+                "spec": {
+                  "id": "slump",
+                  "act": {
+                    "kind": "shape",
+                    "chains": [
+                      {
+                        "select": "neck",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "neck:lift": -0.5
+                          }
+                        },
+                        "delay": 0.0,
+                        "ease": {
+                          "kind": "in",
+                          "power": 2
+                        },
+                        "overshoot": 0.0,
+                        "settle": 0.0
+                      },
+                      {
+                        "select": "torso",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "torso:bend": -0.3
+                          }
+                        },
+                        "delay": 0.1,
+                        "ease": {
+                          "kind": "in",
+                          "power": 2
+                        },
+                        "overshoot": 0.0,
+                        "settle": 0.0
+                      }
+                    ]
+                  },
+                  "start": {
+                    "kind": "with",
+                    "phase": "lower",
+                    "offset_s": 0
+                  },
+                  "share": 0.25,
+                  "ease": {
+                    "kind": "in",
+                    "power": 2
+                  },
+                  "gate": [],
+                  "skip_if": [],
+                  "guarantees": []
+                }
+              }
+            ]
+          },
+          "excited": {
+            "style": {
+              "tempo": 1.5,
+              "weight": -0.2,
+              "anticipation": 1.6,
+              "settle": 0.7,
+              "overshoot": 1.6
+            },
+            "phases": [
+              {
+                "kind": "skip",
+                "phase": "test"
+              },
+              {
+                "kind": "insert",
+                "after": "ready",
+                "spec": {
+                  "id": "bounce",
+                  "act": {
+                    "kind": "anticipate",
+                    "amount": 0.5
+                  },
+                  "start": {
+                    "kind": "after",
+                    "phase": "ready",
+                    "at": 0.9,
+                    "offset_s": 0
+                  },
+                  "share": 0.08,
+                  "ease": {
+                    "kind": "smooth"
+                  },
+                  "gate": [],
+                  "skip_if": [],
+                  "guarantees": []
+                }
+              },
+              {
+                "kind": "edit",
+                "phase": "lower",
+                "set": {
+                  "ease": {
+                    "kind": "out",
+                    "power": 1.6
+                  }
+                }
+              },
+              {
+                "kind": "insert",
+                "after": "settle",
+                "spec": {
+                  "id": "wag",
+                  "act": {
+                    "kind": "shape",
+                    "chains": [
+                      {
+                        "select": "tail",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "tail:lift": 0.2,
+                            "tail:sway": 0.6
+                          }
+                        },
+                        "delay": 0.0,
+                        "ease": {
+                          "kind": "smooth"
+                        },
+                        "overshoot": 0.8,
+                        "settle": 0.5
+                      },
+                      {
+                        "select": "neck",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "neck:lift": 0.25
+                          }
+                        },
+                        "delay": 0.1,
+                        "ease": {
+                          "kind": "smooth"
+                        },
+                        "overshoot": 0.0,
+                        "settle": 0.0
+                      }
+                    ]
+                  },
+                  "start": {
+                    "kind": "after",
+                    "phase": "settle",
+                    "at": 0.2,
+                    "offset_s": 0
+                  },
+                  "share": 0.3,
+                  "ease": {
+                    "kind": "smooth"
+                  },
+                  "gate": [],
+                  "skip_if": [],
+                  "guarantees": []
+                }
+              }
+            ]
+          },
+          "frightened": {
+            "style": {
+              "tempo": 0.9,
+              "weight": 0.2,
+              "anticipation": 0.3,
+              "rel.care": 0.9,
+              "settle": 0.6
+            },
+            "phases": [
+              {
+                "kind": "insert",
+                "after": "ready",
+                "spec": {
+                  "id": "flinch",
+                  "act": {
+                    "kind": "shape",
+                    "chains": [
+                      {
+                        "select": "tail",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "tail:lift": -0.9
+                          }
+                        },
+                        "delay": 0.0,
+                        "ease": {
+                          "kind": "smooth"
+                        },
+                        "overshoot": 0.0,
+                        "settle": 0.0
+                      },
+                      {
+                        "select": "neck",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "neck:lift": -0.35
+                          }
+                        },
+                        "delay": 0.0,
+                        "ease": {
+                          "kind": "smooth"
+                        },
+                        "overshoot": 0.0,
+                        "settle": 0.0
+                      },
+                      {
+                        "select": "torso",
+                        "to": {
+                          "kind": "pose",
+                          "values": {
+                            "torso:bend": -0.15
+                          }
+                        },
+                        "delay": 0.05,
+                        "ease": {
+                          "kind": "smooth"
+                        },
+                        "overshoot": 0.0,
+                        "settle": 0.0
+                      }
+                    ]
+                  },
+                  "start": {
+                    "kind": "after",
+                    "phase": "ready",
+                    "at": 0.4,
+                    "offset_s": 0
+                  },
+                  "share": 0.14,
+                  "ease": {
+                    "kind": "smooth"
+                  },
+                  "gate": [],
+                  "skip_if": [],
+                  "guarantees": []
+                }
+              },
+              {
+                "kind": "replace",
+                "phase": "test",
+                "spec": {
+                  "id": "test",
+                  "act": {
+                    "kind": "hold",
+                    "seconds": 0.45
+                  },
+                  "start": {
+                    "kind": "after",
+                    "phase": "shift",
+                    "at": 1.0,
+                    "offset_s": 0
+                  },
+                  "share": 0.06,
+                  "ease": {
+                    "kind": "linear"
+                  },
+                  "gate": [],
+                  "skip_if": [],
+                  "guarantees": []
+                }
+              },
+              {
+                "kind": "edit",
+                "phase": "lower",
+                "set": {
+                  "ease": {
+                    "kind": "in_out",
+                    "power": 1.3
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "stand_up",
+        "from": "family:seated",
+        "to": "family:upright",
+        "when": [],
+        "priority": 0,
+        "intent": "Lean forward, bring the hind feet under, rise and settle.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "lean",
+              "act": {
+                "kind": "anticipate",
+                "amount": 0.15
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.15,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "front",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:0",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.05,
+                    "lift": 0.08,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 0.0,
+                    "tolerance_len": 0.03
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "lean",
+                "at": 0.5,
+                "offset_s": 0
+              },
+              "share": 0.2,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "hind",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:last",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.05,
+                    "lift": 0.1,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 1.0,
+                    "tolerance_len": 0.03
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "front",
+                "at": 0.6,
+                "offset_s": 0
+              },
+              "share": 0.25,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [
+                {
+                  "kind": "support_at",
+                  "select": "girdle:last",
+                  "of": "destination",
+                  "within_len": 0.03
+                }
+              ],
+              "guarantees": [
+                {
+                  "kind": "support_at",
+                  "select": "girdle:last",
+                  "of": "destination",
+                  "within_len": 0.03
+                }
+              ]
+            },
+            {
+              "id": "rise",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "destination"
+                },
+                "lead": "rear",
+                "via": [
+                  {
+                    "at": 0.5,
+                    "height": 0.45,
+                    "fore_aft_len": 0.7,
+                    "pitch_deg": null
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "hind",
+                "at": 0.5,
+                "offset_s": 0
+              },
+              "share": 0.35,
+              "ease": {
+                "kind": "in_out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "unrest",
+              "act": {
+                "kind": "unrest",
+                "rests": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "rise",
+                "at": 0.25,
+                "offset_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "carry",
+              "act": {
+                "kind": "shape",
+                "chains": [
+                  {
+                    "select": "tail",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.3,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.1,
+                    "settle": 0.3
+                  },
+                  {
+                    "select": "neck",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.0,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.1,
+                    "settle": 0.3
+                  }
+                ]
+              },
+              "start": {
+                "kind": "with",
+                "phase": "rise",
+                "offset_s": 0.1
+              },
+              "share": 0.3,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "settle",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.4,
+                "time_s": 0.3
+              },
+              "start": {
+                "kind": "after",
+                "phase": "rise",
+                "at": 0.85,
+                "offset_s": 0
+              },
+              "share": 0.12,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [
+            "girdle:0"
+          ],
+          "min_planted": 2,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": [
+            "slide"
+          ]
+        },
+        "timing": {
+          "duration_s": [
+            0.8,
+            2.5
+          ],
+          "settle_s": 0.35
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "startle",
+        "from": "*",
+        "to": "stand_alert",
+        "when": [],
+        "priority": 0,
+        "intent": "Throw the body up to the alert stand from whatever it is doing.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "jolt",
+              "act": {
+                "kind": "anticipate",
+                "amount": 0.35
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.16,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "brace",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "@supports",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.03,
+                    "lift": 0.1,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 0.0,
+                    "tolerance_len": 0.03
+                  }
+                ]
+              },
+              "start": {
+                "kind": "with",
+                "phase": "jolt",
+                "offset_s": 0.04
+              },
+              "share": 0.2,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "up",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "destination"
+                },
+                "lead": "front",
+                "via": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "jolt",
+                "at": 0.7,
+                "offset_s": 0
+              },
+              "share": 0.32,
+              "ease": {
+                "kind": "in_out",
+                "power": 1.6
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "unrest",
+              "act": {
+                "kind": "unrest",
+                "rests": []
+              },
+              "start": {
+                "kind": "with",
+                "phase": "up",
+                "offset_s": 0.05
+              },
+              "share": 0.08,
+              "ease": {
+                "kind": "out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "snap",
+              "act": {
+                "kind": "shape",
+                "chains": [
+                  {
+                    "select": "neck",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.0,
+                    "ease": {
+                      "kind": "out",
+                      "power": 2
+                    },
+                    "overshoot": 0.25,
+                    "settle": 0.3
+                  },
+                  {
+                    "select": "head",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.0,
+                    "ease": {
+                      "kind": "out",
+                      "power": 2
+                    },
+                    "overshoot": 0.2,
+                    "settle": 0.3
+                  },
+                  {
+                    "select": "tail",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.3,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.3,
+                    "settle": 0.4
+                  }
+                ]
+              },
+              "start": {
+                "kind": "with",
+                "phase": "up",
+                "offset_s": 0
+              },
+              "share": 0.3,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "track",
+              "act": {
+                "kind": "follow",
+                "target": "tail",
+                "frequency_hz": 4.0,
+                "damping": 0.3,
+                "gain": 1.3,
+                "drag": 0.4
+              },
+              "start": {
+                "kind": "with",
+                "phase": "up",
+                "offset_s": 0.1
+              },
+              "share": 0.3,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "settle",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.3,
+                "time_s": 0.25
+              },
+              "start": {
+                "kind": "after",
+                "phase": "up",
+                "at": 0.85,
+                "offset_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [
+            "girdle:0"
+          ],
+          "min_planted": 2,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": []
+        },
+        "timing": {
+          "duration_s": [
+            0.5,
+            1.6
+          ],
+          "settle_s": 0.25
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "relieve_support",
+        "from": "stand",
+        "to": "stand_free_hind_right",
+        "when": [],
+        "priority": 0,
+        "intent": "Move the weight off one hind leg and lift it, still standing.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "shift",
+              "act": {
+                "kind": "shift_weight",
+                "off": "leg.hind.right/foot",
+                "onto": "@supports&!leg.hind.right/foot",
+                "amount": 1.0
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.5,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": [
+                {
+                  "kind": "loaded",
+                  "select": "leg.hind.right/foot",
+                  "load": [
+                    0,
+                    0.08
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "settle_in",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "destination"
+                },
+                "lead": "together",
+                "via": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "shift",
+                "at": 0.6,
+                "offset_s": 0
+              },
+              "share": 0.4,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "release",
+              "act": {
+                "kind": "release",
+                "supports": "leg.hind.right/foot"
+              },
+              "start": {
+                "kind": "after",
+                "phase": "shift",
+                "at": 0.85,
+                "offset_s": 0
+              },
+              "share": 0.25,
+              "ease": {
+                "kind": "out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "tuck",
+              "act": {
+                "kind": "fold",
+                "select": "leg.hind.right/foot",
+                "ratio": 0.6
+              },
+              "start": {
+                "kind": "with",
+                "phase": "release",
+                "offset_s": 0.05
+              },
+              "share": 0.25,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "steady",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.2,
+                "time_s": 0.3
+              },
+              "start": {
+                "kind": "after",
+                "phase": "release",
+                "at": 0.8,
+                "offset_s": 0
+              },
+              "share": 0.15,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [
+            "@supports&!leg.hind.right/foot"
+          ],
+          "min_planted": 3,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": []
+        },
+        "timing": {
+          "duration_s": [
+            0.5,
+            1.5
+          ],
+          "settle_s": 0.3
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "replant",
+        "from": "stand_free_hind_right",
+        "to": "stand",
+        "when": [],
+        "priority": 0,
+        "intent": "Put the lifted hind foot down.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "shift",
+              "act": {
+                "kind": "shift_weight",
+                "off": "@supports",
+                "onto": "@supports",
+                "amount": 0.3
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.2,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "place",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "leg.hind.right/foot",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.0,
+                    "lift": 0.15,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 0.0,
+                    "tolerance_len": 0.03
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "shift",
+                "at": 1.0,
+                "offset_s": 0
+              },
+              "share": 0.5,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "settle",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.3,
+                "time_s": 0.3
+              },
+              "start": {
+                "kind": "after",
+                "phase": "place",
+                "at": 0.8,
+                "offset_s": 0
+              },
+              "share": 0.15,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [
+            "@supports&!leg.hind.right/foot"
+          ],
+          "min_planted": 3,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": []
+        },
+        "timing": {
+          "duration_s": [
+            0.5,
+            1.5
+          ],
+          "settle_s": 0.3
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "lie_down",
+        "from": "sit",
+        "to": "lie",
+        "when": [],
+        "priority": 0,
+        "intent": "Fold the hind feet in, slide the forepaws out as the chest comes down, and settle onto the belly.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "ready",
+              "act": {
+                "kind": "anticipate",
+                "amount": 0.15
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "hind",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:last",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.04,
+                    "lift": 0.0,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 1.0,
+                    "tolerance_len": 0.05
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.4,
+                "offset_s": 0
+              },
+              "share": 0.35,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "front",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:0",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.04,
+                    "lift": 0.0,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 1.0,
+                    "tolerance_len": 0.05
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.5,
+                "offset_s": 0
+              },
+              "share": 0.45,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "lower",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "destination"
+                },
+                "lead": "front",
+                "via": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.5,
+                "offset_s": 0
+              },
+              "share": 0.45,
+              "ease": {
+                "kind": "in_out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "touch",
+              "act": {
+                "kind": "rest",
+                "rests": [
+                  "belly",
+                  "chest"
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "lower",
+                "at": 0.85,
+                "offset_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "settle",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.3,
+                "time_s": 0.4
+              },
+              "start": {
+                "kind": "after",
+                "phase": "touch",
+                "at": 0.7,
+                "offset_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [],
+          "min_planted": 0,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": [
+            "slide"
+          ]
+        },
+        "timing": {
+          "duration_s": [
+            1.2,
+            3.5
+          ],
+          "settle_s": 0.5
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "wiggle",
+        "from": "stand",
+        "to": "stand",
+        "when": [],
+        "priority": 0,
+        "intent": "Rock the pelvis from side to side before a move.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "rock",
+              "act": {
+                "kind": "rock",
+                "cycles": 2,
+                "amplitude": 0.6,
+                "advance_len": 0.0
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.7,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "steady",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.2,
+                "time_s": 0.3
+              },
+              "start": {
+                "kind": "after",
+                "phase": "rock",
+                "at": 0.9,
+                "offset_s": 0
+              },
+              "share": 0.15,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [
+            "@supports"
+          ],
+          "min_planted": 3,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": []
+        },
+        "timing": {
+          "duration_s": [
+            0.8,
+            1.6
+          ],
+          "settle_s": 0.3
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "shuffle",
+        "from": "stand",
+        "to": "stand",
+        "when": [],
+        "priority": 0,
+        "intent": "Drag the hind feet forward.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "slide",
+              "act": {
+                "kind": "slide",
+                "select": "girdle:last",
+                "to": {
+                  "kind": "relative",
+                  "dx": 0.0,
+                  "dz": 0.2
+                },
+                "drag": 1.0
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.7,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [
+            "girdle:0"
+          ],
+          "min_planted": 2,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": [
+            "slide"
+          ]
+        },
+        "timing": {
+          "duration_s": [
+            0.6,
+            1.2
+          ],
+          "settle_s": 0.3
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "turn_about",
+        "from": "stand",
+        "to": "stand",
+        "when": [],
+        "priority": 0,
+        "intent": "Turn on the spot a quarter turn.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "turn",
+              "act": {
+                "kind": "turn",
+                "to": {
+                  "kind": "by",
+                  "deg": 90.0
+                },
+                "rate_dps": null
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.8,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "steady",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.2,
+                "time_s": 0.3
+              },
+              "start": {
+                "kind": "after",
+                "phase": "turn",
+                "at": 0.9,
+                "offset_s": 0
+              },
+              "share": 0.15,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [],
+          "min_planted": 2,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": []
+        },
+        "timing": {
+          "duration_s": [
+            0.8,
+            1.8
+          ],
+          "settle_s": 0.3
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "paw_reach",
+        "from": "stand",
+        "to": "stand",
+        "when": [],
+        "priority": 0,
+        "intent": "Reach a forepaw out in front of the chest.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "shift",
+              "act": {
+                "kind": "shift_weight",
+                "off": "leg.front.left/foot",
+                "onto": "@supports&!leg.front.left/foot",
+                "amount": 1.0
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.45,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "reach",
+              "act": {
+                "kind": "reach",
+                "effector": "leg.front.left/foot",
+                "to": {
+                  "kind": "relative",
+                  "anchor": "chest",
+                  "offset_len": [
+                    0.15,
+                    0.1,
+                    0.9
+                  ]
+                },
+                "hold_s": 0.3
+              },
+              "start": {
+                "kind": "after",
+                "phase": "shift",
+                "at": 1.0,
+                "offset_s": 0
+              },
+              "share": 0.5,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "back",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "destination"
+                },
+                "lead": "together",
+                "via": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "reach",
+                "at": 0.7,
+                "offset_s": 0
+              },
+              "share": 0.6,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "follow",
+              "act": {
+                "kind": "follow",
+                "target": "ears",
+                "frequency_hz": 3.0,
+                "damping": 0.3,
+                "gain": 1.2,
+                "drag": 0.7
+              },
+              "start": {
+                "kind": "with",
+                "phase": "reach",
+                "offset_s": 0
+              },
+              "share": 0.5,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [
+            "@supports&!leg.front.left/foot"
+          ],
+          "min_planted": 3,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": []
+        },
+        "timing": {
+          "duration_s": [
+            1.2,
+            2.2
+          ],
+          "settle_s": 0.3
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "get_up",
+        "from": "lie",
+        "to": "sit",
+        "when": [],
+        "priority": 0,
+        "intent": "Draw the forepaws back, push the chest up onto the forelegs and settle onto the haunches.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "ready",
+              "act": {
+                "kind": "anticipate",
+                "amount": 0.12
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "front",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:0",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.04,
+                    "lift": 0.0,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 1.0,
+                    "tolerance_len": 0.05
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.4,
+                "offset_s": 0
+              },
+              "share": 0.4,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "hind",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:last",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.04,
+                    "lift": 0.0,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 1.0,
+                    "tolerance_len": 0.05
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.6,
+                "offset_s": 0
+              },
+              "share": 0.4,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "chest",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "destination"
+                },
+                "lead": "front",
+                "via": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.5,
+                "offset_s": 0
+              },
+              "share": 0.5,
+              "ease": {
+                "kind": "in_out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "unrest",
+              "act": {
+                "kind": "unrest",
+                "rests": [
+                  "belly",
+                  "chest"
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "chest",
+                "at": 0.3,
+                "offset_s": 0
+              },
+              "share": 0.15,
+              "ease": {
+                "kind": "out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "carry",
+              "act": {
+                "kind": "shape",
+                "chains": [
+                  {
+                    "select": "neck",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.1,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.0,
+                    "settle": 0.0
+                  },
+                  {
+                    "select": "tail",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.3,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.1,
+                    "settle": 0.3
+                  }
+                ]
+              },
+              "start": {
+                "kind": "with",
+                "phase": "chest",
+                "offset_s": 0.05
+              },
+              "share": 0.4,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "settle",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.3,
+                "time_s": 0.3
+              },
+              "start": {
+                "kind": "after",
+                "phase": "chest",
+                "at": 0.85,
+                "offset_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [],
+          "min_planted": 0,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": [
+            "slide"
+          ]
+        },
+        "timing": {
+          "duration_s": [
+            1.2,
+            3.0
+          ],
+          "settle_s": 0.4
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      },
+      {
+        "id": "get_up_stand",
+        "from": "lie",
+        "to": "stand",
+        "when": [],
+        "priority": 0,
+        "intent": "Chest up onto the forelegs first, then the hindquarters, and settle standing.",
+        "requires": [
+          {
+            "kind": "role",
+            "role": "supports",
+            "min": 4
+          }
+        ],
+        "notes": "",
+        "mechanism": {
+          "kind": "choreography",
+          "phases": [
+            {
+              "id": "ready",
+              "act": {
+                "kind": "anticipate",
+                "amount": 0.12
+              },
+              "start": {
+                "kind": "start",
+                "delay_s": 0
+              },
+              "share": 0.1,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "front",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:0",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.04,
+                    "lift": 0.0,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 1.0,
+                    "tolerance_len": 0.05
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.4,
+                "offset_s": 0
+              },
+              "share": 0.35,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "prop",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "height",
+                  "fraction": 0.4
+                },
+                "lead": "front",
+                "via": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "ready",
+                "at": 0.5,
+                "offset_s": 0
+              },
+              "share": 0.4,
+              "ease": {
+                "kind": "in_out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "unrest_front",
+              "act": {
+                "kind": "unrest",
+                "rests": [
+                  "belly",
+                  "chest"
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "prop",
+                "at": 0.4,
+                "offset_s": 0
+              },
+              "share": 0.12,
+              "ease": {
+                "kind": "out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "hind",
+              "act": {
+                "kind": "feet",
+                "steps": [
+                  {
+                    "select": "girdle:last",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "start": {
+                      "kind": "start",
+                      "delay_s": 0
+                    },
+                    "stagger_s": 0.04,
+                    "lift": 0.0,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "drag": 1.0,
+                    "tolerance_len": 0.05
+                  }
+                ]
+              },
+              "start": {
+                "kind": "after",
+                "phase": "prop",
+                "at": 0.7,
+                "offset_s": 0
+              },
+              "share": 0.35,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "rise",
+              "act": {
+                "kind": "move_body",
+                "to": {
+                  "kind": "destination"
+                },
+                "lead": "rear",
+                "via": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "prop",
+                "at": 0.8,
+                "offset_s": 0
+              },
+              "share": 0.45,
+              "ease": {
+                "kind": "in_out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "unrest_hind",
+              "act": {
+                "kind": "unrest",
+                "rests": []
+              },
+              "start": {
+                "kind": "after",
+                "phase": "rise",
+                "at": 0.3,
+                "offset_s": 0
+              },
+              "share": 0.12,
+              "ease": {
+                "kind": "out",
+                "power": 2
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "carry",
+              "act": {
+                "kind": "shape",
+                "chains": [
+                  {
+                    "select": "neck",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.1,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.0,
+                    "settle": 0.0
+                  },
+                  {
+                    "select": "tail",
+                    "to": {
+                      "kind": "destination"
+                    },
+                    "delay": 0.3,
+                    "ease": {
+                      "kind": "smooth"
+                    },
+                    "overshoot": 0.1,
+                    "settle": 0.3
+                  }
+                ]
+              },
+              "start": {
+                "kind": "with",
+                "phase": "rise",
+                "offset_s": 0.1
+              },
+              "share": 0.4,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            },
+            {
+              "id": "settle",
+              "act": {
+                "kind": "settle",
+                "targets": [
+                  "body"
+                ],
+                "amount": 0.4,
+                "time_s": 0.3
+              },
+              "start": {
+                "kind": "after",
+                "phase": "rise",
+                "at": 0.85,
+                "offset_s": 0
+              },
+              "share": 0.12,
+              "ease": {
+                "kind": "smooth"
+              },
+              "gate": [],
+              "skip_if": [],
+              "guarantees": []
+            }
+          ]
+        },
+        "destination": {
+          "placement": [],
+          "pose": {},
+          "reach": []
+        },
+        "constraints": {
+          "keep_planted": [],
+          "min_planted": 0,
+          "balance_margin_len": 0.02,
+          "body_clearance_len": 0.0,
+          "max_slip": 0.1,
+          "allow": [
+            "slide"
+          ]
+        },
+        "timing": {
+          "duration_s": [
+            1.5,
+            3.5
+          ],
+          "settle_s": 0.4
+        },
+        "interrupts": {
+          "default": {
+            "kind": "free"
+          },
+          "at": {},
+          "min_priority": 1
+        },
+        "patches": [],
+        "variants": {}
+      }
+    ],
+    "compatibility": [],
+    "styles": {},
+    "defaults": {
+      "inertial_settle_s": 0.35,
+      "max_finish_s": 0.35,
+      "max_protect_s": 0.5,
+      "style": {},
+      "synthesis": "allow",
+      "generic": true,
+      "recovery": null,
+      "reversal_dwell_s": 0.25,
+      "max_candidates": 8,
+      "free_lift_len": 0.12,
+      "fold_ratio": 0.78,
+      "resume_depth": 2,
+      "strict_claims": false
+    },
+    "binding": {
+      "signature": null,
+      "proportion_key": null,
+      "reference_length": null,
+      "requires": []
+    }
+  },
+  "log": {
+    "revisions": [],
+    "heads": {},
+    "active": "main"
+  }
+}

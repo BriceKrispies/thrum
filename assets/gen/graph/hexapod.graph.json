@@ -1,0 +1,230 @@
+{
+  "schema": "ontogen.graph/1",
+  "base": {
+    "id": "hexapod",
+    "name": "Postures of a hexapod",
+    "postures": [
+      {
+        "id": "stand",
+        "family": "upright",
+        "class": "standing",
+        "stable": true,
+        "notes": "four or more supports bear weight, legs bent a little",
+        "supports": [
+          {
+            "select": "@supports",
+            "state": "planted",
+            "count": [
+              4,
+              99
+            ]
+          }
+        ],
+        "rests": [],
+        "reach": [
+          {
+            "select": "@supports",
+            "ratio": [
+              0.8,
+              0.97
+            ]
+          }
+        ],
+        "placement": [
+          {
+            "select": "@supports",
+            "fore_aft_len": [
+              -0.15,
+              0.15
+            ],
+            "lateral_len": [
+              -0.1,
+              0.1
+            ]
+          }
+        ],
+        "body": {
+          "height": [
+            0.88,
+            1.0
+          ],
+          "fore_aft_len": [
+            -0.2,
+            0.2
+          ],
+          "pitch_deg": [
+            -8.0,
+            8.0
+          ],
+          "roll_deg": [
+            -5.0,
+            5.0
+          ]
+        },
+        "motion": {
+          "speed": [
+            0.0,
+            0.15
+          ],
+          "yaw_rate_deg": [
+            -30.0,
+            30.0
+          ]
+        },
+        "pose": {
+          "neck:bend": 0.0,
+          "head:pitch": 0.0,
+          "tail:lift": 0.0
+        }
+      },
+      {
+        "id": "belly_down",
+        "family": "recumbent",
+        "class": "lying",
+        "stable": true,
+        "notes": "trunk on the ground, every leg folded",
+        "supports": [
+          {
+            "select": "@supports",
+            "state": "resting",
+            "count": [
+              6,
+              99
+            ]
+          }
+        ],
+        "rests": [
+          {
+            "id": "belly",
+            "on": "belly",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          },
+          {
+            "id": "chest",
+            "on": "chest",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          },
+          {
+            "id": "haunch_left",
+            "on": "rump.left",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          },
+          {
+            "id": "haunch_right",
+            "on": "rump.right",
+            "offset_len": [
+              0.0,
+              0.1,
+              0.0
+            ],
+            "radius_len": 0.1,
+            "required": true,
+            "tolerance_len": 0.02
+          }
+        ],
+        "reach": [
+          {
+            "select": "@supports",
+            "ratio": [
+              0.0,
+              0.76
+            ]
+          }
+        ],
+        "placement": [
+          {
+            "select": "@supports",
+            "fore_aft_len": [
+              -1.0,
+              1.5
+            ],
+            "lateral_len": [
+              -0.6,
+              0.6
+            ]
+          }
+        ],
+        "body": {
+          "height": [
+            0.1,
+            0.7
+          ],
+          "fore_aft_len": [
+            -1.6,
+            0.6
+          ],
+          "pitch_deg": [
+            -15.0,
+            15.0
+          ],
+          "roll_deg": [
+            -6.0,
+            6.0
+          ]
+        },
+        "motion": {
+          "speed": [
+            0.0,
+            0.15
+          ],
+          "yaw_rate_deg": [
+            -30.0,
+            30.0
+          ]
+        },
+        "pose": {}
+      }
+    ],
+    "performances": [],
+    "relationships": [],
+    "compatibility": [],
+    "styles": {},
+    "defaults": {
+      "inertial_settle_s": 0.35,
+      "max_finish_s": 0.35,
+      "max_protect_s": 0.5,
+      "style": {},
+      "synthesis": "allow",
+      "generic": true,
+      "recovery": null,
+      "reversal_dwell_s": 0.25,
+      "max_candidates": 8,
+      "free_lift_len": 0.12,
+      "fold_ratio": 0.78,
+      "resume_depth": 2,
+      "strict_claims": false
+    },
+    "binding": {
+      "signature": null,
+      "proportion_key": null,
+      "reference_length": null,
+      "requires": []
+    }
+  },
+  "log": {
+    "revisions": [],
+    "heads": {},
+    "active": "main"
+  }
+}

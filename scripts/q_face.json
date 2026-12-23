@@ -1,0 +1,7 @@
+[
+  {"method": "creature.create", "params": {"path": "creatures/tansy.json", "watch": false}},
+  {"method": "render.sequence", "params": {"dir": "q/face", "seconds": 4.0, "every": 10, "size": 300, "camera": {"target": [0.0, 0.27, 0.12], "yaw": 0.35, "pitch": 0.1, "distance": 0.75, "fov_y": 0.6, "near": 0.02, "far": 60.0}, "follow": false, "contact_frames": 24, "save_frames": false}},
+  {"method": "sim.inject", "params": {"stimulus": {"type": "object_appear", "object": {"id": "food", "kind": "food", "pos": [0.0, 0.0, 4.0], "radius": 0.04}}}},
+  {"method": "sim.step", "params": {"seconds": 5.5}},
+  {"method": "render.sequence", "params": {"dir": "q/walk", "seconds": 1.0, "every": 4, "size": 360, "camera": {"target": [0.0, 0.14, 0.0], "yaw": 1.5708, "pitch": 0.05, "distance": 1.0, "fov_y": 0.6, "near": 0.02, "far": 60.0}, "creature": "tansy", "follow": true, "contact_frames": 16, "save_frames": false}}
+]

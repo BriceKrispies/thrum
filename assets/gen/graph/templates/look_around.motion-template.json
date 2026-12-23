@@ -1,0 +1,483 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "look_around",
+  "params": {},
+  "slots": [],
+  "performance": {
+    "id": "look-around",
+    "name": "look around",
+    "intent": {
+      "brief": "looking around: the head turns to one side, holds, returns, then the other side",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "scan",
+          "label": "scan",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 8.0
+          },
+          "purpose": "a look one way, back, the other way, back, with stillness between"
+        }
+      ],
+      "looping": true
+    },
+    "layers": [
+      {
+        "id": "look",
+        "label": "look",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "keys",
+            "id": "look",
+            "tracks": {
+              "head:yaw": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.15
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.225
+                    },
+                    "value": 22.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.375
+                    },
+                    "value": 22.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.45
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.575
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.65
+                    },
+                    "value": -17.6,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.775
+                    },
+                    "value": -17.6,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.85
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "neck:sway": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.15
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.225
+                    },
+                    "value": 0.22,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.375
+                    },
+                    "value": 0.22,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.45
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.575
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.65
+                    },
+                    "value": -0.176,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.775
+                    },
+                    "value": -0.176,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.85
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "head:pitch": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.15
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.225
+                    },
+                    "value": 3.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.375
+                    },
+                    "value": 3.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.45
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.575
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.65
+                    },
+                    "value": 2.4,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.775
+                    },
+                    "value": 2.4,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 0.85
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scan",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 7
+  }
+}

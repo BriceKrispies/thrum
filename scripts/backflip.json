@@ -1,0 +1,38 @@
+[
+  {
+    "method": "sim.step",
+    "params": {
+      "seconds": 1.5
+    }
+  },
+  {
+    "method": "sim.inject",
+    "params": {
+      "stimulus": {
+        "type": "touch",
+        "creature": "tansy",
+        "part": "head",
+        "intensity": 1.0,
+        "gentle": true
+      }
+    }
+  },
+  {
+    "method": "sim.step",
+    "params": {
+      "seconds": 0.8
+    }
+  },
+  {
+    "method": "sim.inject",
+    "params": {
+      "stimulus": {
+        "type": "touch",
+        "creature": "tansy",
+        "part": "head",
+        "intensity": 1.0,
+        "gentle": true
+      }
+    }
+  }
+]

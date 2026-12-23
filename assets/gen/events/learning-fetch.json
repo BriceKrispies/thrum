@@ -1,0 +1,7 @@
+[
+  { "type": "learning", "params": { "skill": "fetch", "amount": 0.6 }, "source": { "origin": "example", "note": "practising fetch" } },
+  { "type": "time_advance", "params": { "ticks": 50 } },
+  { "type": "learning", "params": { "skill": "fetch", "amount": 0.8 } },
+  { "type": "learning", "params": { "skill": "climb", "amount": 0.3 } },
+  { "type": "time_advance", "params": { "ticks": 50 } }
+]

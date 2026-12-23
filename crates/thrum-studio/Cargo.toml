@@ -1,0 +1,28 @@
+[package]
+name = "thrum-studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "thrum-studio"
+path = "src/main.rs"
+
+[dependencies]
+thrum-core.workspace = true
+thrum-sim.workspace = true
+thrum-render.workspace = true
+thrum-tools.workspace = true
+thrum-reference.workspace = true
+thrum-mind.workspace = true
+thrum-motor.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+image.workspace = true
+pollster.workspace = true
+winit.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+clap = { version = "4", features = ["derive"] }

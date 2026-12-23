@@ -1,0 +1,1617 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "scratch_ear",
+  "params": {},
+  "slots": [],
+  "performance": {
+    "id": "scratch-ear",
+    "name": "scratch ear",
+    "intent": {
+      "brief": "scratching behind the ear with a hind foot, head lowered and tilted to meet it",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "reach",
+          "label": "reach",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.7
+          },
+          "purpose": "the foot rises toward the ear, the head comes down to it"
+        },
+        {
+          "id": "scratch",
+          "label": "scratch",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 1.5
+          },
+          "purpose": "rhythmic strokes"
+        },
+        {
+          "id": "recover",
+          "label": "recover",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.8
+          },
+          "purpose": "the foot comes back down, the head rises"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "scratch",
+        "label": "scratch",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "keys",
+            "id": "scratch",
+            "tracks": {
+              "head:pitch": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": -30.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": -30.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "head:roll": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": -25.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": -25.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "head:yaw": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": -25.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": -25.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "neck:bend": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 1.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": 1.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "neck:sway": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": -0.7,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": -0.7,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "neck:lift": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "torso:bend": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "body:roll": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 4.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": 4.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "ear.right:lift": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.066667
+                    },
+                    "value": 0.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.128571
+                    },
+                    "value": 0.16,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.190476
+                    },
+                    "value": 0.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.252381
+                    },
+                    "value": 0.16,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.314286
+                    },
+                    "value": 0.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.37619
+                    },
+                    "value": 0.16,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.438095
+                    },
+                    "value": 0.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.5
+                    },
+                    "value": 0.16,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.561905
+                    },
+                    "value": 0.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.62381
+                    },
+                    "value": 0.16,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.685714
+                    },
+                    "value": 0.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.747619
+                    },
+                    "value": 0.16,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.809524
+                    },
+                    "value": 0.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.871429
+                    },
+                    "value": 0.16,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.933333
+                    },
+                    "value": 0.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 0.375
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "ear.right:turn": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.066667
+                    },
+                    "value": 0.05,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.128571
+                    },
+                    "value": -0.12,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.190476
+                    },
+                    "value": 0.05,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.252381
+                    },
+                    "value": -0.12,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.314286
+                    },
+                    "value": 0.05,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.37619
+                    },
+                    "value": -0.12,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.438095
+                    },
+                    "value": 0.05,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.5
+                    },
+                    "value": -0.12,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.561905
+                    },
+                    "value": 0.05,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.62381
+                    },
+                    "value": -0.12,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.685714
+                    },
+                    "value": 0.05,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.747619
+                    },
+                    "value": -0.12,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.809524
+                    },
+                    "value": 0.05,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.871429
+                    },
+                    "value": -0.12,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.933333
+                    },
+                    "value": 0.05,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 0.375
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "leg.hind.right/foot:pos.y": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.45,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 1.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.066667
+                    },
+                    "value": 0.96,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.128571
+                    },
+                    "value": 1.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.190476
+                    },
+                    "value": 0.96,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.252381
+                    },
+                    "value": 1.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.314286
+                    },
+                    "value": 0.96,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.37619
+                    },
+                    "value": 1.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.438095
+                    },
+                    "value": 0.96,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.5
+                    },
+                    "value": 1.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.561905
+                    },
+                    "value": 0.96,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.62381
+                    },
+                    "value": 1.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.685714
+                    },
+                    "value": 0.96,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.747619
+                    },
+                    "value": 1.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.809524
+                    },
+                    "value": 0.96,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.871429
+                    },
+                    "value": 1.06,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.933333
+                    },
+                    "value": 0.96,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": 1.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.45,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "leg.hind.right/foot:pos.z": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.25,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 0.75,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.066667
+                    },
+                    "value": 0.69,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.128571
+                    },
+                    "value": 0.85,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.190476
+                    },
+                    "value": 0.69,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.252381
+                    },
+                    "value": 0.85,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.314286
+                    },
+                    "value": 0.69,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.37619
+                    },
+                    "value": 0.85,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.438095
+                    },
+                    "value": 0.69,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.5
+                    },
+                    "value": 0.85,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.561905
+                    },
+                    "value": 0.69,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.62381
+                    },
+                    "value": 0.85,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.685714
+                    },
+                    "value": 0.69,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.747619
+                    },
+                    "value": 0.85,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.809524
+                    },
+                    "value": 0.69,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.871429
+                    },
+                    "value": 0.85,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 0.933333
+                    },
+                    "value": 0.69,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": 0.75,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.25,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "leg.hind.right/foot:pos.x": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "reach",
+                      "at": 1.0
+                    },
+                    "value": 0.2,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "scratch",
+                      "at": 1.0
+                    },
+                    "value": 0.2,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "recover",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 7
+  }
+}

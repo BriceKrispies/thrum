@@ -1,0 +1,3 @@
+[
+  { "type": "injury", "params": { "target": "torso", "injury": "scar", "severity": 0.8, "at": { "t": 0.55, "angle": 0.2, "depth": 1 } }, "source": { "origin": "example", "note": "a rake across the flank" } }
+]

@@ -1,0 +1,6 @@
+[
+  { "type": "social", "params": { "kind": "play", "valence": 0.8, "intensity": 0.7 }, "source": { "origin": "example", "note": "an afternoon of play" } },
+  { "type": "time_advance", "params": { "ticks": 100 } },
+  { "type": "social", "params": { "kind": "handled", "valence": 0.6, "intensity": 0.5 } },
+  { "type": "time_advance", "params": { "ticks": 100 } }
+]

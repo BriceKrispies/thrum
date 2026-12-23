@@ -1,0 +1,3 @@
+# Medium mesh geometry hashes, recorded at docs/sculptural-anatomy.md slice step 4 (the ocular unit)
+dog sha256:286039a0572e062e49e4f15623733080085df5f14631dffcd23b813053514443
+theropod sha256:e0c5c126ff5ff4951682f2548f2b74dee57a4b2dfaf766a401c7db3f8bfde8e7

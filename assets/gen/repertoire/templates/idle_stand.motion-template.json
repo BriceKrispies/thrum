@@ -1,0 +1,141 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "idle_stand",
+  "params": {
+    "liveliness": {
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "doc": "breathing depth above the base, from the intention's enthusiasm"
+    }
+  },
+  "slots": [],
+  "performance": {
+    "id": "idle-stand",
+    "name": "idle stand",
+    "intent": {
+      "brief": "present and neutral, breathing",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "settle",
+          "label": "settle",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.4
+          },
+          "purpose": "come to rest"
+        },
+        {
+          "id": "breathe",
+          "label": "breathe",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 2
+          },
+          "purpose": "a breath that loops"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "body",
+        "label": "body",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "cycle",
+            "id": "breath",
+            "span": {
+              "from": {
+                "beat": "breathe",
+                "at": 0
+              },
+              "to": {
+                "beat": "breathe",
+                "at": 1
+              }
+            },
+            "cycle": "breathe",
+            "params": {
+              "rate": {
+                "kind": "value",
+                "value": 0.5
+              },
+              "depth": {
+                "kind": "value",
+                "value": {
+                  "$": "liveliness",
+                  "offset": 0.5
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "feet",
+        "spec": {
+          "kind": "plant",
+          "effector": "@supports",
+          "at": {
+            "kind": "current"
+          }
+        },
+        "span": {
+          "from": {
+            "beat": "settle",
+            "at": 0
+          },
+          "to": {
+            "beat": "breathe",
+            "at": 1
+          }
+        },
+        "blend_in": 0,
+        "blend_out": 0,
+        "weight": 1,
+        "tolerance": 0.004
+      }
+    ],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 11
+  }
+}

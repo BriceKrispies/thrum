@@ -1,0 +1,451 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "startle",
+  "params": {},
+  "slots": [],
+  "performance": {
+    "id": "startle",
+    "name": "startle",
+    "intent": {
+      "brief": "a startle: a jolt, head up and back, ears up, tail up, held, then easing",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "flinch",
+          "label": "flinch",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.12
+          },
+          "purpose": "the jolt"
+        },
+        {
+          "id": "freeze",
+          "label": "freeze",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.5
+          },
+          "purpose": "held, ears up, head high"
+        },
+        {
+          "id": "ease",
+          "label": "ease",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.45
+          },
+          "purpose": "eases off"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "startle",
+        "label": "startle",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "keys",
+            "id": "startle",
+            "tracks": {
+              "head:pitch": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 1.0
+                    },
+                    "value": 14.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "freeze",
+                      "at": 1.0
+                    },
+                    "value": 12.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "ease",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "neck:bend": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 1.0
+                    },
+                    "value": 0.35,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "freeze",
+                      "at": 1.0
+                    },
+                    "value": 0.3,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "ease",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "ear.left:lift": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.833333
+                    },
+                    "value": 0.6,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "freeze",
+                      "at": 1.0
+                    },
+                    "value": 0.55,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "ease",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "ear.right:lift": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.833333
+                    },
+                    "value": 0.6,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "freeze",
+                      "at": 1.0
+                    },
+                    "value": 0.55,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "ease",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "tail:bend": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 1.0
+                    },
+                    "value": 0.45,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "freeze",
+                      "at": 1.0
+                    },
+                    "value": 0.4,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "ease",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              },
+              "body:move.y": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "flinch",
+                      "at": 0.5
+                    },
+                    "value": -0.025,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "freeze",
+                      "at": 0.04
+                    },
+                    "value": 0.01,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "freeze",
+                      "at": 0.36
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "ease",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 7
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "description": "Quadruped gait tables for Thrum (WG-4810). Companion to docs/research/quadruped-motion.md. Every value cites keys in the top-level 'sources' table. Values are species-specific measurements unless marked otherwise; 'typical' is the value recommended as a default, chosen from the cited ranges.",
+  "conventions": {
+    "froude": "Fr = v^2 / (g * h), v forward speed, g = 9.81 m/s^2, h hip height (leg length at the hip) as in griffin2004 and alexander1976. Thrum's pattern.rs uses Fr = v^2 / (g L) with L the articulation's reference length; check that L is a hip-height-like length before reusing these bands.",
+    "phase": "Touch-down phase of each foot as a fraction of the stride (0..1), relative to the left hind foot LH = 0, increasing in time. This matches Thrum's convention (docs/gen/locomotion.md: phases relative to the rear-most left support). For symmetrical gaits LF equals Hildebrand's 'diagonality' / lateral phase: the share of the stride by which the left hind footfall precedes the left fore footfall (cartmill2002).",
+    "phase_derivation": "Values from maes2008 were converted from anteroposterior-sequence lags (FL, HL, PL as % of the f1 cycle) with the assumption that h1 is the hind foot on the same side as f1. That assumption reproduces the known structure of every gait (trot diagonal pairs, pace lateral pairs, transverse leads ipsilateral, rotary leads contralateral) but is not stated in the paper. Canter values from robilliard2007 assume the diagonal pair (LH and RF in a left-lead canter) lands together.",
+    "duty_factor": "Fraction of the stride a foot is on the ground. Falls with speed within every gait (maes2008, robilliard2007), so ranges are given with the speed they were measured at.",
+    "stride": "Stride = distance travelled in one full cycle (one footfall of every foot). Relative stride = stride / h.",
+    "lead": "Asymmetrical gaits are written for a LEFT lead (left fore is the last forefoot down). Mirror left and right for a right lead."
+  },
+  "relative_stride_formula": {
+    "formula": "stride / h = 2.3 * Fr^0.3",
+    "applies_to": "all gaits, walking and running, across mammals (fitted on data from many species including humans); accuracy is limited: observed strides can differ from the prediction at speeds differing by a factor of up to 1.5",
+    "sources": ["alexander1976", "ruiz2013"]
+  },
+  "transitions": {
+    "walk_to_trot": {
+      "froude": 0.35,
+      "note": "Horses spanning 90 to 720 kg switched at nearly the same Froude number, 0.35, although absolute speed rose from 1.6 to 2.3 m/s. The bipedal walk-run value Fr 0.5 does not transfer to quadrupeds.",
+      "sources": ["griffin2004", "wikipedia_froude"]
+    },
+    "duty_below_half": {
+      "froude": 0.7,
+      "note": "In Malinois dogs duty factor fell below 0.5 (first suspension phases appear) above about 2.0 m/s, about Fr 0.7.",
+      "sources": ["maes2008"]
+    },
+    "trot_to_gallop": {
+      "froude_range": [2.0, 3.0],
+      "note": "Preference for asymmetrical gaits (canter, gallops, bound) was observed at Fr 2 to 3 (Alexander 1984, as summarised by the Wikipedia Froude number article; the primary paper was not read). In dogs the stride-cycle duration stops shortening at about Fr 2 (4 m/s). Trot-gallop transition speed scales with about body mass^0.22 across 30 g mice to 200 kg horses.",
+      "sources": ["alexander1984", "wikipedia_froude", "maes2008", "heglund1988"]
+    }
+  },
+  "gaits": {
+    "walk": {
+      "symmetry": "symmetrical",
+      "froude_band": [0.0, 0.35],
+      "froude_band_note": "Upper bound from the horse walk-trot transition (griffin2004). Dogs walked from 0.4 m/s (maes2008).",
+      "duty_factor": {
+        "range": [0.47, 0.75],
+        "typical": 0.62,
+        "measurements": [
+          "horse (Icelandic) LF: 0.65 at 1 m/s, 0.47 at 3 m/s (robilliard2007, computed from tabled stance and stride times)",
+          "a lateral-sequence walk is commonly modelled with duty 0.75 and lateral phase 0.25 (arxiv_2112_00662)"
+        ],
+        "sources": ["robilliard2007", "arxiv_2112_00662"]
+      },
+      "relative_stride": {
+        "formula": "2.3 * Fr^0.3",
+        "dog_regression": "stride (m) = 0.497 + 0.299 * v (Malinois, maes2008)",
+        "sources": ["alexander1976", "maes2008"]
+      },
+      "phase_offsets": {
+        "reference": "LH",
+        "typical": { "LH": 0.0, "LF": 0.25, "RH": 0.5, "RF": 0.75 },
+        "range": { "LF": [0.16, 0.30], "RF": [0.66, 0.80] },
+        "species_values": {
+          "dog_malinois": { "LH": 0.0, "LF": 0.16, "RH": 0.50, "RF": 0.67, "from": "maes2008 Table 2: FL 51, HL 50, PL 84" },
+          "horse": { "note": "left-right offsets 0.50 for both pairs (robilliard2007 Table 4); lateral phase not reported there" }
+        },
+        "note": "Lateral-sequence walk: LH, LF, RH, RF. Diagonality below 25% is a lateral-couplets walk, 25-50% a diagonal-couplets lateral-sequence walk (cartmill2002).",
+        "sources": ["maes2008", "robilliard2007", "cartmill2002"]
+      },
+      "suspension": { "count": 0, "timing": null, "note": "The lateral walk never has a suspension phase.", "sources": ["maes2008"] }
+    },
+    "trot": {
+      "symmetry": "symmetrical",
+      "froude_band": [0.35, 3.0],
+      "froude_band_note": "From the walk-trot transition to the asymmetrical-gait band; the trot is the only symmetrical gait whose speed range overlaps the gallops (maes2008).",
+      "duty_factor": {
+        "range": [0.33, 0.51],
+        "typical": 0.42,
+        "measurements": [
+          "dog: DF = 0.635 - 0.203 ln v; 0.49 at 2 m/s, 0.35 at 4 m/s (maes2008 Appendix 1)",
+          "horse LF: 0.51 at 3 m/s, 0.39 at 4 m/s, 0.33 at 6.5 m/s (robilliard2007)"
+        ],
+        "sources": ["maes2008", "robilliard2007"]
+      },
+      "relative_stride": {
+        "formula": "2.3 * Fr^0.3",
+        "dog_regression": "stride (m) = 0.498 + 0.286 * v (maes2008)",
+        "sources": ["alexander1976", "maes2008"]
+      },
+      "phase_offsets": {
+        "reference": "LH",
+        "typical": { "LH": 0.0, "RF": 0.0, "RH": 0.5, "LF": 0.5 },
+        "species_values": {
+          "dog_malinois": { "LH": 0.0, "RF": 0.01, "RH": 0.49, "LF": 0.50, "from": "maes2008 Table 2: FL 51, HL 49, PL 50" },
+          "horse": { "note": "fore and hind left-right offsets 0.50 and 0.49 (robilliard2007 Table 4)" }
+        },
+        "sources": ["maes2008", "robilliard2007"]
+      },
+      "suspension": {
+        "count": "0 at slow trot, up to 2 at fast trot",
+        "timing": "sp1 between the stances of the first and second diagonal pairs; sp2 between the second pair and the next first pair, i.e. near phases 0.5 and 0.0 + duty",
+        "note": "sp2 never occurs without sp1.",
+        "sources": ["maes2008"]
+      }
+    },
+    "pace": {
+      "symmetry": "symmetrical",
+      "froude_band": [0.35, 3.0],
+      "froude_band_note": "Used instead of the trot by some individuals and species; dogs and Icelandic horses pace over speed ranges that overlap the trot (maes2008, robilliard2007). No pace-specific transition Froude number was found.",
+      "duty_factor": {
+        "range": [0.29, 0.51],
+        "typical": 0.40,
+        "measurements": [
+          "dog: DF = 0.711 - 0.293 ln v; 0.51 at 2 m/s, 0.39 at 3 m/s (maes2008)",
+          "horse LF: 0.45 at 3 m/s, 0.29 at 8 m/s (robilliard2007)"
+        ],
+        "sources": ["maes2008", "robilliard2007"]
+      },
+      "relative_stride": {
+        "formula": "2.3 * Fr^0.3",
+        "dog_regression": "stride (m) = 0.252 + 0.365 * v (maes2008)",
+        "sources": ["alexander1976", "maes2008"]
+      },
+      "phase_offsets": {
+        "reference": "LH",
+        "typical": { "LH": 0.0, "LF": 0.04, "RH": 0.50, "RF": 0.55 },
+        "species_values": {
+          "dog_malinois": { "LH": 0.0, "LF": 0.04, "RH": 0.50, "RF": 0.55, "from": "maes2008 Table 2: FL 51, HL 50, PL 96" }
+        },
+        "note": "Lateral pairs move almost together; the fore foot lands slightly after the hind on the same side.",
+        "sources": ["maes2008"]
+      },
+      "suspension": {
+        "count": "0 at slow pace, up to 2 at fast pace",
+        "timing": "sp1 after the first lateral pair, sp2 after the second",
+        "sources": ["maes2008"]
+      }
+    },
+    "canter": {
+      "symmetry": "asymmetrical (three-beat)",
+      "froude_band": [1.5, 3.0],
+      "froude_band_note": "Approximate. Icelandic horses cantered at 4.0-8.2 m/s, overlapping trot (1.8-6.7 m/s) and gallop (4.7-8.8 m/s) (robilliard2007); leg length was not reported, so no measured Froude band exists in the sources read. The lower bound 1.5 is an estimate below the Fr 2-3 asymmetrical-gait band (alexander1984) to reflect that overlap.",
+      "duty_factor": {
+        "range": [0.30, 0.37],
+        "typical": 0.35,
+        "measurements": [
+          "horse left canter LF: 0.37 at 5 m/s, 0.31 at 8 m/s; right canter 0.35 at 5 m/s, 0.30 at 8 m/s (robilliard2007)"
+        ],
+        "sources": ["robilliard2007"]
+      },
+      "relative_stride": {
+        "formula": "2.3 * Fr^0.3",
+        "sources": ["alexander1976"]
+      },
+      "phase_offsets": {
+        "reference": "LH",
+        "lead": "left",
+        "typical": { "RH": 0.68, "LH": 0.0, "RF": 0.0, "LF": 0.27 },
+        "note": "Order in time: RH, then the diagonal LH + RF together, then the lead LF. From robilliard2007 Table 4 (left canter: RF lands at 0.73 of the stride after LF; hind feet 0.32 apart), assuming LH and RF land together.",
+        "sources": ["robilliard2007"]
+      },
+      "suspension": {
+        "count": "0 or 1",
+        "timing": "One gathered suspension after the lead fore (LF) leaves the ground and before the trailing hind (RH) lands, i.e. after about phase 0.27 + duty",
+        "note": "Slow gallops and canters of many mammals have no airborne phase; horses use gathered suspension at speed (hildebrand1977). Horse gallop transitions start with a hind-limb contact (bertram2009).",
+        "sources": ["hildebrand1977", "bertram2009"]
+      }
+    },
+    "transverse_gallop": {
+      "symmetry": "asymmetrical",
+      "froude_band": [2.0, null],
+      "froude_band_note": "Above the trot-gallop transition (Fr 2-3, alexander1984). Large animals with long proximal limb segments tend to use the transverse gallop (biancardi2012).",
+      "duty_factor": {
+        "range": [0.28, 0.37],
+        "typical": 0.30,
+        "measurements": [
+          "across mammals, transverse strides: about 0.29 (biancardi2012)",
+          "dog: DF = 0.668 - 0.215 ln v; 0.37 at 4 m/s, 0.28 at 6 m/s (maes2008)",
+          "horse left gallop LF: 0.37 at 5 m/s, 0.35 at 8 m/s (robilliard2007)"
+        ],
+        "sources": ["biancardi2012", "maes2008", "robilliard2007"]
+      },
+      "relative_stride": {
+        "formula": "2.3 * Fr^0.3",
+        "dog_regression": "stride (m) = 0.695 + 0.256 * v (maes2008)",
+        "sources": ["alexander1976", "maes2008"]
+      },
+      "phase_offsets": {
+        "reference": "LH",
+        "lead": "left (fore and hind leads on the same side)",
+        "typical": { "RH": 0.80, "LH": 0.0, "RF": 0.17, "LF": 0.46 },
+        "species_values": {
+          "dog_malinois": { "RH": 0.80, "LH": 0.0, "RF": 0.17, "LF": 0.46, "from": "maes2008 Table 2: FL 29, HL 20, PL 63" },
+          "horse_icelandic": { "fore_lag": 0.22, "hind_lag": 0.29, "from": "robilliard2007 Table 4, left gallop: RF 0.78 after LF; hind feet 0.29 apart" }
+        },
+        "note": "Order in time: RH, LH, RF, LF. Hind and fore leads (LH, LF) are ipsilateral.",
+        "sources": ["maes2008", "robilliard2007", "biancardi2012"]
+      },
+      "suspension": {
+        "count": "0 or 1",
+        "timing": "Gathered suspension (limbs tucked under, spine flexed) after the lead fore LF lifts off and before RH lands: in the dog values, between about 0.46 + duty and 0.80",
+        "note": "Fast horse gallops have gathered suspension only (hildebrand1977); the horse's restricted spine motion yields gathered flight only (kamimura2021).",
+        "sources": ["hildebrand1977", "kamimura2021", "maes2008"]
+      }
+    },
+    "rotary_gallop": {
+      "symmetry": "asymmetrical",
+      "froude_band": [2.0, null],
+      "froude_band_note": "The fastest gait. 19% of 89 species studied used the rotary gallop only at high speed; rotary gallopers had faster relative speeds (biancardi2012). Dogs' fast rotary gallop reached the top of the 0.4-10 m/s range studied (maes2008).",
+      "duty_factor": {
+        "range": [0.19, 0.30],
+        "typical": 0.23,
+        "measurements": [
+          "across mammals, rotary strides: about 0.23 (biancardi2012)",
+          "dog fast rotary: DF = 1.008 - 0.357 ln v; 0.27 at 8 m/s, 0.19 at 10 m/s (maes2008)",
+          "fast runners: hind foot down about 20% of the stride (hildebrand1977)",
+          "cheetah: swing time as short as 0.2 s and stride frequency up to 4.0 Hz (hudson2012)"
+        ],
+        "sources": ["biancardi2012", "maes2008", "hildebrand1977", "hudson2012"]
+      },
+      "relative_stride": {
+        "formula": "2.3 * Fr^0.3",
+        "dog_regression": "fast rotary stride (m) = -2.363 + 0.599 * v (maes2008); slope significantly higher than other gaits",
+        "cheetah": "stride 12 to 16.5 ft (3.7 to 5.0 m), mean 14.3 ft (4.4 m) (hildebrand1961)",
+        "sources": ["alexander1976", "maes2008", "hildebrand1961"]
+      },
+      "phase_offsets": {
+        "reference": "LH",
+        "lead": "left fore lead, right hind lead (leads contralateral)",
+        "typical": { "LH": 0.0, "RH": 0.15, "RF": 0.47, "LF": 0.65 },
+        "species_values": {
+          "dog_malinois_fast": { "LH": 0.0, "RH": 0.15, "RF": 0.47, "LF": 0.65, "from": "maes2008 Table 2: FL 18, HL -15, PL 68" },
+          "dog_malinois_slow": { "LH": 0.0, "RH": 0.18, "RF": 0.42, "LF": 0.63, "from": "maes2008 Table 2: FL 21, HL -18, PL 76" }
+        },
+        "note": "Order in time: LH, RH, RF, LF (the footfalls rotate around the body). Cheetah transitions start with a forelimb contact (bertram2009).",
+        "sources": ["maes2008", "bertram2009", "biancardi2012"]
+      },
+      "suspension": {
+        "count": "1 or 2",
+        "timing": "Extended suspension (legs stretched, spine extended) after the lead hind RH lifts off, before RF lands (dog values: between 0.15 + duty and 0.47). Gathered suspension (spine flexed) after the lead fore LF lifts off, before LH lands (between 0.65 + duty and 1.0).",
+        "note": "Rotary gallop is the only dog gait in which every sequence had at least one suspension (maes2008). Fast gallops of many carnivores and hoofed animals have both suspensions (hildebrand1977). Cheetahs combine gathered and extended flight through spine bending (kamimura2021).",
+        "sources": ["maes2008", "hildebrand1977", "kamimura2021"]
+      }
+    },
+    "bound": {
+      "symmetry": "asymmetrical (in-phase pairs)",
+      "froude_band": [2.0, null],
+      "froude_band_note": "Listed among the asymmetrical gaits preferred at Fr 2-3 (alexander1984). Used mainly by small mammals: marsupials, tree shrews, rodents, small carnivores, sea lions, hyrax (hildebrand1977).",
+      "duty_factor": {
+        "range": [0.16, 0.5],
+        "typical": null,
+        "measurements": [
+          "contact intervals across asymmetrical gaits: 16-70% of the cycle (hildebrand1977)",
+          "fore contact 70% of hind contact or less in hares at speed, jumping mice, kangaroo rats and springhares (hildebrand1977)"
+        ],
+        "note": "No bound-specific duty factor was found in the sources read.",
+        "sources": ["hildebrand1977"]
+      },
+      "relative_stride": {
+        "formula": "2.3 * Fr^0.3 (general mammal fit; small mammals with crouched legs take relatively longer strides at equal Fr per alexander_jayes1983 summary)",
+        "spine_contribution": "In small therian mammals about half of stance length comes from sagittal spine bending (schilling2006, citing earlier work)",
+        "sources": ["alexander1976", "alexander_jayes1983", "schilling2006"]
+      },
+      "phase_offsets": {
+        "reference": "LH",
+        "typical": { "LH": 0.0, "RH": 0.0, "LF": 0.6, "RF": 0.6 },
+        "range": { "LF": [0.5, 0.7], "RF": [0.5, 0.7] },
+        "note": "Hind feet land together and fore feet land together (hildebrand1977). The fore-pair offset 0.6 (range 0.5-0.7) is NOT measured: it is a model value placing the fore pair between the two flights, chosen to sit between the dog rotary-gallop hind-to-fore offsets (0.42-0.47 to first fore, 0.63-0.65 to second fore, maes2008). Measure it before relying on it.",
+        "sources": ["hildebrand1977", "maes2008"]
+      },
+      "suspension": {
+        "count": "up to 2",
+        "timing": "Extended flight after the hind pair pushes off; gathered flight after the fore pair lifts off",
+        "note": "Some rodents use extended suspension only; fast gallops of rabbits use both (hildebrand1977). Timing not measured in the sources read.",
+        "sources": ["hildebrand1977"]
+      }
+    },
+    "half_bound": {
+      "symmetry": "asymmetrical",
+      "froude_band": [2.0, null],
+      "froude_band_note": "Asymmetrical-gait band (alexander1984). Used by animals about the size of hares and by the same small-mammal groups as the bound (hildebrand1977).",
+      "duty_factor": {
+        "range": [0.16, 0.5],
+        "typical": null,
+        "measurements": ["see bound; no half-bound-specific value found"],
+        "sources": ["hildebrand1977"]
+      },
+      "relative_stride": {
+        "formula": "2.3 * Fr^0.3",
+        "sources": ["alexander1976"]
+      },
+      "phase_offsets": {
+        "reference": "LH",
+        "typical": { "LH": 0.0, "RH": 0.0, "RF": 0.5, "LF": 0.65 },
+        "range": { "RF": [0.45, 0.6], "LF": [0.6, 0.75] },
+        "note": "Hind feet land together; fore feet land separately, as in a gallop (hildebrand1977). In half-bounding and bounding marsupials, carnivores, rabbits, rodents and hyrax the fore lead is more than three times the hind lead (hildebrand1977). The fore offsets here are NOT measured; they are model values borrowed from the dog gallop fore lag of 0.18-0.29 (maes2008) and a fore pair placed as in the bound.",
+        "sources": ["hildebrand1977", "maes2008"]
+      },
+      "suspension": {
+        "count": "up to 2",
+        "timing": "As the bound; not measured in the sources read",
+        "sources": ["hildebrand1977"]
+      }
+    }
+  },
+  "body_motion": {
+    "head_neck_horse": {
+      "speeds_m_s": { "walk": 1.06, "trot": 2.32, "canter": 5.82 },
+      "head_pitch_deg": { "walk": 9, "trot": 5, "canter": 10 },
+      "neck_pitch_deg": { "walk": 10, "trot": 4, "canter": 8 },
+      "trunk_pitch_deg": { "walk": 6, "trot": 2, "canter": 8 },
+      "head_vertical_cm_ear": { "walk": 12, "trot": 9, "canter": 23 },
+      "withers_vertical_cm": { "walk": 7, "trot": 9, "canter": 18 },
+      "head_pitch_peak_hz": { "walk": 1.3, "trot": 1.2, "canter": 1.5 },
+      "note": "Means across 3 horses. Horses stabilise head and trunk in all gaits; the neck isolates the head from the trunk. Head nods most at walk and canter, least at trot.",
+      "sources": ["dunbar2008"]
+    },
+    "spine_flexion": {
+      "horse_thoracolumbar_rom_deg": { "walk": 4, "canter": 9 },
+      "horse_pelvic_pitch_rom_deg": { "walk": 7, "canter": 15.5 },
+      "horse_note": "16 horses on a 9 m circle; flexion-extension ROM smallest at trot (egenvall2023).",
+      "cheetah": "Flexed chest-to-rump length about 67% of extended length; spine motion adds about 15 in (0.38 m) twice per stride, worth about 6 mph (2.7 m/s) at top speed (hildebrand1961, correcting hildebrand 1959).",
+      "small_mammals": "7 +/- 1 presacral intervertebral joints bend in gallop and half-bound; amplitude increases caudally; maximum flexion from late swing to touch-down, maximum extension in the first third of swing (schilling2006).",
+      "flight_link": "Spine is flexed during gathered flight and extended during extended flight (kamimura2021).",
+      "sources": ["egenvall2023", "hildebrand1961", "schilling2006", "kamimura2021"]
+    },
+    "load_distribution": {
+      "note": "At high speed the hind limbs carry most weight: cheetah 70% at 18 m/s, greyhound 62% (hudson2012).",
+      "sources": ["hudson2012"]
+    }
+  },
+  "top_speed_scaling": {
+    "garland1983": "Across 106 mammals maximal running speed scales as about mass^0.17, but the curve is not linear: the fastest size is about 119 kg. Within Artiodactyla, Carnivora or Rodentia top speed is roughly mass-independent.",
+    "hirt2017": "Across 474 species, maximum speed is hump-shaped with mass because acceleration time is finite; the largest animals are not the fastest.",
+    "iriarte2002": "Maximum relative speed (body lengths per second) is nearly mass-independent in small mammals and falls strongly with mass in large ones (142 species).",
+    "heglund1988": "Minimum, preferred and maximum sustained trot and gallop speeds all scale with about mass^0.2; stride frequency at these speeds scales with about mass^-0.15 (16 species, 30 g to 200 kg).",
+    "sources": ["garland1983", "hirt2017", "iriarte2002", "heglund1988"]
+  },
+  "sources": {
+    "alexander1976": { "citation": "R. McN. Alexander. Estimates of speeds of dinosaurs. Nature 261:129-130, 1976.", "url": "https://doi.org/10.1038/261129a0", "note": "Formula as quoted by ruiz2013; the original was not read." },
+    "ruiz2013": { "citation": "J. Ruiz, A. Torices. Humans running at stadiums and beaches and the accuracy of speed estimations from fossil trackways. Ichnos 20, 2013.", "url": "https://www.originalwisdom.com/wp-content/uploads/bsk-pdf-manager/2019/03/Ruiz-and-Torices_2013_Humans-running-at-stadiums-and-beaches-and-the-accuracy-of-speed-estimation-from-fossil-trackways.pdf" },
+    "alexander1984": { "citation": "R. McN. Alexander. The gaits of bipedal and quadrupedal animals. Int. J. Robotics Research 3(2):49-59, 1984.", "url": "https://doi.org/10.1177/027836498400300205", "note": "Numbers taken from the Wikipedia summary (wikipedia_froude); the primary paper was not read." },
+    "wikipedia_froude": { "citation": "Wikipedia, Froude number, section on animal gaits (secondary source citing Alexander 1984 and 1989).", "url": "https://en.wikipedia.org/wiki/Froude_number" },
+    "alexander_jayes1983": { "citation": "R. McN. Alexander, A. S. Jayes. A dynamic similarity hypothesis for the gaits of quadrupedal mammals. J. Zool. 201:135-152, 1983.", "url": "https://doi.org/10.1111/j.1469-7998.1983.tb04266.x" },
+    "griffin2004": { "citation": "T. M. Griffin, R. Kram, S. J. Wickler, D. F. Hoyt. Biomechanical and energetic determinants of the walk-trot transition in horses. J. Exp. Biol. 207:4215-4223, 2004.", "url": "https://doi.org/10.1242/jeb.01277" },
+    "maes2008": { "citation": "L. D. Maes, M. Herbin, R. Hackert, V. L. Bels, A. Abourachid. Steady locomotion in dogs: temporal and associated spatial coordination patterns and the effect of speed. J. Exp. Biol. 211:138-149, 2008. (5 Malinois dogs, 486 sequences, 0.4-10 m/s)", "url": "https://doi.org/10.1242/jeb.008243", "note": "The Appendix 1 lateral-walk duty-factor regression (0.115 - 0.159 ln v) is implausible as extracted and is not used." },
+    "robilliard2007": { "citation": "J. J. Robilliard, T. Pfau, A. M. Wilson. Gait characterisation and classification in horses. J. Exp. Biol. 210:187-197, 2007. (8 Icelandic horses)", "url": "https://doi.org/10.1242/jeb.02611", "note": "Duty factors computed from tabled mean stance and stride times by the page summariser; check against Tables 2-3 before relying on the second decimal." },
+    "biancardi2012": { "citation": "C. M. Biancardi, A. E. Minetti. Biomechanical determinants of transverse and rotary gallop in cursorial mammals. J. Exp. Biol. 215:4144-4156, 2012. (89 species, 351 sequences)", "url": "https://doi.org/10.1242/jeb.073031" },
+    "bertram2009": { "citation": "J. E. A. Bertram, A. Gutmann. Motions of the running horse and cheetah revisited: fundamental mechanics of the transverse and rotary gallop. J. R. Soc. Interface 6:549-559, 2009.", "url": "https://doi.org/10.1098/rsif.2008.0328" },
+    "hildebrand1977": { "citation": "M. Hildebrand. Analysis of asymmetrical gaits. J. Mammal. 58(2):131-156, 1977.", "url": "https://doi.org/10.2307/1379571", "note": "Read via a summary of the PDF at https://www.originalwisdom.com/wp-content/uploads/bsk-pdf-manager/2019/04/Hildebrand_1977_Analysis-of-Asymmetrical-Gaits.pdf" },
+    "hildebrand1961": { "citation": "M. Hildebrand. Further studies on locomotion of the cheetah. J. Mammal. 42, 1961.", "url": "https://www.originalwisdom.com/wp-content/uploads/bsk-pdf-manager/2019/04/Hildebrand_1961_Further-Studies-on-Locomotion-of-the-Cheetah.pdf", "note": "Read via search-result excerpts." },
+    "cartmill2002": { "citation": "M. Cartmill, P. Lemelin, D. Schmitt. Support polygons and symmetrical gaits in mammals. Zool. J. Linn. Soc. 136:401-420, 2002.", "url": "https://www.originalwisdom.com/wp-content/uploads/bsk-pdf-manager/2019/10/Cartmill-et-al_2002_Support-polygons-and-symmetrical-gaits-in-mammals.pdf" },
+    "arxiv_2112_00662": { "citation": "A general locomotion control framework for multi-legged locomotors (arXiv 2112.00662), gait model values (lateral-sequence walk duty 0.75, lateral phase 0.25).", "url": "https://arxiv.org/abs/2112.00662" },
+    "kamimura2021": { "citation": "T. Kamimura et al. Dynamical determinants enabling two different types of flight in cheetah gallop to enhance speed through spine movement. Sci. Rep. 11, 2021.", "url": "https://doi.org/10.1038/s41598-021-88879-0" },
+    "schilling2006": { "citation": "N. Schilling, R. Hackert. Sagittal spine movements of small therian mammals during asymmetrical gaits. J. Exp. Biol. 209:3925-3939, 2006.", "url": "https://doi.org/10.1242/jeb.02400" },
+    "egenvall2023": { "citation": "A. Egenvall, H. Engstrom, A. Bystrom. Back motion in unridden horses in walk, trot and canter on a circle. Vet. Res. Commun. 2023.", "url": "https://doi.org/10.1007/s11259-023-10132-y" },
+    "dunbar2008": { "citation": "D. C. Dunbar, J. M. Macpherson, R. W. Simmons, A. Zarcades. Stabilization and mobility of the head, neck and trunk in horses during overground locomotion. J. Exp. Biol. 211:3889-3907, 2008.", "url": "https://doi.org/10.1242/jeb.020578" },
+    "hudson2012": { "citation": "P. E. Hudson, S. A. Corr, A. M. Wilson. High speed galloping in the cheetah and the racing greyhound: spatio-temporal and kinetic characteristics. J. Exp. Biol. 215:2425-2434, 2012.", "url": "https://doi.org/10.1242/jeb.066720" },
+    "heglund1974": { "citation": "N. C. Heglund, C. R. Taylor, T. A. McMahon. Scaling stride frequency and gait to animal size: mice to horses. Science 186:1112-1113, 1974.", "url": "https://doi.org/10.1126/science.186.4169.1112" },
+    "heglund1988": { "citation": "N. C. Heglund, C. R. Taylor. Speed, stride frequency and energy cost per stride: how do they change with body size and gait? J. Exp. Biol. 138:301-318, 1988.", "url": "https://doi.org/10.1242/jeb.138.1.301" },
+    "garland1983": { "citation": "T. Garland Jr. The relation between maximal running speed and body mass in terrestrial mammals. J. Zool. 199:157-170, 1983.", "url": "https://biologyfiles.ucr.edu/people/faculty/Garland/Garl1983_JZL.pdf" },
+    "hirt2017": { "citation": "M. R. Hirt, W. Jetz, B. C. Rall, U. Brose. A general scaling law reveals why the largest animals are not the fastest. Nature Ecol. Evol. 1:1116-1122, 2017.", "url": "https://doi.org/10.1038/s41559-017-0241-4" },
+    "iriarte2002": { "citation": "J. Iriarte-Diaz. Differential scaling of locomotor performance in small and large terrestrial mammals. J. Exp. Biol. 205:2897-2908, 2002.", "url": "https://doi.org/10.1242/jeb.205.18.2897" }
+  }
+}

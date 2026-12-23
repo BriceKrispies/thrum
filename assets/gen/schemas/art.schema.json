@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/art/1",
+  "title": "ontogen.art/1",
+  "description": "Data-driven art direction (docs/organism.md, section 4). Mirrors ArtDirection in crates/ontogen-core/src/species.rs; the Rust types are the source of truth. Values are read in expressions and by compilers as art.<group>.<field>. Never part of canonical creature state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "values"],
+  "properties": {
+    "schema": {
+      "const": "ontogen.art/1",
+      "description": "Must equal ontogen.art/1."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier; recorded with its content hash on derived artifacts."
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "values": {
+      "type": "object",
+      "description": "Group, then field, then value: proportion, form, detail, color, material, face, silhouette (docs/organism.md, section 4).",
+      "propertyNames": { "minLength": 1 },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": { "minLength": 1 },
+        "additionalProperties": { "$ref": "#/$defs/fx" }
+      }
+    }
+  },
+  "$defs": {
+    "fx": {
+      "type": "number",
+      "minimum": -32767,
+      "maximum": 32767,
+      "description": "Fixed-point value, written as a JSON number."
+    }
+  }
+}

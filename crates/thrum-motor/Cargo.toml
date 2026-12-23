@@ -1,0 +1,17 @@
+[package]
+name = "thrum-motor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thrum-core.workspace = true
+thrum-rig.workspace = true
+thrum-physics.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+thrum-morph.workspace = true
+proptest.workspace = true

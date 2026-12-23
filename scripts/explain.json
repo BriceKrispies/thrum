@@ -1,0 +1,7 @@
+[
+  {"method": "creature.create", "params": {"path": "creatures/tansy.json", "watch": false}},
+  {"method": "sim.step", "params": {"seconds": 2}},
+  {"method": "sim.inject", "params": {"stimulus": {"type": "object_appear", "object": {"id": "ball", "kind": "ball", "pos": [0.5, 0.0, 1.7], "radius": 0.06}}}},
+  {"method": "sim.step", "params": {"seconds": 3}},
+  {"method": "creature.state", "params": {}}
+]

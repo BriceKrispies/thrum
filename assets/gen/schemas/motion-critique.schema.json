@@ -1,0 +1,6097 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/motion-critique/1",
+  "title": "ontogen.motion-critique/1",
+  "description": "A critique file (docs/motion-authoring.md section 4): artistic observations and rechecks. Mirrors CritiqueFile in crates/ontogen-observe/src/critique.rs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "performance",
+    "observations",
+    "rechecks"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ontogen.motion-critique/1",
+      "description": "Always `ontogen.motion-critique/1`."
+    },
+    "performance": {
+      "type": "string",
+      "description": "Id of the performance."
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MotionObservation"
+      },
+      "description": "Observations."
+    },
+    "rechecks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Recheck"
+      },
+      "description": "Rechecks."
+    }
+  },
+  "$defs": {
+    "About": {
+      "type": "object",
+      "description": "What an observation is about.",
+      "additionalProperties": false,
+      "properties": {
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Beat ids."
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A time interval."
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Controls or landmarks."
+        },
+        "read_target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id of a read target."
+        },
+        "quality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Name of a quality."
+        }
+      }
+    },
+    "Anchor": {
+      "description": "Whether `offset_s` counts from the start or the end of the beat.",
+      "enum": [
+        "start",
+        "end"
+      ]
+    },
+    "Arc": {
+      "type": "object",
+      "description": "A named arc over time.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "span"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label."
+        },
+        "span": {
+          "$ref": "#/$defs/Span",
+          "description": "The time span, or none for the whole performance."
+        }
+      }
+    },
+    "Aspect": {
+      "description": "What an observation judges.",
+      "enum": [
+        "pose_appeal",
+        "silhouette",
+        "personality",
+        "timing",
+        "spacing",
+        "clarity",
+        "weight",
+        "rhythm",
+        "anticipation",
+        "follow_through",
+        "emotional_progression",
+        "secondary_motion",
+        "coherence",
+        "overall"
+      ]
+    },
+    "Author": {
+      "type": "object",
+      "description": "Who wrote a revision.",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/AuthorKind",
+          "description": "Kind of author."
+        },
+        "name": {
+          "type": "string",
+          "description": "Author name."
+        }
+      }
+    },
+    "AuthorKind": {
+      "description": "Who wrote a revision.",
+      "enum": [
+        "human",
+        "agent",
+        "tool"
+      ]
+    },
+    "Beat": {
+      "type": "object",
+      "description": "A named stretch of the timeline.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "duration",
+        "purpose"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label."
+        },
+        "duration": {
+          "$ref": "#/$defs/Duration",
+          "description": "How long the beat lasts."
+        },
+        "purpose": {
+          "type": "string",
+          "description": "What this beat is for."
+        },
+        "emotion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EmotionKey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reached by the end of the beat."
+        },
+        "warp": {
+          "$ref": "#/$defs/Ease",
+          "description": "Monotone ease applied to time within the beat; linear when omitted."
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Per-beat style overrides, style key to value."
+        }
+      }
+    },
+    "Binding": {
+      "type": "object",
+      "description": "The articulation a performance is authored against.",
+      "additionalProperties": false,
+      "required": [
+        "requires"
+      ],
+      "properties": {
+        "signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Articulation signature."
+        },
+        "proportion_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Articulation proportion key."
+        },
+        "reference_length": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Reference length in metres."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "description": "What the articulation must offer."
+        }
+      }
+    },
+    "Constraint": {
+      "type": "object",
+      "description": "A constraint over a span.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "spec",
+        "span",
+        "blend_in",
+        "blend_out",
+        "weight",
+        "tolerance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "spec": {
+          "$ref": "#/$defs/ConstraintSpec",
+          "description": "What it enforces."
+        },
+        "span": {
+          "$ref": "#/$defs/Span",
+          "description": "The time span, or none for the whole performance."
+        },
+        "blend_in": {
+          "type": "number",
+          "description": "Seconds of fade in."
+        },
+        "blend_out": {
+          "type": "number",
+          "description": "Seconds of fade out."
+        },
+        "weight": {
+          "type": "number",
+          "description": "Weight, 0 to 1."
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Orders constraints within a solve phase."
+        },
+        "tolerance": {
+          "type": "number",
+          "description": "Error above which a finding is raised."
+        }
+      }
+    },
+    "ConstraintSpec": {
+      "description": "What a constraint enforces.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Hold an effector in place.",
+          "title": "plant",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effector",
+            "at"
+          ],
+          "properties": {
+            "kind": {
+              "const": "plant",
+              "description": "Variant tag."
+            },
+            "effector": {
+              "type": "string",
+              "description": "Effector control id."
+            },
+            "at": {
+              "$ref": "#/$defs/PlantAt",
+              "description": "Where it is held."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Bring an effector to a target.",
+          "title": "reach",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effector",
+            "target",
+            "offset"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reach",
+              "description": "Variant tag."
+            },
+            "effector": {
+              "type": "string",
+              "description": "Effector control id."
+            },
+            "target": {
+              "$ref": "#/$defs/TargetRef",
+              "description": "The target."
+            },
+            "offset": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Offset from the target."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Aim the gaze at a target.",
+          "title": "look_at",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "target",
+            "head_share",
+            "eyes"
+          ],
+          "properties": {
+            "kind": {
+              "const": "look_at",
+              "description": "Variant tag."
+            },
+            "target": {
+              "$ref": "#/$defs/TargetRef",
+              "description": "The target."
+            },
+            "head_share": {
+              "type": "number",
+              "description": "Share of the turn taken by the head."
+            },
+            "eyes": {
+              "type": "boolean",
+              "description": "Whether the eyes take part."
+            },
+            "lead": {
+              "$ref": "#/$defs/Lead",
+              "description": "Lead times of eyes, head and neck; defaults when omitted."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Keep a landmark fixed in a frame.",
+          "title": "keep",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "landmark",
+            "space"
+          ],
+          "properties": {
+            "kind": {
+              "const": "keep",
+              "description": "Variant tag."
+            },
+            "landmark": {
+              "type": "string",
+              "description": "Landmark id."
+            },
+            "space": {
+              "$ref": "#/$defs/Space",
+              "description": "Frame it is kept in."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Keep the centre of mass inside the support polygon.",
+          "title": "balance",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "margin"
+          ],
+          "properties": {
+            "kind": {
+              "const": "balance",
+              "description": "Variant tag."
+            },
+            "margin": {
+              "type": "number",
+              "description": "Margin in len."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Point a control's axis at a target.",
+          "title": "aim",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "control",
+            "target",
+            "axis"
+          ],
+          "properties": {
+            "kind": {
+              "const": "aim",
+              "description": "Variant tag."
+            },
+            "control": {
+              "type": "string",
+              "description": "Control id."
+            },
+            "target": {
+              "$ref": "#/$defs/TargetRef",
+              "description": "The target."
+            },
+            "axis": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Control axis that points at the target."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Keep a control level.",
+          "title": "level",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "control",
+            "axes"
+          ],
+          "properties": {
+            "kind": {
+              "const": "level",
+              "description": "Variant tag."
+            },
+            "control": {
+              "type": "string",
+              "description": "Control id."
+            },
+            "axes": {
+              "type": "array",
+              "items": {
+                "type": "boolean"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Which axes are levelled."
+            }
+          }
+        }
+      ]
+    },
+    "Duration": {
+      "description": "How long a beat lasts.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Seconds, positive, divided by the style tempo.",
+          "title": "fixed",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "seconds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "fixed",
+              "description": "Variant tag."
+            },
+            "seconds": {
+              "type": "number",
+              "description": "Seconds."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Lasts until `pad` seconds after the planned end of `source`.",
+          "title": "derived",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "source",
+            "pad"
+          ],
+          "properties": {
+            "kind": {
+              "const": "derived",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source whose planned end sets the length."
+            },
+            "pad": {
+              "type": "number",
+              "description": "Seconds added after that end."
+            }
+          }
+        }
+      ]
+    },
+    "Dynamic": {
+      "type": "object",
+      "description": "A secondary-motion follower.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target",
+        "level",
+        "frequency_hz",
+        "damping",
+        "gain",
+        "falloff",
+        "drag"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "target": {
+          "type": "string",
+          "description": "A chain, orient or joint control id."
+        },
+        "level": {
+          "$ref": "#/$defs/MotionLevel",
+          "description": "Motion level."
+        },
+        "frequency_hz": {
+          "type": "number",
+          "description": "Natural frequency, 0.1 to 30."
+        },
+        "damping": {
+          "type": "number",
+          "description": "0.05 to 4; below 1 overshoots."
+        },
+        "gain": {
+          "type": "number",
+          "description": "0 to 2."
+        },
+        "falloff": {
+          "type": "number",
+          "description": "0 to 1."
+        },
+        "drag": {
+          "type": "number",
+          "description": "0 to 1."
+        },
+        "gravity": {
+          "type": "number",
+          "description": "0 to 1."
+        },
+        "span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Span"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The time span, or none for the whole performance."
+        },
+        "blend_in": {
+          "type": "number",
+          "description": "Seconds of fade in at the start of the span."
+        },
+        "blend_out": {
+          "type": "number",
+          "description": "Seconds of fade out at the end of the span."
+        }
+      }
+    },
+    "Ease": {
+      "description": "Shaped 0 to 1 progress.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Unshaped progress.",
+          "title": "linear",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "linear",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Slow in and slow out: u^2 (3 - 2u).",
+          "title": "smooth",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "smooth",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "u^p.",
+          "title": "in",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "power"
+          ],
+          "properties": {
+            "kind": {
+              "const": "in",
+              "description": "Variant tag."
+            },
+            "power": {
+              "type": "number",
+              "description": "Exponent p."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "1 - (1 - u)^p.",
+          "title": "out",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "power"
+          ],
+          "properties": {
+            "kind": {
+              "const": "out",
+              "description": "Variant tag."
+            },
+            "power": {
+              "type": "number",
+              "description": "Exponent p."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "`in` on the first half and its point mirror on the second.",
+          "title": "in_out",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "power"
+          ],
+          "properties": {
+            "kind": {
+              "const": "in_out",
+              "description": "Variant tag."
+            },
+            "power": {
+              "type": "number",
+              "description": "Exponent p."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Passes the target by `overshoot` of the move, then returns.",
+          "title": "back",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "overshoot"
+          ],
+          "properties": {
+            "kind": {
+              "const": "back",
+              "description": "Variant tag."
+            },
+            "overshoot": {
+              "type": "number",
+              "description": "Fraction of the move passed."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Moves away by `depth` of the move first.",
+          "title": "anticipate",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "depth"
+          ],
+          "properties": {
+            "kind": {
+              "const": "anticipate",
+              "description": "Variant tag."
+            },
+            "depth": {
+              "type": "number",
+              "description": "Fraction of the move travelled away first."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The CSS cubic-bezier timing function.",
+          "title": "bezier",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "x1",
+            "y1",
+            "x2",
+            "y2"
+          ],
+          "properties": {
+            "kind": {
+              "const": "bezier",
+              "description": "Variant tag."
+            },
+            "x1": {
+              "type": "number",
+              "description": "First control point x."
+            },
+            "y1": {
+              "type": "number",
+              "description": "First control point y."
+            },
+            "x2": {
+              "type": "number",
+              "description": "Second control point x."
+            },
+            "y2": {
+              "type": "number",
+              "description": "Second control point y."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Stays on the first value until `until`, then `smooth`.",
+          "title": "hold",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "until"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hold",
+              "description": "Variant tag."
+            },
+            "until": {
+              "type": "number",
+              "description": "Progress at which the move starts."
+            }
+          }
+        }
+      ]
+    },
+    "EmotionKey": {
+      "type": "object",
+      "description": "An emotion reached by the end of a beat.",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "intensity"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Emotion name."
+        },
+        "intensity": {
+          "type": "number",
+          "description": "How strongly it is felt."
+        }
+      }
+    },
+    "EndState": {
+      "description": "What locomotion does at the end of the path.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Come to rest.",
+          "title": "stop",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "square"
+          ],
+          "properties": {
+            "kind": {
+              "const": "stop",
+              "description": "Variant tag."
+            },
+            "square": {
+              "type": "boolean",
+              "description": "Whether to square the feet up when stopping."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Leave the body moving.",
+          "title": "continue",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "continue",
+              "description": "Variant tag."
+            }
+          }
+        }
+      ]
+    },
+    "Exception": {
+      "type": "object",
+      "description": "A declared exception to a validator.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "span",
+        "kind",
+        "subjects",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "span": {
+          "$ref": "#/$defs/Span",
+          "description": "The time span, or none for the whole performance."
+        },
+        "kind": {
+          "$ref": "#/$defs/ExceptionKind",
+          "description": "What it permits."
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Controls or landmarks it covers; empty means the whole body."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why the exception is made."
+        }
+      }
+    },
+    "ExceptionKind": {
+      "description": "What an exception permits.",
+      "enum": [
+        "hang_time",
+        "over_compress",
+        "break_limit",
+        "slide",
+        "penetrate",
+        "imbalance",
+        "snap",
+        "stretch"
+      ]
+    },
+    "Extrapolate": {
+      "description": "Behaviour outside the keyed span: hold the end value, repeat the keyed span, or continue the end slope.",
+      "enum": [
+        "hold",
+        "cycle",
+        "linear"
+      ]
+    },
+    "Facing": {
+      "description": "How the body is oriented while travelling.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Along the path, rate-limited.",
+          "title": "tangent",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "tangent",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A world heading, rate-limited.",
+          "title": "fixed",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "deg"
+          ],
+          "properties": {
+            "kind": {
+              "const": "fixed",
+              "description": "Variant tag."
+            },
+            "deg": {
+              "type": "number",
+              "description": "Heading in degrees."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Faces a target while travelling, rate-limited.",
+          "title": "target",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "target"
+          ],
+          "properties": {
+            "kind": {
+              "const": "target",
+              "description": "Variant tag."
+            },
+            "target": {
+              "$ref": "#/$defs/TargetRef",
+              "description": "The target."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A keyed heading in degrees, not rate-limited.",
+          "title": "track",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "track"
+          ],
+          "properties": {
+            "kind": {
+              "const": "track",
+              "description": "Variant tag."
+            },
+            "track": {
+              "$ref": "#/$defs/Track",
+              "description": "Heading over time."
+            }
+          }
+        }
+      ]
+    },
+    "FootfallPin": {
+      "type": "object",
+      "description": "A pinned footfall.",
+      "additionalProperties": false,
+      "required": [
+        "support",
+        "index"
+      ],
+      "properties": {
+        "support": {
+          "type": "string",
+          "description": "Support effector id."
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Footfall index."
+        },
+        "position": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "World position (x, z)."
+        },
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Touch-down time."
+        },
+        "hold_until": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Time the foot stays planted until."
+        }
+      }
+    },
+    "Ground": {
+      "description": "The ground height field.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A plane.",
+          "title": "flat",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "height"
+          ],
+          "properties": {
+            "kind": {
+              "const": "flat",
+              "description": "Variant tag."
+            },
+            "height": {
+              "type": "number",
+              "description": "Height in metres."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Row-major heights, `rows` rows along +Z of `columns` samples along +X.",
+          "title": "heightfield",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "origin",
+            "cell",
+            "columns",
+            "rows",
+            "heights"
+          ],
+          "properties": {
+            "kind": {
+              "const": "heightfield",
+              "description": "Variant tag."
+            },
+            "origin": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "World (x, z) of the first sample."
+            },
+            "cell": {
+              "type": "number",
+              "description": "Metres between samples."
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Samples along +X."
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Rows along +Z."
+            },
+            "heights": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "Heights, row-major."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "An inclined plane through `origin` at height `base`.",
+          "title": "ramp",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "origin",
+            "direction_deg",
+            "slope",
+            "base"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ramp",
+              "description": "Variant tag."
+            },
+            "origin": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "World (x, z) of the reference point."
+            },
+            "direction_deg": {
+              "type": "number",
+              "description": "Direction of the rise in degrees."
+            },
+            "slope": {
+              "type": "number",
+              "description": "Metres of rise per metre."
+            },
+            "base": {
+              "type": "number",
+              "description": "Height at the origin."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A flight of `count` steps whose first riser stands at `origin`.",
+          "title": "steps",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "origin",
+            "direction_deg",
+            "run",
+            "rise",
+            "count"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steps",
+              "description": "Variant tag."
+            },
+            "origin": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "World (x, z) of the first riser."
+            },
+            "direction_deg": {
+              "type": "number",
+              "description": "Direction of the flight in degrees."
+            },
+            "run": {
+              "type": "number",
+              "description": "Tread depth."
+            },
+            "rise": {
+              "type": "number",
+              "description": "Riser height."
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Number of steps."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Smooth deterministic hills.",
+          "title": "bumps",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "amplitude",
+            "wavelength",
+            "seed"
+          ],
+          "properties": {
+            "kind": {
+              "const": "bumps",
+              "description": "Variant tag."
+            },
+            "amplitude": {
+              "type": "number",
+              "description": "Height scale."
+            },
+            "wavelength": {
+              "type": "number",
+              "description": "Metres between lattice values."
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Seed of the lattice stream."
+            }
+          }
+        }
+      ]
+    },
+    "Interp": {
+      "description": "How a curve leaves a key toward the next.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Hold this value until the next key.",
+          "title": "step",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "step",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Straight line to the next key.",
+          "title": "linear",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "linear",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Shaped progress between the two key values.",
+          "title": "ease",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "ease"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ease",
+              "description": "Variant tag."
+            },
+            "ease": {
+              "$ref": "#/$defs/Ease",
+              "description": "The shaping ease."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Catmull-Rom through the neighbours.",
+          "title": "spline",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "tension"
+          ],
+          "properties": {
+            "kind": {
+              "const": "spline",
+              "description": "Variant tag."
+            },
+            "tension": {
+              "type": "number",
+              "description": "0 smooth to 1 tight."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Explicit slopes.",
+          "title": "hermite",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "out",
+            "in"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hermite",
+              "description": "Variant tag."
+            },
+            "out": {
+              "$ref": "#/$defs/Tangent",
+              "description": "Slope leaving this key."
+            },
+            "in": {
+              "$ref": "#/$defs/Tangent",
+              "description": "Slope arriving at the next key."
+            }
+          }
+        }
+      ]
+    },
+    "Interval": {
+      "type": "object",
+      "description": "A stretch of time.",
+      "additionalProperties": false,
+      "required": [
+        "from_s",
+        "to_s",
+        "beats"
+      ],
+      "properties": {
+        "from_s": {
+          "type": "number",
+          "description": "Start in seconds."
+        },
+        "to_s": {
+          "type": "number",
+          "description": "End in seconds."
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of the beats it overlaps."
+        }
+      }
+    },
+    "Key": {
+      "type": "object",
+      "description": "One key of a track.",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "value",
+        "interp"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/TimeRef",
+          "description": "When the key sits."
+        },
+        "value": {
+          "type": "number",
+          "description": "Channel value at the key."
+        },
+        "interp": {
+          "$ref": "#/$defs/Interp",
+          "description": "How the curve leaves this key toward the next."
+        }
+      }
+    },
+    "Landing": {
+      "description": "Where a leap lands.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Len, in the root frame at take-off.",
+          "title": "displacement",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "dx",
+            "dz",
+            "turn_deg"
+          ],
+          "properties": {
+            "kind": {
+              "const": "displacement",
+              "description": "Variant tag."
+            },
+            "dx": {
+              "type": "number",
+              "description": "Sideways."
+            },
+            "dz": {
+              "type": "number",
+              "description": "Forward."
+            },
+            "turn_deg": {
+              "type": "number",
+              "description": "Turn in degrees."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Land with the root at the target's ground point.",
+          "title": "target",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "target"
+          ],
+          "properties": {
+            "kind": {
+              "const": "target",
+              "description": "Variant tag."
+            },
+            "target": {
+              "$ref": "#/$defs/TargetRef",
+              "description": "The target."
+            }
+          }
+        }
+      ]
+    },
+    "Layer": {
+      "type": "object",
+      "description": "A stack entry of sources, bottom first in the performance.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "mode",
+        "level",
+        "mask",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label."
+        },
+        "mode": {
+          "$ref": "#/$defs/LayerMode",
+          "description": "How the layer combines with those below."
+        },
+        "level": {
+          "$ref": "#/$defs/MotionLevel",
+          "description": "Motion level."
+        },
+        "mask": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Channel patterns; empty means every channel."
+        },
+        "weight": {
+          "$ref": "#/$defs/Track",
+          "description": "0 to 1 over time; omitted or without keys means the constant 1."
+        },
+        "mute": {
+          "type": "boolean",
+          "description": "Whether the layer is muted."
+        },
+        "style_exempt": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Style keys this layer ignores."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "description": "The layer's sources."
+        }
+      }
+    },
+    "LayerMode": {
+      "description": "How a layer combines with those below it.",
+      "enum": [
+        "base",
+        "add",
+        "override"
+      ]
+    },
+    "Lead": {
+      "type": "object",
+      "description": "How far ahead of the head the eyes and neck lead, in seconds.",
+      "additionalProperties": false,
+      "required": [
+        "eyes_s",
+        "head_s",
+        "neck_s"
+      ],
+      "properties": {
+        "eyes_s": {
+          "type": "number",
+          "description": "Eye lead."
+        },
+        "head_s": {
+          "type": "number",
+          "description": "Head lead."
+        },
+        "neck_s": {
+          "type": "number",
+          "description": "Neck lead."
+        }
+      }
+    },
+    "LimitMode": {
+      "description": "How a limit policy treats a channel.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "The soft knee.",
+          "title": "clamp",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "clamp",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The knee on a range widened by `excess` of its width.",
+          "title": "allow",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "excess"
+          ],
+          "properties": {
+            "kind": {
+              "const": "allow",
+              "description": "Variant tag."
+            },
+            "excess": {
+              "type": "number",
+              "description": "Fraction of the range width, positive."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "No limit.",
+          "title": "free",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "free",
+              "description": "Variant tag."
+            }
+          }
+        }
+      ]
+    },
+    "LimitPolicy": {
+      "type": "object",
+      "description": "A limit policy.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "channels",
+        "mode"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Channel patterns it covers."
+        },
+        "mode": {
+          "$ref": "#/$defs/LimitMode",
+          "description": "How the limit is treated."
+        },
+        "span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Span"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The time span, or none for the whole performance."
+        }
+      }
+    },
+    "MotionLevel": {
+      "description": "Primary, secondary or tertiary motion.",
+      "enum": [
+        "primary",
+        "secondary",
+        "tertiary"
+      ]
+    },
+    "MotionObservation": {
+      "type": "object",
+      "description": "An artistic observation.",
+      "additionalProperties": false,
+      "required": [
+        "author",
+        "about",
+        "aspect",
+        "verdict",
+        "statement",
+        "evidence",
+        "revision"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "`obs-<n>`, assigned by the store."
+        },
+        "author": {
+          "$ref": "#/$defs/Author",
+          "description": "Who wrote it."
+        },
+        "about": {
+          "$ref": "#/$defs/About",
+          "description": "What it is about."
+        },
+        "aspect": {
+          "$ref": "#/$defs/Aspect",
+          "description": "What it judges."
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict",
+          "description": "The judgement."
+        },
+        "statement": {
+          "type": "string",
+          "description": "The observation in words."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObservationEvidence"
+          },
+          "description": "At least one piece of evidence."
+        },
+        "suggests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MotionOp"
+          },
+          "description": "Operations that may fix it."
+        },
+        "revision": {
+          "$ref": "#/$defs/RevisionId",
+          "description": "Revision it was made against."
+        }
+      }
+    },
+    "MotionOp": {
+      "description": "One edit of a performance, tagged by `op`.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Sets the brief.",
+          "title": "set_brief",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "brief"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_brief",
+              "description": "Variant tag."
+            },
+            "brief": {
+              "type": "string",
+              "description": "The brief."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets a quality; none removes it.",
+          "title": "set_quality",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "quality"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_quality",
+              "description": "Variant tag."
+            },
+            "quality": {
+              "type": "string",
+              "description": "Quality name."
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The value, 0 to 1."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the read target with the same id, or adds it.",
+          "title": "set_read_target",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "target"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_read_target",
+              "description": "Variant tag."
+            },
+            "target": {
+              "$ref": "#/$defs/ReadTarget",
+              "description": "The read target."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a read target.",
+          "title": "remove_read_target",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "target"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_read_target",
+              "description": "Variant tag."
+            },
+            "target": {
+              "type": "string",
+              "description": "Id of the read target."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets the staging camera; none removes it.",
+          "title": "set_shot_camera",
+          "additionalProperties": false,
+          "required": [
+            "op"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_shot_camera",
+              "description": "Variant tag."
+            },
+            "camera": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ShotCamera"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The camera."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Adds an arc.",
+          "title": "add_arc",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "arc"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_arc",
+              "description": "Variant tag."
+            },
+            "arc": {
+              "$ref": "#/$defs/Arc",
+              "description": "The arc."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes an arc.",
+          "title": "remove_arc",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "arc"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_arc",
+              "description": "Variant tag."
+            },
+            "arc": {
+              "type": "string",
+              "description": "Id of the arc."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets each field that is given; fields named in `clear` are reset.",
+          "title": "set_beat",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "beat"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_beat",
+              "description": "Variant tag."
+            },
+            "beat": {
+              "type": "string",
+              "description": "Id of the beat."
+            },
+            "duration": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Duration"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "New duration."
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable label."
+            },
+            "purpose": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "What the beat is for."
+            },
+            "emotion": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/EmotionKey"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "New emotion."
+            },
+            "warp": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Ease"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "New warp."
+            },
+            "clear": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Fields to reset: `label`, `purpose`, `emotion`, `warp`."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets a per-beat style override; none removes it.",
+          "title": "set_beat_style",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "beat",
+            "key"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_beat_style",
+              "description": "Variant tag."
+            },
+            "beat": {
+              "type": "string",
+              "description": "Id of the beat."
+            },
+            "key": {
+              "type": "string",
+              "description": "Style key."
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The value."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets each field that is given; fields named in `clear` are reset.",
+          "title": "set_timing",
+          "additionalProperties": false,
+          "required": [
+            "op"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_timing",
+              "description": "Variant tag."
+            },
+            "fps": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Frame rate."
+            },
+            "snap": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Keys land on whole frames."
+            },
+            "looping": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Whether the performance loops."
+            },
+            "clear": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Fields to reset: `fps`, `snap`, `looping`."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Inserts a beat after the named beat, or first when `after` is none.",
+          "title": "insert_beat",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "beat"
+          ],
+          "properties": {
+            "op": {
+              "const": "insert_beat",
+              "description": "Variant tag."
+            },
+            "after": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Id of the beat to insert after."
+            },
+            "beat": {
+              "$ref": "#/$defs/Beat",
+              "description": "The new beat."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a beat.",
+          "title": "remove_beat",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "beat"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_beat",
+              "description": "Variant tag."
+            },
+            "beat": {
+              "type": "string",
+              "description": "Id of the beat."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: splits a fixed beat at normalised `at`, before the warp.",
+          "title": "split_beat",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "beat",
+            "at"
+          ],
+          "properties": {
+            "op": {
+              "const": "split_beat",
+              "description": "Variant tag."
+            },
+            "beat": {
+              "type": "string",
+              "description": "Id of the beat."
+            },
+            "at": {
+              "type": "number",
+              "description": "Split position, between 0 and 1 exclusive."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: grows the fixed beat of `at` by `seconds`.",
+          "title": "insert_time",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "at",
+            "seconds"
+          ],
+          "properties": {
+            "op": {
+              "const": "insert_time",
+              "description": "Variant tag."
+            },
+            "at": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "When, as a reference into a beat."
+            },
+            "seconds": {
+              "type": "number",
+              "description": "Duration in seconds."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: retimes the range to last `duration` seconds.",
+          "title": "retime_range",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "from",
+            "to",
+            "duration"
+          ],
+          "properties": {
+            "op": {
+              "const": "retime_range",
+              "description": "Variant tag."
+            },
+            "from": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "Start of the range."
+            },
+            "to": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "End of the range."
+            },
+            "duration": {
+              "type": "number",
+              "description": "New length in seconds."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Inserts a layer above or below another, or on top when neither is given.",
+          "title": "add_layer",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "layer"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_layer",
+              "description": "Variant tag."
+            },
+            "layer": {
+              "$ref": "#/$defs/Layer",
+              "description": "The layer."
+            },
+            "above": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Layer to insert directly above."
+            },
+            "below": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Layer to insert directly below."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a layer.",
+          "title": "remove_layer",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "layer"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_layer",
+              "description": "Variant tag."
+            },
+            "layer": {
+              "type": "string",
+              "description": "Id of the layer."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets each field that is given; fields named in `clear` are reset.",
+          "title": "set_layer",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "layer"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_layer",
+              "description": "Variant tag."
+            },
+            "layer": {
+              "type": "string",
+              "description": "Id of the layer."
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Human-readable label."
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/LayerMode"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "New mode."
+            },
+            "level": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/MotionLevel"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "New level."
+            },
+            "mask": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Channel patterns; empty means every channel."
+            },
+            "weight": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Track"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "New weight curve."
+            },
+            "mute": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Whether the layer is muted."
+            },
+            "style_exempt": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Style keys the layer ignores."
+            },
+            "clear": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Fields to reset: `label`, `mask`, `style_exempt`, `weight`, `mute`."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Moves a layer above or below another, or to the top when neither is given.",
+          "title": "move_layer",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "layer"
+          ],
+          "properties": {
+            "op": {
+              "const": "move_layer",
+              "description": "Variant tag."
+            },
+            "layer": {
+              "type": "string",
+              "description": "Id of the layer."
+            },
+            "above": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Layer to insert directly above."
+            },
+            "below": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Layer to insert directly below."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Adds a source to a layer.",
+          "title": "add_source",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "layer",
+            "source"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_source",
+              "description": "Variant tag."
+            },
+            "layer": {
+              "type": "string",
+              "description": "Id of the layer."
+            },
+            "source": {
+              "$ref": "#/$defs/Source",
+              "description": "The source."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a source.",
+          "title": "remove_source",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_source",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets the span and each blend that is given; fields named in `clear` are reset.",
+          "title": "set_source_span",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_source_span",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "span": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Span"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The time span, or none for the whole performance."
+            },
+            "blend_in": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Seconds of fade in at the start of the span."
+            },
+            "blend_out": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Seconds of fade out at the end of the span."
+            },
+            "clear": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Fields to reset: `span`, `blend_in`, `blend_out`."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets a cycle parameter, or a gesture or legacy parameter.",
+          "title": "set_source_param",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "param",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_source_param",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "param": {
+              "type": "string",
+              "description": "Parameter name."
+            },
+            "value": {
+              "$ref": "#/$defs/ParamValue",
+              "description": "The new value."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the spans in which a cycle fades out.",
+          "title": "set_cycle_suppress",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "suppress"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_cycle_suppress",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "suppress": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Span"
+              },
+              "description": "The spans."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb (evaluator): replaces a gesture with its expansion.",
+          "title": "realise_gesture",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source"
+          ],
+          "properties": {
+            "op": {
+              "const": "realise_gesture",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Adds a pose key to a pose source.",
+          "title": "add_pose",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "key"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_pose",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "key": {
+              "$ref": "#/$defs/PoseKey",
+              "description": "The pose key."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a pose key.",
+          "title": "remove_pose",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_pose",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Moves a pose key in time.",
+          "title": "move_pose",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose",
+            "at"
+          ],
+          "properties": {
+            "op": {
+              "const": "move_pose",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "at": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "New time."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes the channels in `remove`, then sets `values`.",
+          "title": "set_pose_values",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose",
+            "values"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_pose_values",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Channel id to value."
+            },
+            "remove": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Channels to remove first."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: scales channel values about a pose.",
+          "title": "scale_pose",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose",
+            "factor"
+          ],
+          "properties": {
+            "op": {
+              "const": "scale_pose",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Channel patterns; all when empty."
+            },
+            "factor": {
+              "type": "number",
+              "description": "Scale factor."
+            },
+            "about": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Id of the pose scaled about; 0 when absent."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets each field that is given; naming `channel_interp` in `clear` empties it.",
+          "title": "set_pose_interp",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_pose_interp",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "interp": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Interp"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "New interpolation."
+            },
+            "channel_interp": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Interp"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "New per-channel interpolation."
+            },
+            "clear": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Fields to reset: `channel_interp`."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the offsets of a pose key.",
+          "title": "set_pose_offsets",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose",
+            "offsets"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_pose_offsets",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "offsets": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Channel pattern to seconds late or early."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the goals of a pose key.",
+          "title": "set_pose_goals",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose",
+            "goals"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_pose_goals",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "goals": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PoseGoal"
+              },
+              "description": "The goals."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets or clears the base key of a pose key.",
+          "title": "set_pose_base",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_pose_base",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "base": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Id of the base key."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets or clears the reference pose of a source.",
+          "title": "set_pose_reference",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_pose_reference",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "reference": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Id of the reference pose key."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: blends a library pose into the key at `at`, or a new key there.",
+          "title": "apply_pose",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "library",
+            "name",
+            "source",
+            "at",
+            "weight",
+            "values"
+          ],
+          "properties": {
+            "op": {
+              "const": "apply_pose",
+              "description": "Variant tag."
+            },
+            "library": {
+              "type": "string",
+              "description": "Id of the pose library."
+            },
+            "name": {
+              "type": "string",
+              "description": "Name of the pose in the library."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "at": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "When, as a reference into a beat."
+            },
+            "mask": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Channel patterns; empty means every channel."
+            },
+            "weight": {
+              "type": "number",
+              "description": "Weight, 0 to 1."
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "The pose values, as carried."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the key at the same time, or inserts it; creates the track when absent.",
+          "title": "set_key",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "channel",
+            "key"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_key",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "channel": {
+              "type": "string",
+              "description": "Channel id, `<control>:<component>`."
+            },
+            "key": {
+              "$ref": "#/$defs/Key",
+              "description": "The key."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes the key at `at`; a track left without keys is removed.",
+          "title": "remove_key",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "channel",
+            "at"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_key",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "channel": {
+              "type": "string",
+              "description": "Channel id, `<control>:<component>`."
+            },
+            "at": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "When, as a reference into a beat."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: moves every key of the matching tracks.",
+          "title": "shift_keys",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "channels",
+            "seconds"
+          ],
+          "properties": {
+            "op": {
+              "const": "shift_keys",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Channel patterns the edit applies to."
+            },
+            "seconds": {
+              "type": "number",
+              "description": "Duration in seconds."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: scales every key of the matching tracks about a value.",
+          "title": "scale_keys",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "channels",
+            "factor"
+          ],
+          "properties": {
+            "op": {
+              "const": "scale_keys",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Channel patterns the edit applies to."
+            },
+            "factor": {
+              "type": "number",
+              "description": "Scale factor."
+            },
+            "about": {
+              "type": "number",
+              "description": "The value scaled about; 0 when omitted."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets a track; none removes it.",
+          "title": "set_track",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "channel"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_track",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "channel": {
+              "type": "string",
+              "description": "Channel id, `<control>:<component>`."
+            },
+            "track": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Track"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The track."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb (evaluator): keys the evaluated values of `channels` at `at`.",
+          "title": "key_from_eval",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "at",
+            "channels"
+          ],
+          "properties": {
+            "op": {
+              "const": "key_from_eval",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "at": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "When, as a reference into a beat."
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Channel patterns the edit applies to."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: adds an anticipation pose before a pose.",
+          "title": "add_anticipation",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "before",
+            "depth",
+            "lead"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_anticipation",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "before": {
+              "type": "string",
+              "description": "Id of the pose it precedes."
+            },
+            "depth": {
+              "type": "number",
+              "description": "How far it moves away."
+            },
+            "lead": {
+              "type": "number",
+              "description": "Seconds before the pose."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: adds an overshoot after a pose.",
+          "title": "add_overshoot",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "after",
+            "amount",
+            "settle"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_overshoot",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "after": {
+              "type": "string",
+              "description": "Id of the pose it follows."
+            },
+            "amount": {
+              "type": "number",
+              "description": "How far it overshoots."
+            },
+            "settle": {
+              "type": "number",
+              "description": "Seconds to settle."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: holds a pose.",
+          "title": "add_hold",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose",
+            "seconds",
+            "drift",
+            "ease"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_hold",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "seconds": {
+              "type": "number",
+              "description": "Duration in seconds."
+            },
+            "drift": {
+              "type": "number",
+              "description": "How far the held pose drifts."
+            },
+            "ease": {
+              "$ref": "#/$defs/Ease",
+              "description": "Ease of the drift."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: adds a breakdown between two poses.",
+          "title": "add_breakdown",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "between",
+            "at",
+            "favour"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_breakdown",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "between": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "Ids of the two poses."
+            },
+            "at": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "When, as a reference into a beat."
+            },
+            "favour": {
+              "type": "number",
+              "description": "Which pose it leans toward."
+            },
+            "lead": {
+              "type": "number",
+              "description": "Seconds of lead."
+            },
+            "push": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Channel pattern to push."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb: sets the offset of each pattern in `channels` on every key of the source.",
+          "title": "offset_part",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "channels",
+            "seconds"
+          ],
+          "properties": {
+            "op": {
+              "const": "offset_part",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Channel patterns the edit applies to."
+            },
+            "seconds": {
+              "type": "number",
+              "description": "Duration in seconds."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Mirrors a pose in place, or into a new key when `at` is given.",
+          "title": "mirror_pose",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose"
+          ],
+          "properties": {
+            "op": {
+              "const": "mirror_pose",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            },
+            "new_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Id of the new key; defaults to `<pose>.mirror`."
+            },
+            "at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TimeRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Time of the new key."
+            },
+            "signs": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Channel to mirror sign; 1 when missing."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Copies a pose onto another, or into a new key when `at` is given.",
+          "title": "copy_pose",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "from"
+          ],
+          "properties": {
+            "op": {
+              "const": "copy_pose",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "from": {
+              "type": "string",
+              "description": "Id of the pose copied."
+            },
+            "to": {
+              "type": "string",
+              "description": "Id of the existing pose copied onto."
+            },
+            "new_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Id of the new key; defaults to `<from>.copy`."
+            },
+            "at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TimeRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Time of the new key."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb (evaluator): expands attitude values into lower channels.",
+          "title": "realise_attitude",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "pose"
+          ],
+          "properties": {
+            "op": {
+              "const": "realise_attitude",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "pose": {
+              "type": "string",
+              "description": "Id of the pose key in the source."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Adds a constraint.",
+          "title": "add_constraint",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "constraint"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_constraint",
+              "description": "Variant tag."
+            },
+            "constraint": {
+              "$ref": "#/$defs/Constraint",
+              "description": "The constraint."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a constraint.",
+          "title": "remove_constraint",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "constraint"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_constraint",
+              "description": "Variant tag."
+            },
+            "constraint": {
+              "type": "string",
+              "description": "Id of the constraint."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the constraint with the same id.",
+          "title": "set_constraint",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "constraint"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_constraint",
+              "description": "Variant tag."
+            },
+            "constraint": {
+              "$ref": "#/$defs/Constraint",
+              "description": "The constraint."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Adds a follower.",
+          "title": "add_dynamic",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "dynamic"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_dynamic",
+              "description": "Variant tag."
+            },
+            "dynamic": {
+              "$ref": "#/$defs/Dynamic",
+              "description": "The follower."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a follower.",
+          "title": "remove_dynamic",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "dynamic"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_dynamic",
+              "description": "Variant tag."
+            },
+            "dynamic": {
+              "type": "string",
+              "description": "Id of the follower."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the follower with the same id.",
+          "title": "set_dynamic",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "dynamic"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_dynamic",
+              "description": "Variant tag."
+            },
+            "dynamic": {
+              "$ref": "#/$defs/Dynamic",
+              "description": "The follower."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Verb (evaluator): bakes a follower into a key source on a new layer.",
+          "title": "bake_dynamic",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "dynamic",
+            "layer"
+          ],
+          "properties": {
+            "op": {
+              "const": "bake_dynamic",
+              "description": "Variant tag."
+            },
+            "dynamic": {
+              "type": "string",
+              "description": "Id of the follower."
+            },
+            "layer": {
+              "type": "string",
+              "description": "Id of the new layer."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets a style key; none removes it.",
+          "title": "set_style",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "key"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_style",
+              "description": "Variant tag."
+            },
+            "key": {
+              "type": "string",
+              "description": "Style key."
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The value."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the whole style, carried inline.",
+          "title": "apply_style",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "style"
+          ],
+          "properties": {
+            "op": {
+              "const": "apply_style",
+              "description": "Variant tag."
+            },
+            "style": {
+              "$ref": "#/$defs/Style",
+              "description": "The style."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the limit policy with the same id, or adds it.",
+          "title": "set_limit_policy",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "policy"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_limit_policy",
+              "description": "Variant tag."
+            },
+            "policy": {
+              "$ref": "#/$defs/LimitPolicy",
+              "description": "The policy."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a limit policy.",
+          "title": "remove_limit_policy",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "policy"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_limit_policy",
+              "description": "Variant tag."
+            },
+            "policy": {
+              "type": "string",
+              "description": "Id of the policy."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Adds an exception.",
+          "title": "add_exception",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "exception"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_exception",
+              "description": "Variant tag."
+            },
+            "exception": {
+              "$ref": "#/$defs/Exception",
+              "description": "The exception."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes an exception.",
+          "title": "remove_exception",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "exception"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_exception",
+              "description": "Variant tag."
+            },
+            "exception": {
+              "type": "string",
+              "description": "Id of the exception."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the path of a locomotion source.",
+          "title": "set_path",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "path"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_path",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "path": {
+              "$ref": "#/$defs/Path",
+              "description": "The path."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the speed profile of a locomotion source.",
+          "title": "set_speed",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "speed"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_speed",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "speed": {
+              "$ref": "#/$defs/SpeedProfile",
+              "description": "The speed profile."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets a gait parameter; none removes it.",
+          "title": "set_gait_param",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "param"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_gait_param",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "param": {
+              "type": "string",
+              "description": "Parameter name."
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The value."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets the facing of a locomotion source.",
+          "title": "set_facing",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "facing"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_facing",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "facing": {
+              "$ref": "#/$defs/Facing",
+              "description": "The facing."
+            },
+            "turn_rate": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Degrees per second."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the pin with the same support and index, or adds it.",
+          "title": "pin_footfall",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "support",
+            "index"
+          ],
+          "properties": {
+            "op": {
+              "const": "pin_footfall",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "support": {
+              "type": "string",
+              "description": "Support effector id."
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Footfall index."
+            },
+            "position": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "World position (x, z)."
+            },
+            "time": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TimeRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Touch-down time."
+            },
+            "hold_until": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TimeRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Time the foot stays planted until."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a pin.",
+          "title": "unpin_footfall",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "support",
+            "index"
+          ],
+          "properties": {
+            "op": {
+              "const": "unpin_footfall",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "support": {
+              "type": "string",
+              "description": "Support effector id."
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Footfall index."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Adds a step.",
+          "title": "add_step",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "step"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_step",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "step": {
+              "$ref": "#/$defs/Step",
+              "description": "The step."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the step with the same id.",
+          "title": "set_step",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "step"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_step",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "step": {
+              "$ref": "#/$defs/Step",
+              "description": "The step."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Removes a step.",
+          "title": "remove_step",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source",
+            "step"
+          ],
+          "properties": {
+            "op": {
+              "const": "remove_step",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "step": {
+              "type": "string",
+              "description": "Id of the step."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets each field that is given; fields named in `clear` are reset.",
+          "title": "set_leap",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "source"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_leap",
+              "description": "Variant tag."
+            },
+            "source": {
+              "type": "string",
+              "description": "Id of the source the edit applies to."
+            },
+            "takeoff": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TimeRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Take-off time."
+            },
+            "landing": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Landing"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Landing."
+            },
+            "apex": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Apex height in len."
+            },
+            "hang": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Hang factor."
+            },
+            "push": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Push times."
+            },
+            "land": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Land times."
+            },
+            "tuck": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Tuck, 0 to 1."
+            },
+            "settle": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Landing compression depth."
+            },
+            "clear": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Fields to reset: `push`, `land`, `settle`."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the scene, carried inline.",
+          "title": "set_scene",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "scene"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_scene",
+              "description": "Variant tag."
+            },
+            "scene": {
+              "$ref": "#/$defs/Scene",
+              "description": "The scene."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the target with the same id, or adds it.",
+          "title": "set_target",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "target"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_target",
+              "description": "Variant tag."
+            },
+            "target": {
+              "$ref": "#/$defs/Target",
+              "description": "The target."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the key at the same time of the target's track, or inserts it.",
+          "title": "add_target_key",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "target",
+            "key"
+          ],
+          "properties": {
+            "op": {
+              "const": "add_target_key",
+              "description": "Variant tag."
+            },
+            "target": {
+              "type": "string",
+              "description": "Id of the target."
+            },
+            "key": {
+              "$ref": "#/$defs/TargetKey",
+              "description": "The key."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets the start placement.",
+          "title": "set_start",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "start"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_start",
+              "description": "Variant tag."
+            },
+            "start": {
+              "$ref": "#/$defs/Placement",
+              "description": "The placement."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Replaces the binding.",
+          "title": "set_binding",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "binding"
+          ],
+          "properties": {
+            "op": {
+              "const": "set_binding",
+              "description": "Variant tag."
+            },
+            "binding": {
+              "$ref": "#/$defs/Binding",
+              "description": "The binding."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The only op of its revision; the walk of the revision log continues at `to`.",
+          "title": "rollback",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "to"
+          ],
+          "properties": {
+            "op": {
+              "const": "rollback",
+              "description": "Variant tag."
+            },
+            "to": {
+              "$ref": "#/$defs/RevisionId",
+              "description": "Revision to roll back to."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Sets any field by JSON pointer into the performance.",
+          "title": "patch",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "path",
+            "value"
+          ],
+          "properties": {
+            "op": {
+              "const": "patch",
+              "description": "Variant tag."
+            },
+            "path": {
+              "type": "string",
+              "description": "JSON pointer."
+            },
+            "value": {
+              "description": "The new value."
+            }
+          }
+        }
+      ]
+    },
+    "ObservationEvidence": {
+      "description": "What an observation cites.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "An image of an evidence manifest.",
+          "title": "image",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "image"
+          ],
+          "properties": {
+            "kind": {
+              "const": "image",
+              "description": "Variant tag."
+            },
+            "image": {
+              "type": "string",
+              "description": "Image id."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A named observatory signal.",
+          "title": "signal",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name",
+            "subject",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "signal",
+              "description": "Variant tag."
+            },
+            "name": {
+              "type": "string",
+              "description": "Signal name."
+            },
+            "subject": {
+              "type": "string",
+              "description": "What it was measured on."
+            },
+            "value": {
+              "type": "number",
+              "description": "Measured value."
+            }
+          }
+        }
+      ]
+    },
+    "ParamValue": {
+      "description": "A cycle parameter: a constant or a track.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A constant.",
+          "title": "value",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "value",
+              "description": "Variant tag."
+            },
+            "value": {
+              "type": "number",
+              "description": "The value."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The parameter ramps over time.",
+          "title": "track",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "track"
+          ],
+          "properties": {
+            "kind": {
+              "const": "track",
+              "description": "Variant tag."
+            },
+            "track": {
+              "$ref": "#/$defs/Track",
+              "description": "The keyed curve."
+            }
+          }
+        }
+      ]
+    },
+    "Path": {
+      "type": "object",
+      "description": "The path locomotion follows.",
+      "additionalProperties": false,
+      "required": [
+        "points",
+        "smooth"
+      ],
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PathPoint"
+          },
+          "description": "Points in order."
+        },
+        "smooth": {
+          "type": "number",
+          "description": "Corner smoothing."
+        }
+      }
+    },
+    "PathPoint": {
+      "type": "object",
+      "description": "A point of a travel path.",
+      "additionalProperties": false,
+      "required": [
+        "at"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/TargetRef",
+          "description": "Where the path passes."
+        },
+        "facing_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Heading in degrees at this point."
+        }
+      }
+    },
+    "Placement": {
+      "type": "object",
+      "description": "World position and heading.",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "heading_deg"
+      ],
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Position in metres."
+        },
+        "heading_deg": {
+          "type": "number",
+          "description": "Heading in degrees."
+        }
+      }
+    },
+    "PlantAt": {
+      "description": "Where a planted effector is held.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Where the effector is at span start.",
+          "title": "current",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "current",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A world point.",
+          "title": "point",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "point"
+          ],
+          "properties": {
+            "kind": {
+              "const": "point",
+              "description": "Variant tag."
+            },
+            "point": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Point in metres."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "That point on the scene ground.",
+          "title": "ground",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "x",
+            "z"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ground",
+              "description": "Variant tag."
+            },
+            "x": {
+              "type": "number",
+              "description": "World x."
+            },
+            "z": {
+              "type": "number",
+              "description": "World z."
+            }
+          }
+        }
+      ]
+    },
+    "PoseGoal": {
+      "type": "object",
+      "description": "An effector or landmark goal at a pose key.",
+      "additionalProperties": false,
+      "required": [
+        "control_or_landmark",
+        "target",
+        "weight"
+      ],
+      "properties": {
+        "control_or_landmark": {
+          "type": "string",
+          "description": "An effector control id or a landmark name."
+        },
+        "target": {
+          "$ref": "#/$defs/TargetRef",
+          "description": "The target."
+        },
+        "space": {
+          "$ref": "#/$defs/Space",
+          "description": "Frame of the target; world when omitted."
+        },
+        "weight": {
+          "type": "number",
+          "description": "Weight, 0 to 1."
+        }
+      }
+    },
+    "PoseKey": {
+      "type": "object",
+      "description": "A whole or partial pose at a moment.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "at",
+        "role",
+        "pose",
+        "interp",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "at": {
+          "$ref": "#/$defs/TimeRef",
+          "description": "When, as a reference into a beat."
+        },
+        "role": {
+          "$ref": "#/$defs/PoseRole",
+          "description": "What the pose is for."
+        },
+        "pose": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Channel id to value; partial poses are allowed."
+        },
+        "interp": {
+          "$ref": "#/$defs/Interp",
+          "description": "Interpolation toward the next pose key."
+        },
+        "channel_interp": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Interp"
+          },
+          "description": "Channel pattern to interpolation override."
+        },
+        "offsets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Channel pattern to seconds late (positive) or early (negative)."
+        },
+        "base": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Id of a key in this source that `pose` is relative to."
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PoseGoal"
+          },
+          "description": "Effector and landmark goals."
+        },
+        "style_exempt": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Style keys this key ignores."
+        },
+        "note": {
+          "type": "string",
+          "description": "Why this pose exists."
+        }
+      }
+    },
+    "PoseRole": {
+      "description": "What a pose key is for.",
+      "enum": [
+        "key",
+        "breakdown",
+        "anticipation",
+        "overshoot",
+        "settle",
+        "hold"
+      ]
+    },
+    "ReadTarget": {
+      "type": "object",
+      "description": "Something a viewer must be able to read.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "beat",
+        "statement"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "beat": {
+          "type": "string",
+          "description": "Beat in which it reads."
+        },
+        "statement": {
+          "type": "string",
+          "description": "What must read."
+        }
+      }
+    },
+    "Recheck": {
+      "type": "object",
+      "description": "A later look at an observation.",
+      "additionalProperties": false,
+      "required": [
+        "observation",
+        "revision",
+        "outcome",
+        "author",
+        "statement",
+        "evidence"
+      ],
+      "properties": {
+        "observation": {
+          "type": "string",
+          "description": "Id of the observation."
+        },
+        "revision": {
+          "$ref": "#/$defs/RevisionId",
+          "description": "Revision rechecked."
+        },
+        "outcome": {
+          "$ref": "#/$defs/RecheckOutcome",
+          "description": "What was found."
+        },
+        "author": {
+          "$ref": "#/$defs/Author",
+          "description": "Who rechecked."
+        },
+        "statement": {
+          "type": "string",
+          "description": "The recheck in words."
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObservationEvidence"
+          },
+          "description": "Evidence cited."
+        }
+      }
+    },
+    "RecheckOutcome": {
+      "description": "What a recheck found.",
+      "enum": [
+        "resolved",
+        "persists"
+      ]
+    },
+    "Requirement": {
+      "description": "What a binding requires of the articulation.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A specific control id.",
+          "title": "control",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "control",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Control id."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "At least `min` controls in an articulation group.",
+          "title": "role",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "role",
+            "min"
+          ],
+          "properties": {
+            "kind": {
+              "const": "role",
+              "description": "Variant tag."
+            },
+            "role": {
+              "type": "string",
+              "description": "Group name."
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Minimum number of controls."
+            }
+          }
+        }
+      ]
+    },
+    "RevisionId": {
+      "description": "`rev-` followed by 16 lowercase hex digits; all zeros names the base before any revision.",
+      "type": "string",
+      "pattern": "^rev-[0-9a-f]{16}$"
+    },
+    "Scene": {
+      "type": "object",
+      "description": "Ground, surfaces and targets.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ground",
+        "surfaces",
+        "targets"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "ground": {
+          "$ref": "#/$defs/Ground",
+          "description": "The ground."
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "description": "Surfaces."
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "description": "Targets."
+        }
+      }
+    },
+    "Shape": {
+      "description": "The shape of a surface.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A box centred at `center`, turned by `yaw_deg` about +Y.",
+          "title": "box",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "center",
+            "size",
+            "yaw_deg"
+          ],
+          "properties": {
+            "kind": {
+              "const": "box",
+              "description": "Variant tag."
+            },
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Centre point."
+            },
+            "size": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Full size."
+            },
+            "yaw_deg": {
+              "type": "number",
+              "description": "Yaw in degrees."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "An upright cylinder centred at `center`.",
+          "title": "disc",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "center",
+            "radius",
+            "height"
+          ],
+          "properties": {
+            "kind": {
+              "const": "disc",
+              "description": "Variant tag."
+            },
+            "center": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Centre point."
+            },
+            "radius": {
+              "type": "number",
+              "description": "Radius."
+            },
+            "height": {
+              "type": "number",
+              "description": "Height in metres."
+            }
+          }
+        }
+      ]
+    },
+    "ShotCamera": {
+      "type": "object",
+      "description": "The staging camera.",
+      "additionalProperties": false,
+      "required": [
+        "yaw_deg",
+        "pitch_deg",
+        "distance_heights"
+      ],
+      "properties": {
+        "yaw_deg": {
+          "type": "number",
+          "description": "Yaw in degrees."
+        },
+        "pitch_deg": {
+          "type": "number",
+          "description": "Pitch in degrees."
+        },
+        "distance_heights": {
+          "type": "number",
+          "description": "Distance in body heights."
+        }
+      }
+    },
+    "Source": {
+      "description": "A source of motion in a layer.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Pose-to-pose blocking: whole poses on the beat timeline.",
+          "title": "poses",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "keys"
+          ],
+          "properties": {
+            "kind": {
+              "const": "poses",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Source id."
+            },
+            "span": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Span"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The time span, or none for the whole performance."
+            },
+            "blend_in": {
+              "type": "number",
+              "description": "Seconds of fade in at the start of the span."
+            },
+            "blend_out": {
+              "type": "number",
+              "description": "Seconds of fade out at the end of the span."
+            },
+            "reference": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Id of the reference pose key; none means the first key by time."
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/PoseKey"
+              },
+              "description": "Pose keys."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Explicit curves on individual channels.",
+          "title": "keys",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "tracks"
+          ],
+          "properties": {
+            "kind": {
+              "const": "keys",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Source id."
+            },
+            "span": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Span"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The time span, or none for the whole performance."
+            },
+            "blend_in": {
+              "type": "number",
+              "description": "Seconds of fade in at the start of the span."
+            },
+            "blend_out": {
+              "type": "number",
+              "description": "Seconds of fade out at the end of the span."
+            },
+            "tracks": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/Track"
+              },
+              "description": "Channel id to curve."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A named procedural cycle over a span.",
+          "title": "cycle",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "cycle",
+            "params"
+          ],
+          "properties": {
+            "kind": {
+              "const": "cycle",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Source id."
+            },
+            "span": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Span"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The time span, or none for the whole performance."
+            },
+            "blend_in": {
+              "type": "number",
+              "description": "Seconds of fade in at the start of the span."
+            },
+            "blend_out": {
+              "type": "number",
+              "description": "Seconds of fade out at the end of the span."
+            },
+            "cycle": {
+              "type": "string",
+              "description": "Cycle name."
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/ParamValue"
+              },
+              "description": "Cycle parameters."
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Channel patterns, for cycles that take them."
+            },
+            "suppress": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Span"
+              },
+              "description": "Spans in which the cycle fades out."
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Mixed into the cycle's random stream, at most 2^53."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A reusable expressive gesture.",
+          "title": "gesture",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "at",
+            "gesture",
+            "duration",
+            "params"
+          ],
+          "properties": {
+            "kind": {
+              "const": "gesture",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Source id."
+            },
+            "at": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "When, as a reference into a beat."
+            },
+            "gesture": {
+              "type": "string",
+              "description": "Gesture name."
+            },
+            "duration": {
+              "type": "number",
+              "description": "Seconds."
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TargetRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "What the gesture is directed at."
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Gesture parameters."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Travel, planned by locomotion.",
+          "title": "locomotion",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "mode",
+            "path",
+            "speed",
+            "gait",
+            "pins",
+            "end"
+          ],
+          "properties": {
+            "kind": {
+              "const": "locomotion",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Source id."
+            },
+            "span": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Span"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The span; none derives it from the plan."
+            },
+            "from": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/TimeRef"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The start when `span` is none; exactly one of `span` and `from`."
+            },
+            "blend_in": {
+              "type": "number",
+              "description": "Seconds of fade in at the start of the span."
+            },
+            "blend_out": {
+              "type": "number",
+              "description": "Seconds of fade out at the end of the span."
+            },
+            "mode": {
+              "type": "string",
+              "description": "`auto`, or a mode name from docs/locomotion.md."
+            },
+            "path": {
+              "$ref": "#/$defs/Path",
+              "description": "The path to follow."
+            },
+            "speed": {
+              "$ref": "#/$defs/SpeedProfile",
+              "description": "Speed profile."
+            },
+            "facing": {
+              "$ref": "#/$defs/Facing",
+              "description": "Orientation while travelling; tangent when omitted."
+            },
+            "turn_rate": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Degrees per second, overrides the yaw-rate limit."
+            },
+            "gait": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Gait parameters."
+            },
+            "pins": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/FootfallPin"
+              },
+              "description": "Pinned footfalls."
+            },
+            "end": {
+              "$ref": "#/$defs/EndState",
+              "description": "What happens at the end of the path."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Individual authored steps.",
+          "title": "steps",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "steps"
+          ],
+          "properties": {
+            "kind": {
+              "const": "steps",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Source id."
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Step"
+              },
+              "description": "The steps."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "An authored jump with a ballistic flight.",
+          "title": "leap",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "takeoff",
+            "landing",
+            "apex",
+            "hang",
+            "tuck"
+          ],
+          "properties": {
+            "kind": {
+              "const": "leap",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Source id."
+            },
+            "takeoff": {
+              "$ref": "#/$defs/TimeRef",
+              "description": "The moment the last support leaves the ground."
+            },
+            "landing": {
+              "$ref": "#/$defs/Landing",
+              "description": "Where it lands."
+            },
+            "apex": {
+              "type": "number",
+              "description": "Len above the body's height at take-off, positive."
+            },
+            "hang": {
+              "type": "number",
+              "description": "1 is ballistic; above 1 floats longer."
+            },
+            "push": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Support pattern to seconds before take-off it leaves."
+            },
+            "land": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Support pattern to seconds after landing it touches."
+            },
+            "tuck": {
+              "type": "number",
+              "description": "0 to 1, how far supports fold in flight."
+            },
+            "settle": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Landing compression depth in len."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A legacy animation sampled over a span.",
+          "title": "legacy",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "animation",
+            "params"
+          ],
+          "properties": {
+            "kind": {
+              "const": "legacy",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Source id."
+            },
+            "span": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Span"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The time span, or none for the whole performance."
+            },
+            "blend_in": {
+              "type": "number",
+              "description": "Seconds of fade in at the start of the span."
+            },
+            "blend_out": {
+              "type": "number",
+              "description": "Seconds of fade out at the end of the span."
+            },
+            "animation": {
+              "type": "string",
+              "description": "Legacy animation name."
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "Animation parameters."
+            },
+            "emotion": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/EmotionKey"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Emotion the animation is played with."
+            }
+          }
+        }
+      ]
+    },
+    "Space": {
+      "description": "The frame a value is expressed in.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "World space.",
+          "title": "world",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "world",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The root frame.",
+          "title": "root",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "root",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The body frame.",
+          "title": "body",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "body",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The frame of a landmark.",
+          "title": "landmark",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "landmark",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Landmark id."
+            }
+          }
+        }
+      ]
+    },
+    "Span": {
+      "type": "object",
+      "description": "A stretch of time between two references.",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/TimeRef",
+          "description": "Start."
+        },
+        "to": {
+          "$ref": "#/$defs/TimeRef",
+          "description": "End."
+        }
+      }
+    },
+    "SpeedProfile": {
+      "type": "object",
+      "description": "Metres per second and metres per second squared.",
+      "additionalProperties": false,
+      "required": [
+        "cruise",
+        "accel",
+        "decel",
+        "start"
+      ],
+      "properties": {
+        "cruise": {
+          "type": "number",
+          "description": "Cruise speed."
+        },
+        "accel": {
+          "type": "number",
+          "description": "Acceleration."
+        },
+        "decel": {
+          "type": "number",
+          "description": "Deceleration."
+        },
+        "start": {
+          "type": "number",
+          "description": "Speed at the start."
+        }
+      }
+    },
+    "Step": {
+      "type": "object",
+      "description": "One authored step.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "support",
+        "at",
+        "duration",
+        "to",
+        "lift",
+        "ease"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "support": {
+          "type": "string",
+          "description": "A support effector id."
+        },
+        "at": {
+          "$ref": "#/$defs/TimeRef",
+          "description": "Lift-off."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Seconds of swing, positive."
+        },
+        "to": {
+          "$ref": "#/$defs/StepTarget",
+          "description": "Where the step lands."
+        },
+        "lift": {
+          "type": "number",
+          "description": "Swing height in len; 0 means the default swing height."
+        },
+        "ease": {
+          "$ref": "#/$defs/Ease",
+          "description": "Horizontal progress of the swing."
+        },
+        "hold_until": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Time the foot stays planted until."
+        }
+      }
+    },
+    "StepTarget": {
+      "description": "Where a step lands.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A world point on the scene ground.",
+          "title": "ground",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "x",
+            "z"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ground",
+              "description": "Variant tag."
+            },
+            "x": {
+              "type": "number",
+              "description": "World x."
+            },
+            "z": {
+              "type": "number",
+              "description": "World z."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Displacement of the contact point in len, in the root frame at lift-off.",
+          "title": "relative",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "dx",
+            "dz"
+          ],
+          "properties": {
+            "kind": {
+              "const": "relative",
+              "description": "Variant tag."
+            },
+            "dx": {
+              "type": "number",
+              "description": "Sideways."
+            },
+            "dz": {
+              "type": "number",
+              "description": "Forward."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "The support's rest place under the root at landing.",
+          "title": "rest",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "rest",
+              "description": "Variant tag."
+            }
+          }
+        }
+      ]
+    },
+    "Style": {
+      "type": "object",
+      "description": "Reusable movement characteristics.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "values",
+        "notes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Style key to value; `tempo.<beat id>` keys are valid for any beat."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free text."
+        }
+      }
+    },
+    "Surface": {
+      "type": "object",
+      "description": "A surface in the scene.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "shape",
+        "walkable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "shape": {
+          "$ref": "#/$defs/Shape",
+          "description": "Its shape."
+        },
+        "walkable": {
+          "type": "boolean",
+          "description": "Whether it can be walked on."
+        }
+      }
+    },
+    "Tangent": {
+      "description": "A hermite tangent.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "The Catmull-Rom slope from the neighbouring keys.",
+          "title": "auto",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "auto",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Zero slope.",
+          "title": "flat",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "flat",
+              "description": "Variant tag."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "Channel units per second.",
+          "title": "slope",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "slope",
+              "description": "Variant tag."
+            },
+            "value": {
+              "type": "number",
+              "description": "Slope in channel units per second."
+            }
+          }
+        }
+      ]
+    },
+    "Target": {
+      "type": "object",
+      "description": "A named target.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "radius",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identifier, a slug."
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Position in metres."
+        },
+        "radius": {
+          "type": "number",
+          "description": "Radius in metres."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Free text for the creature mind: object, creature, threat."
+        },
+        "track": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TargetKey"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A moving target."
+        }
+      }
+    },
+    "TargetKey": {
+      "type": "object",
+      "description": "A key of a moving target's track.",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "position"
+      ],
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/TimeRef",
+          "description": "When, as a reference into a beat."
+        },
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Position in metres."
+        }
+      }
+    },
+    "TargetRef": {
+      "description": "What a constraint, goal or path point refers to.",
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "A named scene target (or a template slot).",
+          "title": "scene",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "scene",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Target id."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A world point (or a point in the naming element's space).",
+          "title": "point",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "point"
+          ],
+          "properties": {
+            "kind": {
+              "const": "point",
+              "description": "Variant tag."
+            },
+            "point": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Point in metres."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A landmark of this creature.",
+          "title": "landmark",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "landmark",
+              "description": "Variant tag."
+            },
+            "id": {
+              "type": "string",
+              "description": "Landmark id."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "description": "A landmark plus an offset in reference lengths, in the root frame.",
+          "title": "relative",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "anchor",
+            "offset_len"
+          ],
+          "properties": {
+            "kind": {
+              "const": "relative",
+              "description": "Variant tag."
+            },
+            "anchor": {
+              "type": "string",
+              "description": "Landmark id."
+            },
+            "offset_len": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Offset in reference lengths."
+            }
+          }
+        }
+      ]
+    },
+    "TimeRef": {
+      "type": "object",
+      "description": "A time as a position in a beat: `at` across the beat plus an offset.",
+      "additionalProperties": false,
+      "required": [
+        "beat",
+        "at"
+      ],
+      "properties": {
+        "beat": {
+          "type": "string",
+          "description": "Id of the beat."
+        },
+        "at": {
+          "type": "number",
+          "description": "Position across the beat, 0 to 1."
+        },
+        "offset_s": {
+          "type": "number",
+          "description": "Seconds; with `anchor` end, seconds before the end of the beat."
+        },
+        "anchor": {
+          "$ref": "#/$defs/Anchor",
+          "description": "Whether `offset_s` counts from the start (default) or the end of the beat."
+        }
+      }
+    },
+    "Track": {
+      "type": "object",
+      "description": "A curve of keys over time.",
+      "additionalProperties": false,
+      "required": [
+        "keys"
+      ],
+      "properties": {
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Key"
+          },
+          "description": "Keys in time order."
+        },
+        "extrapolate": {
+          "$ref": "#/$defs/Extrapolate",
+          "description": "Behaviour outside the keyed span; `hold` when omitted."
+        }
+      }
+    },
+    "Verdict": {
+      "description": "The judgement.",
+      "enum": [
+        "works",
+        "weak",
+        "fails"
+      ]
+    }
+  }
+}

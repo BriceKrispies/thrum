@@ -1,0 +1,189 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "retreat_backing",
+  "params": {
+    "retreat_distance": {
+      "default": 1.5,
+      "min": 0.5,
+      "max": 3,
+      "doc": "reference lengths to back away"
+    }
+  },
+  "slots": [
+    {
+      "name": "subject",
+      "doc": "what the intention is about"
+    }
+  ],
+  "performance": {
+    "id": "retreat-backing",
+    "name": "retreat backing",
+    "intent": {
+      "brief": "back away from something while facing it",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "brace",
+          "label": "brace",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.25
+          },
+          "purpose": "brace before moving"
+        },
+        {
+          "id": "back",
+          "label": "back",
+          "duration": {
+            "kind": "derived",
+            "source": "away",
+            "pad": 0.1
+          },
+          "purpose": "back away"
+        },
+        {
+          "id": "halt",
+          "label": "halt",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.3
+          },
+          "purpose": "stop and hold"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "body",
+        "label": "body",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "locomotion",
+            "id": "away",
+            "from": {
+              "beat": "back",
+              "at": 0
+            },
+            "mode": "walk",
+            "path": {
+              "points": [
+                {
+                  "at": {
+                    "kind": "relative",
+                    "anchor": "com",
+                    "offset_len": [
+                      0,
+                      0,
+                      {
+                        "$": "retreat_distance",
+                        "scale": -0.5
+                      }
+                    ]
+                  }
+                },
+                {
+                  "at": {
+                    "kind": "relative",
+                    "anchor": "com",
+                    "offset_len": [
+                      0,
+                      0,
+                      {
+                        "$": "retreat_distance",
+                        "scale": -1
+                      }
+                    ]
+                  }
+                }
+              ],
+              "smooth": 0
+            },
+            "speed": {
+              "cruise": 0,
+              "accel": 0,
+              "decel": 0,
+              "start": 0
+            },
+            "facing": {
+              "kind": "target",
+              "target": {
+                "kind": "scene",
+                "id": "subject"
+              }
+            },
+            "gait": {},
+            "pins": [],
+            "end": {
+              "kind": "stop",
+              "square": true
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "brace_feet",
+        "spec": {
+          "kind": "plant",
+          "effector": "@supports",
+          "at": {
+            "kind": "current"
+          }
+        },
+        "span": {
+          "from": {
+            "beat": "brace",
+            "at": 0
+          },
+          "to": {
+            "beat": "brace",
+            "at": 1
+          }
+        },
+        "blend_in": 0,
+        "blend_out": 0,
+        "weight": 1,
+        "tolerance": 0.004
+      }
+    ],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 15
+  }
+}

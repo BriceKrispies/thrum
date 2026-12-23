@@ -1,0 +1,21 @@
+[
+  { "type": "activity", "params": { "activity": "jumping", "intensity": 1.0, "duration": 60 }, "source": { "origin": "example", "note": "life on steep rocky ground" } },
+  { "type": "environment", "params": { "factor": "heat", "intensity": 0.8, "duration": 60 } },
+  { "type": "environment", "params": { "factor": "altitude", "intensity": 0.9, "duration": 90 } },
+  { "type": "environment", "params": { "factor": "rocky", "intensity": 1.0, "duration": 90 } },
+  { "type": "time_advance", "params": { "ticks": 95 } },
+  { "type": "activity", "params": { "activity": "running", "intensity": 1.0, "duration": 60 } },
+  { "type": "environment", "params": { "factor": "sun", "intensity": 0.9, "duration": 80 } },
+  { "type": "time_advance", "params": { "ticks": 95 } },
+  { "type": "activity", "params": { "activity": "jumping", "intensity": 1.0, "duration": 60 } },
+  { "type": "environment", "params": { "factor": "heat", "intensity": 0.9, "duration": 60 } },
+  { "type": "environment", "params": { "factor": "altitude", "intensity": 1.0, "duration": 90 } },
+  { "type": "environment", "params": { "factor": "rocky", "intensity": 1.0, "duration": 90 } },
+  { "type": "time_advance", "params": { "ticks": 95 } },
+  { "type": "activity", "params": { "activity": "running", "intensity": 1.0, "duration": 60 } },
+  { "type": "time_advance", "params": { "ticks": 95 } },
+  { "type": "activity", "params": { "activity": "jumping", "intensity": 1.0, "duration": 60 } },
+  { "type": "time_advance", "params": { "ticks": 90 } },
+  { "type": "activity", "params": { "activity": "running", "intensity": 1.0, "duration": 60 } },
+  { "type": "time_advance", "params": { "ticks": 90 } }
+]

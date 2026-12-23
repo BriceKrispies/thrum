@@ -1,0 +1,294 @@
+{
+  "schema": "ontogen.artprofile/1",
+  "id": "storybook",
+  "version": 1,
+  "name": "Storybook",
+  "description": "The current look: broad, rounded primary volumes that carry the read; moderate curvature on secondary forms; sharper, concentrated detail only at the face and the extremities. Heads and eyes a little larger than life, more so on the young. Soft junctions, clear masses, restrained surface detail.",
+  "art": "storybook",
+  "shape_families": {
+    "trunk": ["soft", "sturdy"],
+    "neck": ["soft", "lithe"],
+    "head": ["soft"],
+    "face": ["soft", "keen"],
+    "limb": ["sturdy", "keen"],
+    "extremity": ["sturdy"],
+    "appendage": ["lithe", "soft"],
+    "ornament": ["keen"]
+  },
+  "curvature": [
+    {
+      "id": "curvature.primary",
+      "level": "primary",
+      "exponent": [1.9, 2.8],
+      "plane": [0.0, 0.35],
+      "explanation": "Primary volumes are broad and rounded: near-elliptic sections with only soft plane changes, so the big shapes read first."
+    },
+    {
+      "id": "curvature.primary.trunk",
+      "level": "primary",
+      "class": "trunk",
+      "exponent": [1.8, 3.1],
+      "plane": [0.0, 0.6],
+      "explanation": "The trunk may keel under the chest (exponent below 2) and flatten along the back (up to about 3) with a visible plane break, as the archetype form profiles do."
+    },
+    {
+      "id": "curvature.secondary",
+      "level": "secondary",
+      "exponent": [1.9, 3.0],
+      "plane": [0.05, 0.45],
+      "explanation": "Secondary forms (neck transition, muzzle construction, ear roots, girdles) carry moderate curvature: a little firmer than the primaries, never boxy."
+    },
+    {
+      "id": "curvature.tertiary",
+      "level": "tertiary",
+      "exponent": [1.7, 3.4],
+      "plane": [0.15, 0.7],
+      "explanation": "Tertiary detail is where the crisp edges live."
+    },
+    {
+      "id": "curvature.tertiary.face",
+      "level": "tertiary",
+      "class": "face",
+      "exponent": [1.6, 3.6],
+      "plane": [0.25, 0.85],
+      "explanation": "Lids, nostrils and lips take the sharpest turns on the body: the face is the focal region."
+    },
+    {
+      "id": "curvature.tertiary.extremity",
+      "level": "tertiary",
+      "class": "extremity",
+      "exponent": [1.6, 4.0],
+      "plane": [0.3, 0.9],
+      "explanation": "Toes, pads and claws are compact and hard-edged; their sharpness is concentrated, not spread over the limb."
+    }
+  ],
+  "angularity": {
+    "id": "angularity.budget",
+    "threshold": 0.5,
+    "max_share": 0.3,
+    "regions": ["face", "extremity", "ornament"],
+    "explanation": "Hard planes are spent at the face, the feet and on horns; everywhere else stays soft so the few sharp accents read."
+  },
+  "proportion_band": [0.6, 1.6],
+  "exaggeration": [
+    {
+      "id": "exaggerate.eyes",
+      "effects": [
+        { "target": { "select": { "part": "head/eye.*" }, "aspect": { "param": "size" } }, "op": "mul", "amount_per_unit_impression": 0.1 }
+      ],
+      "explanation": "Storybook eyes read a little larger than anatomical eyes at every age."
+    }
+  ],
+  "detail": {
+    "id": "detail.hierarchy",
+    "budgets": {
+      "face": 1.0,
+      "extremity": 0.8,
+      "head": 0.7,
+      "appendage": 0.5,
+      "ornament": 0.5,
+      "limb": 0.35,
+      "neck": 0.25,
+      "trunk": 0.2
+    },
+    "focal": [
+      { "pattern": "head/eye.*", "weight": 1.0 },
+      { "pattern": "head/muzzle", "weight": 0.8 },
+      { "pattern": "head", "weight": 0.7 },
+      { "pattern": "head/ear.*", "weight": 0.6 },
+      { "pattern": "limb.*/paw", "weight": 0.4 },
+      { "pattern": "tail", "weight": 0.3 }
+    ]
+  },
+  "materials": {
+    "id": "materials.storybook",
+    "roughness": {
+      "soft": [0.6, 0.9],
+      "muscle": [0.6, 0.9],
+      "fat": [0.6, 0.9],
+      "pad": [0.45, 0.8],
+      "keratin": [0.3, 0.6],
+      "cartilage": [0.5, 0.85],
+      "membrane": [0.4, 0.8],
+      "eye": [0.0, 0.15]
+    },
+    "gloss": ["eye", "keratin", "pad"]
+  },
+  "markings": {
+    "id": "markings.storybook",
+    "elements": ["dorsal_stripe", "saddle", "mask", "blaze", "socks", "tail_rings", "belly", "points"],
+    "contrast": [0.15, 0.6],
+    "follow_part_boundaries": false
+  },
+  "asymmetry": {
+    "id": "asymmetry.storybook",
+    "max": 0.05,
+    "sources": ["acquired"]
+  },
+  "surface_treatment": "painted_fur",
+  "integration": [
+    {
+      "id": "integration.attached",
+      "relation": "attached_to",
+      "min_sink": 0.15,
+      "min_fillet": 0.02,
+      "explanation": "Attached features sink into what carries them; nothing sits on the surface like a sticker."
+    },
+    {
+      "id": "integration.emerging",
+      "relation": "emerges_from",
+      "min_sink": 0.3,
+      "min_fillet": 0.05,
+      "explanation": "Limbs and the muzzle grow out of their parent mass through a visible, soft junction."
+    },
+    {
+      "id": "integration.continuing",
+      "relation": "continues_from",
+      "min_sink": 0.0,
+      "min_fillet": 0.03,
+      "explanation": "Chain continuations (neck, tail) keep tangent continuity at the join."
+    }
+  ],
+  "silhouette": {
+    "id": "silhouette.storybook",
+    "must_read": ["head/ear.*", "head/muzzle", "tail", "limb.*/paw"],
+    "negative_spaces": [
+      { "id": "silhouette.leg_gap", "a": "limb.fore.*", "b": "limb.hind.*", "min_fraction": 0.06 },
+      { "id": "silhouette.under_belly", "a": "limb.*", "b": "body/trunk", "min_fraction": 0.08 },
+      { "id": "silhouette.tail_arc", "a": "tail", "b": "limb.hind.*", "min_fraction": 0.03 }
+    ],
+    "max_lobes": 9
+  },
+  "impressions": {
+    "juvenile": { "base": 1.0, "terms": { "growth": -1.0 }, "explanation": "Youth is what growth has not yet reached: 1 - growth." },
+    "ancient": { "base": 0.0, "terms": { "elder": 1.0 }, "explanation": "Age reads as the senescence progress." },
+    "curious": { "base": 0.0, "terms": { "personality.curiosity": 1.0 }, "explanation": "The curiosity personality axis." },
+    "bold": { "base": 0.0, "terms": { "personality.boldness": 1.0 }, "explanation": "The boldness personality axis." },
+    "nervous": {
+      "base": 1.0,
+      "terms": { "personality.boldness": -0.6, "personality.calm": -0.4 },
+      "explanation": "Neither bold nor calm."
+    },
+    "playful": {
+      "base": 0.0,
+      "terms": { "personality.energy": 0.5, "personality.sociability": 0.5 },
+      "explanation": "Energetic and sociable."
+    },
+    "gentle": {
+      "base": 0.0,
+      "terms": { "personality.affection": 0.6, "personality.calm": 0.4 },
+      "explanation": "Affectionate and calm."
+    },
+    "heavy": {
+      "base": 0.0,
+      "terms": { "archetype.sturdy": 0.7, "shape.heft": 0.3 },
+      "explanation": "The sturdy character sheet, plus inherited heft."
+    },
+    "athletic": {
+      "base": 0.0,
+      "terms": { "archetype.keen": 0.6, "personality.energy": 0.2, "adapt.cursorial": 0.2 },
+      "explanation": "The keen character sheet, energy and a running adaptation."
+    },
+    "elegant": {
+      "base": 0.0,
+      "terms": { "archetype.lithe": 0.7, "shape.flow": 0.3 },
+      "explanation": "The lithe character sheet, plus inherited flow."
+    }
+  },
+  "intent_rules": [
+    {
+      "impression": "juvenile",
+      "effects": [
+        { "target": { "select": { "part": "head" }, "aspect": { "shape": "mass" } }, "op": "mul", "amount_per_unit_impression": 0.25 },
+        { "target": { "select": { "part": "head/muzzle" }, "aspect": { "param": "length" } }, "op": "mul", "amount_per_unit_impression": -0.25 },
+        { "target": { "select": { "part": "head/eye.*" }, "aspect": { "param": "size" } }, "op": "mul", "amount_per_unit_impression": 0.2 },
+        { "target": { "select": { "class": "limb" }, "aspect": { "param": "length" } }, "op": "mul", "amount_per_unit_impression": -0.1 },
+        { "target": { "select": { "class": "head" }, "aspect": { "shape": "exponent" } }, "op": "set", "amount_per_unit_impression": 2.0 },
+        { "target": { "select": { "class": "trunk" }, "aspect": { "shape": "plane" } }, "op": "mul", "amount_per_unit_impression": -0.4 }
+      ],
+      "explanation": "The young read through proportion: a bigger, rounder head on a short muzzle, larger eyes, shorter legs and softer planes on the body."
+    },
+    {
+      "impression": "heavy",
+      "effects": [
+        { "target": { "select": { "class": "trunk" }, "aspect": { "shape": "mass" } }, "op": "mul", "amount_per_unit_impression": 0.12 },
+        { "target": { "select": { "class": "limb" }, "aspect": { "param": "girth" } }, "op": "mul", "amount_per_unit_impression": 0.15 },
+        { "target": { "select": { "part": "body" }, "aspect": { "param": "stance_width" } }, "op": "mul", "amount_per_unit_impression": 0.1 },
+        { "target": { "select": { "class": "appendage" }, "aspect": { "param": "bounce" } }, "op": "mul", "amount_per_unit_impression": -0.3 }
+      ],
+      "explanation": "Weight reads as a deeper trunk on thicker limbs set wider apart, with appendages that bounce less."
+    },
+    {
+      "impression": "athletic",
+      "effects": [
+        { "target": { "select": { "class": "limb" }, "aspect": { "param": "length" } }, "op": "mul", "amount_per_unit_impression": 0.08 },
+        { "target": { "select": { "class": "limb" }, "aspect": { "param": "girth" } }, "op": "mul", "amount_per_unit_impression": -0.05 },
+        { "target": { "select": { "class": "trunk" }, "aspect": { "shape": "plane" } }, "op": "add", "amount_per_unit_impression": 0.1 },
+        { "target": { "select": { "class": "limb" }, "aspect": { "shape": "taper" } }, "op": "mul", "amount_per_unit_impression": -0.1 }
+      ],
+      "explanation": "Athletic bodies show longer, leaner limbs that taper harder, and clearer planes along the trunk."
+    },
+    {
+      "impression": "curious",
+      "effects": [
+        { "target": { "select": { "part": "head/eye.*" }, "aspect": { "param": "size" } }, "op": "mul", "amount_per_unit_impression": 0.08 },
+        { "target": { "select": { "part": "head/ear.*" }, "aspect": { "param": "lift" } }, "op": "add", "amount_per_unit_impression": 0.2 },
+        { "target": { "select": { "part": "head" }, "aspect": { "param": "tilt" } }, "op": "add", "amount_per_unit_impression": 6.0 }
+      ],
+      "explanation": "Curiosity reads as alertness: slightly larger eyes, ears carried higher and the head tipped toward what it is looking at."
+    },
+    {
+      "impression": "elegant",
+      "effects": [
+        { "target": { "select": { "part": "body/neck" }, "aspect": { "param": "length" } }, "op": "mul", "amount_per_unit_impression": 0.1 },
+        { "target": { "select": { "class": "limb" }, "aspect": { "param": "length" } }, "op": "mul", "amount_per_unit_impression": 0.05 },
+        { "target": { "select": { "part": "tail" }, "aspect": { "param": "lift" } }, "op": "add", "amount_per_unit_impression": 0.1 },
+        { "target": { "select": { "class": "appendage" }, "aspect": { "shape": "taper" } }, "op": "mul", "amount_per_unit_impression": -0.15 }
+      ],
+      "explanation": "Elegance is a long, continuous line: a longer neck and legs, a tail carried up that tapers to a fine tip."
+    },
+    {
+      "impression": "playful",
+      "effects": [
+        { "target": { "select": { "part": "tail" }, "aspect": { "param": "lift" } }, "op": "add", "amount_per_unit_impression": 0.2 },
+        { "target": { "select": { "class": "appendage" }, "aspect": { "param": "bounce" } }, "op": "mul", "amount_per_unit_impression": 0.25 },
+        { "target": { "select": { "part": "head" }, "aspect": { "shape": "mass" } }, "op": "mul", "amount_per_unit_impression": 0.05 }
+      ],
+      "explanation": "Playfulness lives in motion: a raised, bouncier tail and ears, and a slightly larger head."
+    },
+    {
+      "impression": "nervous",
+      "effects": [
+        { "target": { "select": { "part": "head/ear.*" }, "aspect": { "param": "lift" } }, "op": "add", "amount_per_unit_impression": 0.15 },
+        { "target": { "select": { "part": "tail" }, "aspect": { "param": "lift" } }, "op": "add", "amount_per_unit_impression": -0.2 }
+      ],
+      "explanation": "Nervousness reads as ears up and a tail held low."
+    },
+    {
+      "impression": "bold",
+      "effects": [
+        { "target": { "select": { "part": "head" }, "aspect": { "param": "tilt" } }, "op": "add", "amount_per_unit_impression": -4.0 },
+        { "target": { "select": { "part": "tail" }, "aspect": { "param": "lift" } }, "op": "add", "amount_per_unit_impression": 0.15 }
+      ],
+      "explanation": "Boldness reads as a level, forward head and a tail carried high."
+    },
+    {
+      "impression": "gentle",
+      "effects": [
+        { "target": { "select": { "class": "face" }, "aspect": { "shape": "plane" } }, "op": "mul", "amount_per_unit_impression": -0.3 }
+      ],
+      "explanation": "Gentleness softens the face's plane changes."
+    },
+    {
+      "impression": "ancient",
+      "effects": [
+        { "target": { "select": { "class": "trunk" }, "aspect": { "shape": "plane" } }, "op": "add", "amount_per_unit_impression": 0.1 },
+        { "target": { "select": { "part": "head/eye.*" }, "aspect": { "param": "size" } }, "op": "mul", "amount_per_unit_impression": -0.05 }
+      ],
+      "explanation": "Age shows bone: firmer planes along the body and eyes that sit a little smaller in the face."
+    }
+  ],
+  "identity": {
+    "tolerance": 0.08
+  }
+}

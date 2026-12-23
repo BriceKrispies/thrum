@@ -1,0 +1,1542 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/design/1",
+  "title": "ontogen.design/1",
+  "description": "Creature Design IR (docs/design-ir.md). Mirrors CreatureDesign in crates/ontogen-design/src/ir.rs; the Rust types are the source of truth, and CreatureDesign::validate checks the invariants a schema cannot (relation ends exist, module schemas, one structural parent, tree, mirror schemas).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "identity",
+    "intent",
+    "plan",
+    "surface",
+    "behavior",
+    "profile"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ontogen.design/1"
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "intent": {
+      "$ref": "#/$defs/intent"
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parts",
+        "relations"
+      ],
+      "properties": {
+        "parts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/part"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/partId"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        }
+      }
+    },
+    "surface": {
+      "$ref": "#/$defs/surface"
+    },
+    "behavior": {
+      "$ref": "#/$defs/behavior"
+    },
+    "profile": {
+      "$ref": "#/$defs/profileRef"
+    },
+    "sculpt": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sculptEdit"
+      },
+      "description": "Edits of the head's sculpt stack recorded by revisions, in order (docs/head-sculpt.md)."
+    },
+    "junctions": {
+      "type": "object",
+      "description": "Edits of the head form's junctions recorded by revisions (`set_relation` on a junction's relation id, docs/sculptural-anatomy.md section 2.5), by junction id.",
+      "additionalProperties": { "type": "object", "additionalProperties": false, "description": "Fields set on the junction's default record (docs/sculptural-anatomy.md section 2.3); the rest keep their defaults.", "properties": { "width": { "type": "number", "minimum": 0 }, "valley": { "type": "number" }, "strength": { "type": "number", "minimum": 0, "maximum": 1 }, "reach": { "type": "number", "minimum": 0 }, "profile": { "enum": ["quadratic", "cubic", "circular"] }, "continuity": { "enum": ["smooth", "crease", "lip"] }, "continuity_deg": { "type": "number", "minimum": 0, "maximum": 180 } } }
+    }
+  },
+  "$defs": {
+    "partId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.([a-z][a-z0-9_]*|[0-9]+))*(/[a-z][a-z0-9_]*(\\.([a-z][a-z0-9_]*|[0-9]+))*)*$",
+      "description": "Semantic part path (docs/design-ir.md, section 2): lowercase segments joined by /, atoms joined by ., with .left/.right as the last atom of a segment."
+    },
+    "relationId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*(\\.([a-z][a-z0-9_]*|[0-9]+))*(/[a-z][a-z0-9_]*(\\.([a-z][a-z0-9_]*|[0-9]+))*)*->[a-z][a-z0-9_]*(\\.([a-z][a-z0-9_]*|[0-9]+))*(/[a-z][a-z0-9_]*(\\.([a-z][a-z0-9_]*|[0-9]+))*)*$",
+      "description": "<kind>:<a>-><b>."
+    },
+    "revisionId": {
+      "type": "string",
+      "pattern": "^rev-[0-9a-f]{16}$"
+    },
+    "impression": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Open impression id; built-in: curious, nervous, playful, heavy, fragile, athletic, juvenile, ancient, elegant, awkward, gentle, bold."
+    },
+    "moduleId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "band": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[lo, hi]."
+    },
+    "regionClass": {
+      "enum": [
+        "trunk",
+        "neck",
+        "head",
+        "face",
+        "limb",
+        "extremity",
+        "appendage",
+        "ornament"
+      ]
+    },
+    "formLevel": {
+      "enum": [
+        "primary",
+        "secondary",
+        "tertiary"
+      ]
+    },
+    "unit": {
+      "enum": [
+        "ratio",
+        "fraction",
+        "metres",
+        "degrees",
+        "exponent",
+        "count"
+      ]
+    },
+    "shapeAspect": {
+      "enum": [
+        "exponent",
+        "plane",
+        "taper",
+        "mass",
+        "detail"
+      ]
+    },
+    "tissue": {
+      "enum": [
+        "soft",
+        "muscle",
+        "fat",
+        "bone",
+        "keratin",
+        "pad",
+        "cartilage",
+        "membrane",
+        "eye"
+      ]
+    },
+    "source": {
+      "oneOf": [
+        {
+          "enum": [
+            "species",
+            "archetype",
+            "profile",
+            "development",
+            "inherited"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "intent"
+          ],
+          "properties": {
+            "intent": {
+              "$ref": "#/$defs/impression"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "acquired"
+          ],
+          "properties": {
+            "acquired": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "revision"
+          ],
+          "properties": {
+            "revision": {
+              "$ref": "#/$defs/revisionId"
+            }
+          }
+        }
+      ],
+      "description": "Where a value came from."
+    },
+    "binding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "structure",
+            "param"
+          ],
+          "properties": {
+            "kind": {
+              "const": "structure"
+            },
+            "structure": {
+              "type": "string"
+            },
+            "param": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "chain",
+            "region",
+            "control"
+          ],
+          "properties": {
+            "kind": {
+              "const": "form"
+            },
+            "chain": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "control": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "node",
+            "part",
+            "field"
+          ],
+          "properties": {
+            "kind": {
+              "const": "part"
+            },
+            "node": {
+              "type": "string"
+            },
+            "part": {
+              "type": "string"
+            },
+            "field": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "key"
+          ],
+          "properties": {
+            "kind": {
+              "const": "surface"
+            },
+            "key": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "key"
+          ],
+          "properties": {
+            "kind": {
+              "const": "motion"
+            },
+            "key": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "param": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "range",
+        "unit",
+        "source",
+        "binding",
+        "base",
+        "base_source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "range": {
+          "$ref": "#/$defs/band"
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "base": {
+          "type": "number"
+        },
+        "base_source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "shapeTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "band",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "band": {
+          "$ref": "#/$defs/band"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "meshCorrection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region",
+        "offset",
+        "smooth"
+      ],
+      "properties": {
+        "region": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "smooth": {
+          "type": "number"
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "level",
+        "class",
+        "module",
+        "anatomy",
+        "params",
+        "shape",
+        "protected"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/partId"
+        },
+        "level": {
+          "$ref": "#/$defs/formLevel"
+        },
+        "class": {
+          "$ref": "#/$defs/regionClass"
+        },
+        "module": {
+          "$ref": "#/$defs/moduleId"
+        },
+        "anatomy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/param"
+          },
+          "propertyNames": {
+            "minLength": 1
+          }
+        },
+        "shape": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/shapeTarget"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/shapeAspect"
+          }
+        },
+        "protected": {
+          "type": "boolean"
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/meshCorrection"
+          }
+        }
+      }
+    },
+    "relationKind": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "region",
+            "depth"
+          ],
+          "properties": {
+            "type": {
+              "const": "attached_to"
+            },
+            "region": {
+              "type": "string"
+            },
+            "depth": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "region"
+          ],
+          "properties": {
+            "type": {
+              "const": "emerges_from"
+            },
+            "region": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "joint"
+          ],
+          "properties": {
+            "type": {
+              "const": "articulates_with"
+            },
+            "joint": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "continuity"
+          ],
+          "properties": {
+            "type": {
+              "const": "flows_into"
+            },
+            "continuity": {
+              "enum": [
+                "g0",
+                "g1",
+                "g2"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "amount"
+          ],
+          "properties": {
+            "type": {
+              "const": "overlaps"
+            },
+            "amount": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "encloses"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "supports"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "weight"
+          ],
+          "properties": {
+            "type": {
+              "const": "deforms_with"
+            },
+            "weight": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "plane"
+          ],
+          "properties": {
+            "type": {
+              "const": "mirrors"
+            },
+            "plane": {
+              "enum": [
+                "sagittal"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "ratio"
+          ],
+          "properties": {
+            "type": {
+              "const": "tapers_toward"
+            },
+            "ratio": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "axis"
+          ],
+          "properties": {
+            "type": {
+              "const": "aligns_with"
+            },
+            "axis": {
+              "enum": [
+                "long",
+                "up",
+                "side"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "continues_from"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "quantity",
+            "ratio",
+            "band"
+          ],
+          "properties": {
+            "type": {
+              "const": "proportional_to"
+            },
+            "quantity": {
+              "type": "string"
+            },
+            "ratio": {
+              "type": "number"
+            },
+            "band": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "a",
+        "b"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/relationId"
+        },
+        "kind": {
+          "$ref": "#/$defs/relationKind"
+        },
+        "a": {
+          "$ref": "#/$defs/partId"
+        },
+        "b": {
+          "$ref": "#/$defs/partId"
+        }
+      }
+    },
+    "signatureValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "tolerance"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "acquiredTrait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event",
+        "kind",
+        "target",
+        "value",
+        "tick"
+      ],
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "species",
+        "species_revision",
+        "archetype",
+        "lineage",
+        "creature_id",
+        "seed",
+        "tick",
+        "stage",
+        "growth",
+        "inherited",
+        "acquired",
+        "signature"
+      ],
+      "properties": {
+        "species": {
+          "type": "string"
+        },
+        "species_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "archetype": {
+          "type": "string"
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "creature_id": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stage": {
+          "type": "string"
+        },
+        "growth": {
+          "type": "number"
+        },
+        "inherited": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "acquired": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/acquiredTrait"
+          }
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Keys: archetype, palette, markings, protected, param:<part>#<param>.",
+          "required": [
+            "archetype",
+            "palette",
+            "markings",
+            "protected",
+            "values",
+            "tolerance"
+          ],
+          "properties": {
+            "archetype": {
+              "type": "string"
+            },
+            "palette": {
+              "type": "string"
+            },
+            "markings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "protected": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/partId"
+              }
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/signatureValue"
+              }
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "impressions",
+        "shape_language",
+        "focal",
+        "silhouette",
+        "detail"
+      ],
+      "properties": {
+        "impressions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/impression"
+          }
+        },
+        "shape_language": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "roundness",
+            "angularity",
+            "taper",
+            "heft",
+            "flow",
+            "gesture",
+            "proportions"
+          ],
+          "properties": {
+            "roundness": {
+              "type": "number"
+            },
+            "angularity": {
+              "type": "number"
+            },
+            "taper": {
+              "type": "number"
+            },
+            "heft": {
+              "type": "number"
+            },
+            "flow": {
+              "type": "number"
+            },
+            "gesture": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "proportions": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "focal": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "part",
+              "weight"
+            ],
+            "properties": {
+              "part": {
+                "$ref": "#/$defs/partId"
+              },
+              "weight": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "silhouette": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "must_read",
+            "negative_spaces",
+            "max_lobes"
+          ],
+          "properties": {
+            "must_read": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/partId"
+              }
+            },
+            "negative_spaces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "a",
+                  "b",
+                  "min_fraction"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/partId"
+                    }
+                  },
+                  "b": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/partId"
+                    }
+                  },
+                  "min_fraction": {
+                    "type": "number"
+                  }
+                }
+              }
+            },
+            "max_lobes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          }
+        },
+        "detail": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/regionClass"
+          }
+        }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "palette",
+        "regions",
+        "markings",
+        "values",
+        "aging"
+      ],
+      "properties": {
+        "palette": {
+          "type": "string"
+        },
+        "regions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tissue",
+              "zone",
+              "roughness"
+            ],
+            "properties": {
+              "tissue": {
+                "$ref": "#/$defs/tissue"
+              },
+              "zone": {
+                "type": "string"
+              },
+              "roughness": {
+                "type": "number"
+              }
+            }
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/partId"
+          }
+        },
+        "markings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "anchor",
+              "strength",
+              "color"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "anchor": {
+                "$ref": "#/$defs/partId"
+              },
+              "strength": {
+                "type": "number"
+              },
+              "color": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "values": {
+          "type": "object"
+        },
+        "aging": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "key",
+              "value"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string"
+              },
+              "value": {}
+            }
+          }
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "joints",
+        "soft_tissue",
+        "facial",
+        "springs"
+      ],
+      "properties": {
+        "joints": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "min_deg",
+              "max_deg"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "ball",
+                  "hinge",
+                  "fixed"
+                ]
+              },
+              "min_deg": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "max_deg": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/partId"
+          }
+        },
+        "soft_tissue": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/partId"
+          }
+        },
+        "facial": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "springs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stiffness",
+              "damping"
+            ],
+            "properties": {
+              "stiffness": {
+                "type": "number"
+              },
+              "damping": {
+                "type": "number"
+              }
+            }
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/partId"
+          }
+        }
+      }
+    },
+    "profileRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "hash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "hash": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "sculptOp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "level",
+        "op",
+        "region"
+      ],
+      "description": "One named operator of a head sculpt stack (ontogen.sculpt/1, docs/head-sculpt.md). Lengths in head widths.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "op": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "amount"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "inflate"
+                },
+                "amount": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "amount"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "flatten"
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "normal": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "depth",
+                "sharpness"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "crease"
+                },
+                "depth": {
+                  "type": "number"
+                },
+                "sharpness": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "depth"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "groove"
+                },
+                "depth": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "amount"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "pinch"
+                },
+                "amount": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "amount"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "roll"
+                },
+                "amount": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "offset"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "move"
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              }
+            }
+          ]
+        },
+        "region": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "landmarks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "falloff": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "radius"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "geodesic",
+                "smooth",
+                "none"
+              ]
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "side": {
+          "enum": [
+            "both",
+            "left",
+            "right"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "sculptStack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "archetype",
+        "ops"
+      ],
+      "properties": {
+        "schema": {
+          "const": "ontogen.sculpt/1"
+        },
+        "archetype": {
+          "type": "string"
+        },
+        "ops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sculptOp"
+          }
+        }
+      }
+    },
+    "sculptEdit": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "op"
+          ],
+          "properties": {
+            "action": {
+              "const": "add"
+            },
+            "op": {
+              "$ref": "#/$defs/sculptOp"
+            },
+            "after": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "name",
+            "param",
+            "value"
+          ],
+          "properties": {
+            "action": {
+              "const": "set"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "param": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "name",
+            "enabled"
+          ],
+          "properties": {
+            "action": {
+              "const": "enable"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "name"
+          ],
+          "properties": {
+            "action": {
+              "const": "remove"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

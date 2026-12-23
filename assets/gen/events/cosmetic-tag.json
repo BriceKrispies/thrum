@@ -1,0 +1,4 @@
+[
+  { "type": "cosmetic", "params": { "target": "ear.left", "cosmetic": "tag", "color": "#ffd020", "at": { "t": 0.5, "angle": 0.25, "depth": 1 }, "size": 0.012 } },
+  { "type": "cosmetic", "params": { "target": "torso", "cosmetic": "marking", "color": "#3060d0", "at": { "t": 0.4, "angle": 0.85, "depth": 1 }, "size": 0.05 } }
+]

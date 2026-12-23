@@ -1,0 +1,703 @@
+{
+ "schema": "ontogen.reference/1",
+ "image": "dog-target.png",
+ "size": [
+  1254,
+  1254
+ ],
+ "notes": [
+  "Pixels are image coordinates: x to the right, y downwards, pixel (i, j) covers [i, i+1) x [j, j+1); positions are pixel centres of the feature, placed by hand and checked by drawing them back on the image (`ontogen reference show`).",
+  "Names are the anatomy-graph landmark names (docs/face-vocabulary.md section 9). `left` and `right` are the creature's own sides: left is +X in model space. In this image the creature is seen from its left, so the near eye, near ear and near cheek are `left`.",
+  "`visible` is false for a point hidden behind other form; its pixel is then only an estimate and its weight is 0. `weight` (default 1) is the weight in a camera fit. Weights below 1 mark points whose placement is uncertain (the far eye is strongly foreshortened; brows, stop, cheek and jaw points are read from soft form).",
+  "The ear folds (ear.left.fold, ear.right.fold) are not identifiable in the image and are left out.",
+  "Landmarks with `group` `body` are body anchors: they are used by `reference fit --head_pose true` (and `--landmarks all`) to fix the camera independently of the head. They are placed less precisely than the face points (weights 0.2 to 0.3)."
+ ],
+ "silhouette": {
+  "rule": "border_flood_chroma",
+  "max_background_r_minus_b": 30,
+  "description": "A pixel is a background candidate when red minus blue is at most 30 (the grey-violet backdrop, its vignette and the cast shadow are all neutral to cool, r - b between -20 and +2; every coat colour, the dark nose and the nails have r - b above 45). The background is the set of candidates 4-connected to the image border; the figure is everything else, so dark pupils and gaps enclosed by the figure stay in it. Edge pixels are decided by the same test, no smoothing. Backdrop colour for reference: about #7e7e8d."
+ },
+ "head_region": {
+  "description": "Polygon (pixels) around the head and both ears, cut under the jaw and through the ruff. The reference head mask is the figure mask inside it; the model's head mask is every vertex part below `head` on the mesh part table.",
+  "polygon": [
+   [
+    60,
+    280
+   ],
+   [
+    60,
+    120
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    700,
+    120
+   ],
+   [
+    860,
+    300
+   ],
+   [
+    850,
+    440
+   ],
+   [
+    780,
+    500
+   ],
+   [
+    680,
+    530
+   ],
+   [
+    640,
+    530
+   ],
+   [
+    600,
+    515
+   ],
+   [
+    570,
+    500
+   ],
+   [
+    420,
+    520
+   ],
+   [
+    290,
+    500
+   ],
+   [
+    250,
+    480
+   ],
+   [
+    60,
+    480
+   ]
+  ]
+ },
+ "head_contour": {
+  "description": "The face's own outline in the image, in segments. `silhouette` segments follow the figure's outer outline (the boundary pixels of the figure mask) from the outline pixel nearest `from` to the one nearest `to`, the way round through `via`. `traced` segments are hand-placed polylines for the stretches where the face is in front of the far ear, so the silhouette is the ear's edge, not the face's: each follows the edge of the orange face fur against the ear (placement is good to about 4 px). Break points were read from the image at 3x with a 40 px grid and checked by drawing the segments back (`ontogen reference compare` writes `contours.png`). The near ear covers the near cheek and the ruff covers the throat, so no segment follows those.",
+  "segments": [
+   {
+    "name": "crown",
+    "kind": "silhouette",
+    "from": [
+     368,
+     198
+    ],
+    "to": [
+     568,
+     202
+    ],
+    "via": [
+     483,
+     163
+    ],
+    "note": "the top of the head between the far ear's root and the near ear's front edge"
+   },
+   {
+    "name": "forehead-left",
+    "kind": "traced",
+    "polyline": [
+     [
+      368,
+      198
+     ],
+     [
+      357,
+      212
+     ],
+     [
+      343,
+      223
+     ],
+     [
+      330,
+      233
+     ],
+     [
+      315,
+      245
+     ],
+     [
+      303,
+      257
+     ],
+     [
+      295,
+      272
+     ],
+     [
+      287,
+      283
+     ],
+     [
+      283,
+      288
+     ]
+    ],
+    "note": "the far forehead against the far ear, down to the far eye's outer top"
+   },
+   {
+    "name": "cheek-left",
+    "kind": "traced",
+    "polyline": [
+     [
+      283,
+      288
+     ],
+     [
+      282,
+      307
+     ],
+     [
+      280,
+      327
+     ],
+     [
+      278,
+      347
+     ],
+     [
+      275,
+      362
+     ]
+    ],
+    "note": "the far side of the face beside the far eye"
+   },
+   {
+    "name": "muzzle-nose",
+    "kind": "traced",
+    "polyline": [
+     [
+      275,
+      362
+     ],
+     [
+      272,
+      370
+     ],
+     [
+      268,
+      378
+     ],
+     [
+      266,
+      388
+     ],
+     [
+      256,
+      394
+     ],
+     [
+      250,
+      404
+     ],
+     [
+      247,
+      416
+     ],
+     [
+      244,
+      424
+     ]
+    ],
+    "note": "the far side of the muzzle: the nose's far edge and the muzzle fur above the lip; the far ear's lining and the whisker wisps outside it are not followed"
+   },
+   {
+    "name": "chin",
+    "kind": "traced",
+    "polyline": [
+     [
+      244,
+      424
+     ],
+     [
+      245,
+      434
+     ],
+     [
+      252,
+      446
+     ],
+     [
+      265,
+      459
+     ],
+     [
+      280,
+      471
+     ],
+     [
+      295,
+      484
+     ],
+     [
+      310,
+      494
+     ]
+    ],
+    "note": "the lip and chin fur to where the ruff starts"
+   }
+  ]
+ },
+ "landmarks": [
+  {
+   "name": "eye.left.centre",
+   "pixel": [
+    480,
+    364
+   ],
+   "visible": true,
+   "weight": 1.0,
+   "note": "near eye, iris centre"
+  },
+  {
+   "name": "eye.left.canthus.inner",
+   "pixel": [
+    442,
+    383
+   ],
+   "visible": true,
+   "weight": 0.7
+  },
+  {
+   "name": "eye.left.canthus.outer",
+   "pixel": [
+    547,
+    377
+   ],
+   "visible": true,
+   "weight": 0.7
+  },
+  {
+   "name": "eye.left.lid.upper.peak",
+   "pixel": [
+    490,
+    317
+   ],
+   "visible": true,
+   "weight": 0.7
+  },
+  {
+   "name": "eye.left.lid.lower.low",
+   "pixel": [
+    500,
+    405
+   ],
+   "visible": true,
+   "weight": 0.7
+  },
+  {
+   "name": "eye.right.centre",
+   "pixel": [
+    305,
+    322
+   ],
+   "visible": true,
+   "weight": 1.0,
+   "note": "far eye, iris centre"
+  },
+  {
+   "name": "eye.right.canthus.inner",
+   "pixel": [
+    328,
+    320
+   ],
+   "visible": true,
+   "weight": 0.5,
+   "note": "far eye is strongly foreshortened"
+  },
+  {
+   "name": "eye.right.canthus.outer",
+   "pixel": [
+    283,
+    335
+   ],
+   "visible": true,
+   "weight": 0.5
+  },
+  {
+   "name": "eye.right.lid.upper.peak",
+   "pixel": [
+    312,
+    283
+   ],
+   "visible": true,
+   "weight": 0.5
+  },
+  {
+   "name": "eye.right.lid.lower.low",
+   "pixel": [
+    298,
+    360
+   ],
+   "visible": true,
+   "weight": 0.5
+  },
+  {
+   "name": "nose.tip",
+   "pixel": [
+    272,
+    391
+   ],
+   "visible": true,
+   "weight": 1.0,
+   "note": "front-most point of the pad"
+  },
+  {
+   "name": "nose.top",
+   "pixel": [
+    322,
+    369
+   ],
+   "visible": true,
+   "weight": 0.7
+  },
+  {
+   "name": "nose.bottom",
+   "pixel": [
+    302,
+    424
+   ],
+   "visible": true,
+   "weight": 0.7
+  },
+  {
+   "name": "nostril.left",
+   "pixel": [
+    315,
+    404
+   ],
+   "visible": true,
+   "weight": 0.7
+  },
+  {
+   "name": "nostril.right",
+   "pixel": [
+    278,
+    397
+   ],
+   "visible": true,
+   "weight": 0.7
+  },
+  {
+   "name": "philtrum.base",
+   "pixel": [
+    290,
+    437
+   ],
+   "visible": true,
+   "weight": 0.5
+  },
+  {
+   "name": "lip.front",
+   "pixel": [
+    290,
+    437
+   ],
+   "visible": true,
+   "weight": 0.5
+  },
+  {
+   "name": "mouth.corner.left",
+   "pixel": [
+    413,
+    446
+   ],
+   "visible": true,
+   "weight": 1.0,
+   "note": "near end of the smile line"
+  },
+  {
+   "name": "mouth.corner.right",
+   "pixel": [
+    250,
+    447
+   ],
+   "visible": false,
+   "weight": 0.0,
+   "note": "far corner hidden behind the muzzle; position approximate"
+  },
+  {
+   "name": "chin",
+   "pixel": [
+    285,
+    480
+   ],
+   "visible": true,
+   "weight": 0.5
+  },
+  {
+   "name": "stop",
+   "pixel": [
+    372,
+    352
+   ],
+   "visible": true,
+   "weight": 0.4,
+   "note": "estimated: bridge between the inner canthi"
+  },
+  {
+   "name": "brow.left.peak",
+   "pixel": [
+    487,
+    303
+   ],
+   "visible": true,
+   "weight": 0.4
+  },
+  {
+   "name": "brow.left.inner",
+   "pixel": [
+    448,
+    335
+   ],
+   "visible": true,
+   "weight": 0.3
+  },
+  {
+   "name": "brow.left.outer",
+   "pixel": [
+    535,
+    322
+   ],
+   "visible": true,
+   "weight": 0.3
+  },
+  {
+   "name": "brow.right.peak",
+   "pixel": [
+    315,
+    268
+   ],
+   "visible": true,
+   "weight": 0.3
+  },
+  {
+   "name": "brow.right.inner",
+   "pixel": [
+    335,
+    298
+   ],
+   "visible": true,
+   "weight": 0.2
+  },
+  {
+   "name": "brow.right.outer",
+   "pixel": [
+    280,
+    300
+   ],
+   "visible": true,
+   "weight": 0.2
+  },
+  {
+   "name": "cheek.left.peak",
+   "pixel": [
+    525,
+    440
+   ],
+   "visible": true,
+   "weight": 0.4
+  },
+  {
+   "name": "cheek.right.peak",
+   "pixel": [
+    240,
+    430
+   ],
+   "visible": false,
+   "weight": 0.0,
+   "note": "hidden behind the muzzle; position approximate"
+  },
+  {
+   "name": "ear.left.root.front",
+   "pixel": [
+    540,
+    285
+   ],
+   "visible": true,
+   "weight": 0.5
+  },
+  {
+   "name": "ear.left.root.back",
+   "pixel": [
+    620,
+    185
+   ],
+   "visible": true,
+   "weight": 0.4
+  },
+  {
+   "name": "ear.left.tip",
+   "pixel": [
+    655,
+    515
+   ],
+   "visible": true,
+   "weight": 0.5,
+   "note": "lowest point of the near ear"
+  },
+  {
+   "name": "ear.right.root.front",
+   "pixel": [
+    252,
+    375
+   ],
+   "visible": false,
+   "weight": 0.0,
+   "note": "mostly hidden behind the head"
+  },
+  {
+   "name": "ear.right.root.back",
+   "pixel": [
+    345,
+    195
+   ],
+   "visible": true,
+   "weight": 0.4
+  },
+  {
+   "name": "ear.right.tip",
+   "pixel": [
+    190,
+    462
+   ],
+   "visible": true,
+   "weight": 0.5,
+   "note": "lowest point of the far ear"
+  },
+  {
+   "name": "crown",
+   "pixel": [
+    450,
+    170
+   ],
+   "visible": true,
+   "weight": 0.5
+  },
+  {
+   "name": "occiput",
+   "pixel": [
+    575,
+    260
+   ],
+   "visible": false,
+   "weight": 0.0,
+   "note": "hidden behind the near ear; position approximate"
+  },
+  {
+   "name": "jaw.angle.left",
+   "pixel": [
+    555,
+    492
+   ],
+   "visible": true,
+   "weight": 0.3
+  },
+  {
+   "name": "jaw.angle.right",
+   "pixel": [
+    260,
+    495
+   ],
+   "visible": false,
+   "weight": 0.0,
+   "note": "hidden; position approximate"
+  },
+  {
+   "name": "foot.leg.front.left",
+   "pixel": [
+    595,
+    1020
+   ],
+   "visible": true,
+   "weight": 0.3,
+   "group": "body",
+   "note": "ground under the near fore paw"
+  },
+  {
+   "name": "foot.leg.front.right",
+   "pixel": [
+    385,
+    985
+   ],
+   "visible": true,
+   "weight": 0.3,
+   "group": "body",
+   "note": "ground under the far fore paw"
+  },
+  {
+   "name": "foot.leg.hind.left",
+   "pixel": [
+    960,
+    985
+   ],
+   "visible": true,
+   "weight": 0.3,
+   "group": "body",
+   "note": "ground under the near hind paw"
+  },
+  {
+   "name": "foot.leg.hind.right",
+   "pixel": [
+    745,
+    965
+   ],
+   "visible": true,
+   "weight": 0.3,
+   "group": "body",
+   "note": "ground under the far hind paw"
+  },
+  {
+   "name": "tail_root",
+   "pixel": [
+    905,
+    545
+   ],
+   "visible": true,
+   "weight": 0.3,
+   "group": "body"
+  },
+  {
+   "name": "tail_tip",
+   "pixel": [
+    1075,
+    470
+   ],
+   "visible": true,
+   "weight": 0.2,
+   "group": "body",
+   "note": "the tuft's centre; the model's tail ends at its last bone"
+  },
+  {
+   "name": "withers",
+   "pixel": [
+    650,
+    552
+   ],
+   "visible": true,
+   "weight": 0.3,
+   "group": "body",
+   "note": "behind the near ear; estimated"
+  },
+  {
+   "name": "croup",
+   "pixel": [
+    850,
+    543
+   ],
+   "visible": true,
+   "weight": 0.3,
+   "group": "body"
+  }
+ ]
+}

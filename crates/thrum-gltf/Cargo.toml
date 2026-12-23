@@ -1,0 +1,19 @@
+[package]
+name = "thrum-gltf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+thrum-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+bytemuck.workspace = true
+gltf = { version = "1.4", default-features = false, features = ["import", "names", "extras", "utils"] }
+gltf-json = { version = "1.4", features = ["names", "extras"] }
+image.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

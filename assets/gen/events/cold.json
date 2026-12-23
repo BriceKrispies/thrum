@@ -1,0 +1,6 @@
+[
+  { "type": "environment", "params": { "factor": "cold", "intensity": 0.9, "duration": 80 }, "source": { "origin": "example", "note": "a hard winter" } },
+  { "type": "time_advance", "params": { "ticks": 100 } },
+  { "type": "environment", "params": { "factor": "cold", "intensity": 1.0, "duration": 80 } },
+  { "type": "time_advance", "params": { "ticks": 100 } }
+]

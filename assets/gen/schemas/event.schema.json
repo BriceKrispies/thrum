@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/event/1",
+  "title": "ontogen.event/1",
+  "description": "Developmental event envelope. Mirrors EventEnvelope, EventKind (twelve event types), EventSource, AnchorCoord and InjuryKind in crates/ontogen-core/src/event.rs; the Rust types are the source of truth. Ordering key is (tick, seq, id).",
+  "type": "object",
+  "required": ["schema", "id", "tick", "type", "params"],
+  "properties": {
+    "schema": {
+      "const": "ontogen.event/1",
+      "description": "Must equal ontogen.event/1."
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique within the creature's log."
+    },
+    "creature_id": {
+      "type": "string",
+      "description": "Creature the event belongs to. An empty string means the creature it is applied to."
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Logical tick at which the event starts."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "Tie-breaker for events on the same tick. Defaults to 0."
+    },
+    "source": {
+      "$ref": "#/$defs/event_source"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "time_advance",
+        "growth",
+        "nutrition",
+        "environment",
+        "activity",
+        "injury",
+        "recovery",
+        "conditioning",
+        "cosmetic",
+        "rare_activation",
+        "social",
+        "learning"
+      ]
+    },
+    "params": {
+      "type": "object",
+      "description": "Parameters of the event type; see the matching branch of oneOf."
+    }
+  },
+  "oneOf": [
+    {
+      "description": "Let ticks of time pass (growth, decay, adaptation all integrate).",
+      "properties": {
+        "type": { "const": "time_advance" },
+        "params": {
+          "type": "object",
+          "required": ["ticks"],
+          "properties": {
+            "ticks": { "type": "integer", "minimum": 0 }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "A maturation push or setback: amount is added to maturation progress (bounded).",
+      "properties": {
+        "type": { "const": "growth" },
+        "params": {
+          "type": "object",
+          "required": ["amount"],
+          "properties": {
+            "amount": { "$ref": "#/$defs/fx" }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "Feeding. quality in 0..2 (1 is neutral); held for duration ticks.",
+      "properties": {
+        "type": { "const": "nutrition" },
+        "params": {
+          "type": "object",
+          "required": ["quality", "duration"],
+          "properties": {
+            "quality": { "$ref": "#/$defs/fx" },
+            "duration": { "$ref": "#/$defs/u32" }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "Exposure to an environmental factor (cold, heat, altitude, sun, ...).",
+      "properties": {
+        "type": { "const": "environment" },
+        "params": {
+          "type": "object",
+          "required": ["factor", "intensity", "duration"],
+          "properties": {
+            "factor": { "type": "string" },
+            "intensity": { "$ref": "#/$defs/fx" },
+            "duration": { "$ref": "#/$defs/u32" }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "Physical activity (swimming, jumping, running, climbing, digging, ...).",
+      "properties": {
+        "type": { "const": "activity" },
+        "params": {
+          "type": "object",
+          "required": ["activity", "intensity", "duration"],
+          "properties": {
+            "activity": { "type": "string" },
+            "intensity": { "$ref": "#/$defs/fx" },
+            "duration": { "$ref": "#/$defs/u32" }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "Physical damage to an anatomical node.",
+      "properties": {
+        "type": { "const": "injury" },
+        "params": {
+          "type": "object",
+          "required": ["target", "injury", "severity"],
+          "properties": {
+            "target": {
+              "type": "string",
+              "description": "Node id, e.g. horn.left, torso, leg.front.right."
+            },
+            "injury": { "$ref": "#/$defs/injury_kind" },
+            "severity": { "$ref": "#/$defs/fx", "description": "0..1." },
+            "at": {
+              "$ref": "#/$defs/anchor_coord",
+              "description": "Stable local coordinates on the target; defaults to mid-structure."
+            }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "Healing of the injury created by event injury_id by amount (0..1).",
+      "properties": {
+        "type": { "const": "recovery" },
+        "params": {
+          "type": "object",
+          "required": ["injury_id", "amount"],
+          "properties": {
+            "injury_id": { "type": "string" },
+            "amount": { "$ref": "#/$defs/fx", "description": "0..1." }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "Behavioural conditioning toward a behavior (bold, alert, calm, playful, ...).",
+      "properties": {
+        "type": { "const": "conditioning" },
+        "params": {
+          "type": "object",
+          "required": ["behavior", "strength"],
+          "properties": {
+            "behavior": { "type": "string" },
+            "strength": { "$ref": "#/$defs/fx" }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "A cosmetic mark or attachment anchored to a node.",
+      "properties": {
+        "type": { "const": "cosmetic" },
+        "params": {
+          "type": "object",
+          "required": ["target", "cosmetic", "color", "size"],
+          "properties": {
+            "target": { "type": "string" },
+            "cosmetic": {
+              "type": "string",
+              "description": "marking, dye, tag or band."
+            },
+            "color": { "$ref": "#/$defs/hex_color" },
+            "at": { "$ref": "#/$defs/anchor_coord" },
+            "size": { "$ref": "#/$defs/fx", "description": "Radius in metres." }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "Attempt to activate a dormant rare feature.",
+      "properties": {
+        "type": { "const": "rare_activation" },
+        "params": {
+          "type": "object",
+          "required": ["feature"],
+          "properties": {
+            "feature": { "type": "string" }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "An experience with others (handled, play, isolation, conflict, bonding). Moves state.social[kind] in -1..1 with stage sensitivity; no anatomy effect.",
+      "properties": {
+        "type": { "const": "social" },
+        "params": {
+          "type": "object",
+          "required": ["kind", "valence", "intensity"],
+          "properties": {
+            "kind": { "type": "string", "minLength": 1 },
+            "valence": { "$ref": "#/$defs/fx", "description": "-1..1, bad to good." },
+            "intensity": { "$ref": "#/$defs/fx", "description": "0..1." }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    },
+    {
+      "description": "Practice of a skill (fetch, climb, swim, ...). Raises state.skills[skill] in 0..1 with stage sensitivity.",
+      "properties": {
+        "type": { "const": "learning" },
+        "params": {
+          "type": "object",
+          "required": ["skill", "amount"],
+          "properties": {
+            "skill": { "type": "string", "minLength": 1 },
+            "amount": { "$ref": "#/$defs/fx", "description": "0..1." }
+          }
+        }
+      },
+      "required": ["type", "params"]
+    }
+  ],
+  "$defs": {
+    "u32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "fx": {
+      "type": "number",
+      "minimum": -32767,
+      "maximum": 32767,
+      "description": "Fixed-point value, written as a JSON number."
+    },
+    "hex_color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "event_source": {
+      "type": "object",
+      "description": "Who produced the event.",
+      "properties": {
+        "origin": { "type": "string", "description": "cli, service, studio, game:<name>, ..." },
+        "note": { "type": "string" }
+      }
+    },
+    "injury_kind": {
+      "type": "string",
+      "enum": ["scar", "truncate", "loss", "fracture"],
+      "description": "scar: surface wound that leaves a scar. truncate: breaks the distal part off a rigid structure. loss: removes the structure entirely. fracture: deep damage that weakens a limb."
+    },
+    "anchor_coord": {
+      "type": "object",
+      "description": "Position on an anatomical node that survives remeshing. t runs 0..1 from the node's root to its tip; angle is 0..1 turns around the chain axis starting at the node's up direction; depth is 0 on the axis and 1 on the surface.",
+      "required": ["t", "angle"],
+      "properties": {
+        "t": { "$ref": "#/$defs/fx" },
+        "angle": { "$ref": "#/$defs/fx" },
+        "depth": { "$ref": "#/$defs/fx", "description": "Defaults to 1." }
+      }
+    }
+  }
+}

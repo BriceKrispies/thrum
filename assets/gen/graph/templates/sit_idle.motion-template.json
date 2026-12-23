@@ -1,0 +1,122 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "sit_idle",
+  "params": {},
+  "slots": [],
+  "performance": {
+    "id": "sit-idle",
+    "name": "sit idle",
+    "intent": {
+      "brief": "sitting at ease; the posture is the realised sit",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "loop",
+          "label": "loop",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 4.0
+          },
+          "purpose": "seated at ease"
+        }
+      ],
+      "looping": true
+    },
+    "layers": [
+      {
+        "id": "carriage",
+        "label": "carriage",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "keys",
+            "id": "carriage",
+            "tracks": {
+              "head:pitch": {
+                "keys": [
+                  {
+                    "at": {
+                      "beat": "loop",
+                      "at": 0.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "loop",
+                      "at": 0.5
+                    },
+                    "value": -1.5,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  },
+                  {
+                    "at": {
+                      "beat": "loop",
+                      "at": 1.0
+                    },
+                    "value": 0.0,
+                    "interp": {
+                      "kind": "ease",
+                      "ease": {
+                        "kind": "smooth"
+                      }
+                    }
+                  }
+                ],
+                "extrapolate": "hold"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "constraints": [],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 7
+  }
+}

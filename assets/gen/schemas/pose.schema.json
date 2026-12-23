@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ontogen.dev/schemas/pose/1",
+  "title": "ontogen.pose/1",
+  "description": "A pose library (docs/motion-ir.md section 1): named poses in channel units for `apply_pose`. Mirrors PoseLibrary in crates/ontogen-motion/src/poselib.rs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "poses"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ontogen.pose/1",
+      "description": "Always `ontogen.pose/1`."
+    },
+    "id": {
+      "type": "string",
+      "description": "Library id, a slug."
+    },
+    "poses": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/NamedPose"
+      },
+      "description": "Pose name to pose."
+    }
+  },
+  "$defs": {
+    "NamedPose": {
+      "type": "object",
+      "description": "A named pose.",
+      "additionalProperties": false,
+      "required": [
+        "values",
+        "doc"
+      ],
+      "properties": {
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Channel id to value."
+        },
+        "doc": {
+          "type": "string",
+          "description": "What the pose is."
+        }
+      }
+    }
+  }
+}

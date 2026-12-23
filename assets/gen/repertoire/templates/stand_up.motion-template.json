@@ -1,0 +1,223 @@
+{
+  "schema": "ontogen.motion-template/1",
+  "id": "stand_up",
+  "params": {
+    "fold_drop": {
+      "default": -0.5,
+      "min": -3,
+      "max": 0,
+      "doc": "body drop that keeps every leg above its fold limit, reference lengths (supplied by the performer)"
+    }
+  },
+  "slots": [],
+  "performance": {
+    "id": "stand-up",
+    "name": "stand up",
+    "intent": {
+      "brief": "push up onto the haunches, rise onto the supports and shake off",
+      "qualities": {},
+      "must_read": []
+    },
+    "timing": {
+      "beats": [
+        {
+          "id": "push_up",
+          "label": "push up",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.45
+          },
+          "purpose": "chest up, onto the haunches"
+        },
+        {
+          "id": "rise",
+          "label": "rise",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.5
+          },
+          "purpose": "rise onto the supports"
+        },
+        {
+          "id": "shake",
+          "label": "shake",
+          "duration": {
+            "kind": "fixed",
+            "seconds": 0.8
+          },
+          "purpose": "shake off"
+        }
+      ],
+      "looping": false
+    },
+    "layers": [
+      {
+        "id": "body",
+        "label": "body",
+        "mode": "base",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "poses",
+            "id": "rising",
+            "span": null,
+            "keys": [
+              {
+                "id": "low",
+                "at": {
+                  "beat": "push_up",
+                  "at": 0
+                },
+                "role": "key",
+                "pose": {
+                  "attitude:crouch": 0,
+                  "attitude:lean": -0.2,
+                  "attitude:posture": -0.6,
+                  "attitude:tuck": 0.6,
+                  "body:move.y": {
+                    "$": "fold_drop"
+                  },
+                  "body:pitch": 0
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "lying"
+              },
+              {
+                "id": "sit",
+                "at": {
+                  "beat": "push_up",
+                  "at": 1
+                },
+                "role": "key",
+                "pose": {
+                  "attitude:crouch": 0,
+                  "attitude:lean": -1,
+                  "attitude:posture": -0.2,
+                  "attitude:tuck": 0.3,
+                  "body:move.y": {
+                    "$": "fold_drop",
+                    "scale": 0.45
+                  },
+                  "body:pitch": -6
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "on the haunches"
+              },
+              {
+                "id": "high",
+                "at": {
+                  "beat": "rise",
+                  "at": 1
+                },
+                "role": "key",
+                "pose": {
+                  "attitude:crouch": 0,
+                  "attitude:lean": 0,
+                  "attitude:posture": 0,
+                  "attitude:tuck": 0,
+                  "body:move.y": 0,
+                  "body:pitch": 0
+                },
+                "interp": {
+                  "kind": "ease",
+                  "ease": {
+                    "kind": "smooth"
+                  }
+                },
+                "note": "standing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shaking",
+        "label": "shaking",
+        "mode": "add",
+        "level": "primary",
+        "mask": [],
+        "sources": [
+          {
+            "kind": "gesture",
+            "id": "shaking_off",
+            "at": {
+              "beat": "shake",
+              "at": 0
+            },
+            "gesture": "shake_off",
+            "duration": 0.45,
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "stand_feet",
+        "spec": {
+          "kind": "plant",
+          "effector": "@supports",
+          "at": {
+            "kind": "current"
+          }
+        },
+        "span": {
+          "from": {
+            "beat": "push_up",
+            "at": 0
+          },
+          "to": {
+            "beat": "shake",
+            "at": 1
+          }
+        },
+        "blend_in": 0,
+        "blend_out": 0,
+        "weight": 1,
+        "tolerance": 0.004
+      }
+    ],
+    "dynamics": [],
+    "style": {
+      "id": "baseline",
+      "values": {},
+      "notes": ""
+    },
+    "policies": {
+      "limits": [],
+      "exceptions": []
+    },
+    "scene": {
+      "id": "authoring",
+      "ground": {
+        "kind": "flat",
+        "height": 0
+      },
+      "surfaces": [],
+      "targets": []
+    },
+    "start": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "heading_deg": 0
+    },
+    "binding": {
+      "requires": []
+    },
+    "seed": 17
+  }
+}

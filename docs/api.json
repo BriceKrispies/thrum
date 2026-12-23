@@ -1,0 +1,4130 @@
+{
+  "conventions": {
+    "colors": "sRGB triples in 0..1 in definitions",
+    "forward": "+Z (a creature at yaw 0 faces +Z)",
+    "left": "+X",
+    "ticks_per_second": 60,
+    "units": "metres, seconds, radians (degrees only where a name ends in _deg)",
+    "up": "+Y"
+  },
+  "count": 120,
+  "protocol": "JSON-RPC 2.0",
+  "result": "On success the JSON-RPC `result` is the tool's structured result. On failure the `error` object carries `code` (-32601 unknown tool, -32602 invalid parameters, -32000 tool failure), `message`, and often `data.errors`.",
+  "tools": [
+    {
+      "family": "inspect",
+      "id": "scene.describe",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Summary of the whole session: tick, environment, objects, creatures, camera, lighting."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.list",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "List loaded creatures."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.inspect",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Anatomical structure of a creature: placed parts, mesh statistics, bounds, constraint issues."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.params",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prefix": {
+            "description": "Only parameters whose path starts with this prefix, e.g. `ear.` or `personality.`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "ParamsQuery",
+        "type": "object"
+      },
+      "summary": "Every addressable parameter with value, bounds, default and description: morphology (or, for a generated creature, `gen.genome.*` shape traits and `gen.material.*` material parameters), personality, motor, perception."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.skeleton",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Skeletal hierarchy: bones with parents, roles, lengths and joint limits; chains; eyes; attachments; proxies."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.materials",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Surface materials, paint layers, eye and nose colours, decals."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.constraints",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Active anatomical constraints: current issues, and the bounds each part kind enforces."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.state",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Live internal state: personality, mind state with percepts and appraisals, graph values, current intent, body feedback, motor diagnostics."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.history",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last": {
+            "description": "Return this many of the most recent per-tick samples (default 0: summary only).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "HistoryQuery",
+        "type": "object"
+      },
+      "summary": "Behaviour history since the creature was added: intent timeline, time per intent, distances, fear."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.definition",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "The complete live creature definition."
+    },
+    {
+      "family": "modify",
+      "id": "creature.create",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "def": {
+            "description": "Or an inline creature definition object."
+          },
+          "path": {
+            "description": "Path to a creature definition JSON file (relative to the repository root).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pos": {
+            "description": "World position [x, y, z]; y is snapped to the ground.",
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "watch": {
+            "description": "Watch the file and hot-reload it when it changes (default true for `path`).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "yaw": {
+            "description": "Heading in radians; 0 faces +Z.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "title": "Create",
+        "type": "object"
+      },
+      "summary": "Create a creature from a definition file or inline definition (or apply it as a new revision if the id already exists)."
+    },
+    {
+      "family": "modify",
+      "id": "creature.remove",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Remove a creature from the world."
+    },
+    {
+      "family": "modify",
+      "id": "creature.set_param",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "Parameter path: `<part>.<param>`, `personality.<trait>`, `motor.<param>` or `perception.<param>`.",
+            "type": "string"
+          },
+          "value": {
+            "format": "float",
+            "type": "number"
+          }
+        },
+        "required": [
+          "path",
+          "value"
+        ],
+        "title": "SetParam",
+        "type": "object"
+      },
+      "summary": "Set one bounded parameter (morphology, personality, motor, perception, or a generated creature's `gen.genome.*` / `gen.material.*`). Rebuilds only what depends on it."
+    },
+    {
+      "family": "modify",
+      "id": "creature.set_params",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "values": {
+            "additionalProperties": {
+              "format": "float",
+              "type": "number"
+            },
+            "description": "Several parameters applied atomically as one revision.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "title": "SetParams",
+        "type": "object"
+      },
+      "summary": "Set several parameters atomically as one revision; all are validated before any becomes live."
+    },
+    {
+      "family": "modify",
+      "id": "creature.modify_part",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "For remove: the part id. Parts attached to it are removed too.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "op": {
+            "description": "`add`, `update` or `remove`.",
+            "type": "string"
+          },
+          "part": {
+            "description": "For add / update: a part definition `{id, kind, parent, mirror, params, material}`."
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "title": "ModifyPart",
+        "type": "object"
+      },
+      "summary": "Add, update or remove an anatomical part (structure edit)."
+    },
+    {
+      "family": "modify",
+      "id": "creature.set_definition",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "def": {
+            "description": "A complete creature definition, or use `section` + `value` to replace one section."
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "section": {
+            "description": "One of `morphology`, `materials`, `personality`, `perception`, `behavior`, `motor`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": true
+        },
+        "title": "SetDefinition",
+        "type": "object"
+      },
+      "summary": "Replace the whole definition or one section (morphology, materials, personality, perception, behavior, motor). Validated before it becomes live."
+    },
+    {
+      "family": "modify",
+      "id": "creature.set_material",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "color": {
+            "description": "sRGB colour [r, g, b] in 0..1.",
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "eye": {
+            "additionalProperties": {
+              "items": {
+                "format": "float",
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "description": "Eye colours, any of `sclera`, `iris`, `pupil` as sRGB triples.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "layer": {
+            "description": "A paint layer object to add or replace by id."
+          },
+          "nose_color": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "remove_layer": {
+            "description": "Id of a paint layer to remove.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "roughness": {
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "surface": {
+            "description": "Surface material to change (default `body`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "SetMaterial",
+        "type": "object"
+      },
+      "summary": "Change colours, roughness, eye colours or paint layers. Repaints without rebuilding geometry or rig."
+    },
+    {
+      "family": "modify",
+      "id": "creature.rebuild",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Force a full rebuild of geometry, rig, weights and paint from the live definition (also clears any imported override)."
+    },
+    {
+      "family": "modify",
+      "id": "creature.regenerate_rig",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Regenerate skeleton, skin weights and the motor rig from the current anatomy and report rig integrity."
+    },
+    {
+      "family": "modify",
+      "id": "creature.save",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "Destination file. Defaults to the file the creature was loaded from.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "SavePath",
+        "type": "object"
+      },
+      "summary": "Write the live definition to a JSON file."
+    },
+    {
+      "family": "modify",
+      "id": "revision.list",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Revision history of a creature (oldest first) with the head marked."
+    },
+    {
+      "family": "modify",
+      "id": "revision.undo",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Step back to the previous revision."
+    },
+    {
+      "family": "modify",
+      "id": "revision.redo",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Step forward again after an undo."
+    },
+    {
+      "family": "modify",
+      "id": "revision.checkout",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "description": "Revision id (or a unique prefix of at least 6 characters) or sequence number.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "title": "Checkout",
+        "type": "object"
+      },
+      "summary": "Make any revision in the history live."
+    },
+    {
+      "family": "modify",
+      "id": "revision.rejected",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Failed edit candidates kept for inspection, with their validation errors."
+    },
+    {
+      "family": "modify",
+      "id": "revision.diff",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "a": {
+            "description": "Revision id / sequence number; defaults to the parent of `b`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "b": {
+            "description": "Revision id / sequence number; defaults to the head.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "RevisionDiff",
+        "type": "object"
+      },
+      "summary": "Field-level differences between two revisions of a creature definition."
+    },
+    {
+      "family": "simulation",
+      "id": "creature.direct",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "drive": {
+            "description": "A resolved drive object instead of text: `{id, goal, speed, manner?, until?, priority?}`.\nSee docs/directives.md for the forms."
+          },
+          "replace": {
+            "description": "Replace the creature's current drives (default true). False adds this drive beside them.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "text": {
+            "description": "A plain-language directive, for example `pick up speed until you're in a full sprint`,\n`sneak up on the ball`, `wander and sniff around`, `come here`, `calm down`,\n`play with the ball`, `run away from the box for 5 seconds`, `jump`. A text that only\nasks for an action (`jump`) keeps the drives in force. Translated by the\ndeterministic lexicon, or by the external translator named in THRUM_DIRECTIVE_CMD.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "Direct",
+        "type": "object"
+      },
+      "summary": "Give a creature a goal in plain words (or a resolved drive): it pursues the drive while still reacting to the world. One-shot actions (`jump`) ride on top of the drives in force. Returns the resolved drive, the actions, and what was understood and ignored. Applied at the next tick."
+    },
+    {
+      "family": "inspect",
+      "id": "creature.drives",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Drives in force for a creature: the drive, when it started, how long it has run, progress against its time limit or speed ramp, the lead drive, and whether a reflex has paused them."
+    },
+    {
+      "family": "simulation",
+      "id": "creature.clear_drives",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "Clear every drive of a creature at the next tick; the creature returns to its own mind. Steering still overrides (release it with `steer` and no `to`)."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.status",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Tick, simulated time, whether the simulation is running or recording, and the state hash."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.start",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Let the host application advance the simulation in real time."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.stop",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Pause the simulation (state is kept)."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.step",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "seconds": {
+            "description": "Or a duration in simulated seconds.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ticks": {
+            "description": "Number of fixed ticks to advance (60 per second). Default 1.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Step",
+        "type": "object"
+      },
+      "summary": "Advance a fixed number of ticks (or seconds) immediately, regardless of the running flag."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.inject",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "at_tick": {
+            "description": "Absolute tick to deliver it at (default: the next tick).",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "delay": {
+            "description": "Or a delay in simulated seconds from now.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "stimulus": {
+            "description": "A stimulus object tagged by `type`: `object_appear {object:{id, kind: ball|box|food|critter, pos:[x,y,z], radius, color?, solid?}}`,\n`object_move {id, to:[x,y,z], speed}`, `object_remove {id}`, `sound {pos, loudness, label}`,\n`touch {creature, part, intensity, gentle}`, `startle {pos, intensity}`, `set_env {key: light|noise, value}`,\n`steer {creature, to?:[x,y,z], speed}` (move there at that fraction of top speed, overriding the mind; no `to` releases).\n`act {creature, action: leap}` (a one-shot action on top of the drives in force)."
+          }
+        },
+        "required": [
+          "stimulus"
+        ],
+        "title": "Inject",
+        "type": "object"
+      },
+      "summary": "Inject a stimulus: a new object, object motion, a sound, a touch, a startling event, an environment change or a steering command."
+    },
+    {
+      "family": "simulation",
+      "id": "env.get",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Current environment conditions and lighting."
+    },
+    {
+      "family": "simulation",
+      "id": "env.set",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "light": {
+            "description": "Ambient light 0..1 (low light shortens sight).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lighting": {
+            "description": "Lighting preset name (studio, sunny, overcast, dusk, neutral) or a full lighting object."
+          },
+          "noise": {
+            "description": "Background noise 0..1 (masks quiet sounds).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "terrain": {
+            "description": "Terrain: `{\"type\":\"flat\"}` or `{\"type\":\"hills\",\"amplitude\":0.05,\"scale\":0.9,\"seed\":7}`."
+          }
+        },
+        "title": "EnvSet",
+        "type": "object"
+      },
+      "summary": "Change environment conditions (light, noise, terrain) and the lighting preset."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.record_start",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Start recording: captures the full starting state, then every stimulus and definition edit, with state-hash checkpoints."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.record_stop",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "name": {
+            "description": "Name to keep the recording under (default `last`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "Also write it to this file.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "RecordStop",
+        "type": "object"
+      },
+      "summary": "Stop recording and keep the recording under a name (and optionally a file)."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.replay",
+      "params": {
+        "$defs": {
+          "OverrideIn": {
+            "properties": {
+              "creature": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "value": {
+                "format": "float",
+                "type": "number"
+              }
+            },
+            "required": [
+              "creature",
+              "path",
+              "value"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "adopt": {
+            "description": "Replace the live world with the replayed one when done (default false: the replay runs in isolation).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "label": {
+            "description": "Store the resulting behaviour under this label for `sim.compare_runs`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Name of a stored recording (default `last`), or use `path`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "overrides": {
+            "description": "Parameter overrides applied before replaying: `[{creature, path, value}]`. With\noverrides the replay is a controlled experiment, not a reproduction.",
+            "items": {
+              "$ref": "#/$defs/OverrideIn"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "Replay",
+        "type": "object"
+      },
+      "summary": "Deterministically re-run a recording headlessly. Without overrides the state hashes must match; with overrides it becomes a same-stimulus experiment."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.store_run",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "label": {
+            "description": "Label to store the live world's behaviour history under.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "title": "StoreRun",
+        "type": "object"
+      },
+      "summary": "Store the live world's behaviour history under a label for later comparison."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.compare_runs",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "creature": {
+            "description": "Creature id (default: every creature present in both runs).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "title": "CompareRuns",
+        "type": "object"
+      },
+      "summary": "Compare the behavioural outcomes of two stored runs (for example before and after a personality change)."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.trace",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "include_steps": {
+            "description": "Include per-step motor events (off by default; they are numerous).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "kinds": {
+            "description": "Only kinds starting with one of these prefixes, e.g. `intent.`.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "Maximum number of events, most recent kept (default 200).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "since_tick": {
+            "description": "Only events at or after this tick.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "stages": {
+            "description": "Pipeline stages to include: stimulus, perception, state, intent, motor, movement, feedback, system.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "TraceQuery",
+        "type": "object"
+      },
+      "summary": "The causal event trace: stimulus -> perception -> state -> intent -> motor -> movement -> feedback, filterable."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.snapshot_save",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "PathParam",
+        "type": "object"
+      },
+      "summary": "Write the complete simulation state to a file (used for build-and-relaunch state restoration)."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.snapshot_load",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "PathParam",
+        "type": "object"
+      },
+      "summary": "Restore simulation state from a snapshot file. Reports anything that could not be migrated."
+    },
+    {
+      "family": "simulation",
+      "id": "sim.reset",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "keep_creatures": {
+            "description": "Keep the loaded creatures (reset to their starting pose and a fresh mind) instead of removing them. Default true.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "title": "Reset",
+        "type": "object"
+      },
+      "summary": "Reset the world to tick 0 with no objects; creatures are re-created from their live definitions unless told otherwise."
+    },
+    {
+      "family": "render",
+      "id": "render.video",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "camera": {
+            "description": "A named camera, `current`, or a camera object. With `follow`, a camera object's target is an offset from the creature."
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "crf": {
+            "description": "Encoder quality, x264 CRF: lower is better (default 18).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ffmpeg": {
+            "description": "Path of the ffmpeg executable (default: `ffmpeg` on PATH, or the THRUM_FFMPEG environment variable).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "follow": {
+            "description": "Keep the camera on the creature as it moves (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "follow_rate": {
+            "description": "How quickly the camera catches up with the creature, in 1/s (default 3; 0 locks it rigidly).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fps": {
+            "description": "Frames per second: 60, 30, 20, 15, 12 or 10 (default 30). Playback is real time.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "overlays": true,
+          "path": {
+            "description": "Output file, normally ending in `.mp4` (relative paths go under the session output directory).",
+            "type": "string"
+          },
+          "seconds": {
+            "description": "Simulated seconds to capture (the simulation is advanced).",
+            "format": "float",
+            "type": "number"
+          },
+          "width": {
+            "description": "Frame size in pixels (default 960 x 720). Odd sizes are rounded down to even.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "seconds"
+        ],
+        "title": "Video",
+        "type": "object"
+      },
+      "summary": "Advance the simulation while encoding the frames to an H.264 MP4 through ffmpeg."
+    },
+    {
+      "family": "render",
+      "id": "render.frame",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "camera": {
+            "description": "A named camera (front, side, rear, three_quarter, top) framed on the creature,\n`current` for the session camera, or a full camera object."
+          },
+          "creature": {
+            "description": "Frame on / restrict to this creature.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "height": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "isolate": {
+            "description": "Render only that creature, hiding others and props.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "mode": {
+            "description": "lit, albedo, normals, parts, weights, silhouette, clay, fur_height or fur_map.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ortho": {
+            "description": "Use an orthographic projection for named cameras.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "overlays": {
+            "description": "Diagnostic overlays to draw; `true` enables all of them."
+          },
+          "path": {
+            "description": "Output PNG path (relative paths go under the session output directory). Default `frame.png`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "width": {
+            "description": "Image size in pixels (default 900 x 900).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Frame",
+        "type": "object"
+      },
+      "summary": "Render one frame to a PNG: any camera, render mode and diagnostic overlays."
+    },
+    {
+      "family": "render",
+      "id": "render.closeup",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "along": {
+            "description": "Where along the part, from its root (0) to its tip (1). Default 0.5.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "description": "Output directory (default `closeup`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "distances": {
+            "description": "Camera distances from the skin in metres. Several give a zoom strip and a contact sheet.\nDefault `[0.3, 0.1, 0.04, 0.015]`. A distance shorter than the fur there puts the camera\ninside the coat.",
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "facing": {
+            "description": "Which way the chosen skin point faces: `left`, `right`, `up`, `down`, `front` or `back`\nin the creature's own frame, or a world direction `[x, y, z]`. Default `left`."
+          },
+          "fov_deg": {
+            "description": "Vertical field of view in degrees (default 40).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mode": {
+            "description": "lit, albedo, normals, parts, weights, silhouette, clay, fur_height or fur_map.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "part": {
+            "description": "Mesh part to look at: a substring of a part name (`creature.inspect` lists the parts).\nDefault: the part with the most vertices.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "description": "Image size in pixels (default 640).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tilt_deg": {
+            "description": "Tilt of the view away from the skin normal, in degrees: 0 looks straight down into the\ncoat, 75 to 85 grazes along it and shows the shell layering. Default 0.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "title": "Closeup",
+        "type": "object"
+      },
+      "summary": "Zoom onto a creature's skin: a camera outside the coat over a named part, at one or more distances and a tilt from the normal, for inspecting fur and surface detail."
+    },
+    {
+      "family": "render",
+      "id": "render.views",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "contact_sheet": {
+            "description": "Also write a labelled contact sheet `contact.png` (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "description": "Output directory (default `views`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isolate": {
+            "description": "Render the creature alone on its current pose (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ortho": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "size": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "Which named views (default: all five).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "Views",
+        "type": "object"
+      },
+      "summary": "Multiview capture (front, side, rear, three-quarter, top) of a creature, plus a labelled contact sheet."
+    },
+    {
+      "family": "render",
+      "id": "render.turntable",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "frames": {
+            "description": "Number of frames around the full circle (default 12).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pitch": {
+            "description": "Camera elevation in radians (default 0.25).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "size": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Turntable",
+        "type": "object"
+      },
+      "summary": "Render a turntable: evenly spaced frames orbiting a creature."
+    },
+    {
+      "family": "render",
+      "id": "render.sequence",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "camera": true,
+          "contact_frames": {
+            "description": "Write a contact sheet of up to this many evenly spaced frames (default 12; 0 for none).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "every": {
+            "description": "Capture every Nth tick (default 6, i.e. 10 frames per second).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "follow": {
+            "description": "Keep the camera centred on the creature as it moves (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "overlays": true,
+          "save_frames": {
+            "description": "Save every frame PNG (default true). When false only the contact sheet is written.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "seconds": {
+            "description": "Simulated seconds to capture (the simulation is advanced).",
+            "format": "float",
+            "type": "number"
+          },
+          "size": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "seconds"
+        ],
+        "title": "Sequence",
+        "type": "object"
+      },
+      "summary": "Advance the simulation while capturing frames: an animation frame sequence and a contact sheet of the motion."
+    },
+    {
+      "family": "render",
+      "id": "render.contact_sheet",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "cols": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "images": {
+            "description": "PNG files to tile, in order.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "labels": {
+            "description": "Labels (default: file stems).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "images",
+          "path"
+        ],
+        "title": "ContactSheet",
+        "type": "object"
+      },
+      "summary": "Tile existing PNG files into one labelled contact sheet."
+    },
+    {
+      "family": "render",
+      "id": "camera.get",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "The session camera and the names of the standard views."
+    },
+    {
+      "family": "render",
+      "id": "camera.set",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "distance": {
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fov_y": {
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ortho_half_height": {
+            "description": "Orthographic half height in metres; 0 switches back to perspective.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pitch": {
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "target": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "view": {
+            "description": "A named view framed on the creature, or omit to adjust fields.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "yaw": {
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "title": "CameraSet",
+        "type": "object"
+      },
+      "summary": "Set the session camera: a named view framed on a creature, or individual orbit fields."
+    },
+    {
+      "family": "render",
+      "id": "overlays.set",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "overlays": {
+            "description": "`true` / `false` for all overlays, or an object naming individual ones."
+          }
+        },
+        "required": [
+          "overlays"
+        ],
+        "title": "OverlaySet",
+        "type": "object"
+      },
+      "summary": "Choose the diagnostic overlays shown by the studio and used by default in renders."
+    },
+    {
+      "family": "render",
+      "id": "render.set_mode",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "mode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "ModeSet",
+        "type": "object"
+      },
+      "summary": "Set the default render mode (lit, albedo, normals, parts, weights, silhouette, clay, fur_height, fur_map)."
+    },
+    {
+      "family": "render",
+      "id": "render.inspect",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "description": "Output directory for `page_NN.png` and `inspect.json`. Default `inspect`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "every": {
+            "description": "Ticks between rows. Default 2.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rows": {
+            "description": "Rows per page. Default 8.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "seconds": {
+            "description": "Simulated seconds to capture from now (the simulation is advanced). Default 1.5.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tile": {
+            "description": "Width of each view tile in pixels. Default 360.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Inspect",
+        "type": "object"
+      },
+      "summary": "Close inspection of a motion for a reader who must judge it from images: every few ticks a row of side, side-bones, front and top views from orthographic cameras locked to the body's heading (so a turn or a sag cannot leave the frame), with feet and contact forces marked and, beside each row, what the controller asked for against what the body did (heading, pitch, speed, height), spine bend, torso clearance, each foot's place against its hip and head turn rate. Reports findings measured against stated limits and writes the per-tick values as JSON."
+    },
+    {
+      "family": "motor",
+      "id": "motor.capabilities",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data_path": {
+            "description": "The full per-tick record (JSON). Default `capabilities.json`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "The chart (PNG). Default `capabilities.png`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "width": {
+            "description": "Image width in pixels. Default 1800.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Capabilities",
+        "type": "object"
+      },
+      "summary": "Physical capabilities: check the body's physical model (frames, units, mass, inertia, collider, leg strength), then run headless scenarios on the dynamic trunk with the motor's controller (stand, three-foot balance, an infeasible diagonal stance, crouch, upward extension, a hind-only push, a drop landing). Writes a chart and the per-tick record (forces, limits in use, binding constraints, deficits, body contact, violations) and reports each scenario's measured outcome."
+    },
+    {
+      "family": "render",
+      "id": "render.gait_diagram",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seconds": {
+            "description": "Simulated seconds to capture (the simulation is advanced). Default 4.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "width": {
+            "description": "Image width in pixels. Default 1800.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "GaitDiagram",
+        "type": "object"
+      },
+      "summary": "Footfall diagram: capture a window of motion and plot when each foot is planted, with body height (against standing), speed and gait over time; reports the lowest body height and counts of one- or two-tick stances and swings."
+    },
+    {
+      "family": "render",
+      "id": "render.onion",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "at": {
+            "description": "Where the fully drawn pose sits in the window, 0 (start) .. 1 (end). Default 0.5.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "camera": {
+            "description": "A named view (side, front, rear, three_quarter, top) framing the whole window, or a\ncamera object. Default side."
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ghosts": {
+            "description": "Ghosts on each side of the current pose. Default 4.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seconds": {
+            "description": "Simulated seconds to capture from now (the simulation is advanced). Default 1.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "show": {
+            "description": "`mesh` (the body), `rig` (bones only) or `both`. Default mesh.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "spacing_ticks": {
+            "description": "Ticks between ghosts. Default 6 (a tenth of a second).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "width": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Onion",
+        "type": "object"
+      },
+      "summary": "Onion skin: capture a window of motion and render one pose fully with past poses as cool ghosts and future poses as warm ones; body, rig (bones only) or both."
+    },
+    {
+      "family": "render",
+      "id": "render.onion_video",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "camera": {
+            "description": "A named view or a camera object. The camera follows the creature unless `follow` is false."
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ffmpeg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "follow": {
+            "description": "Keep the camera on the creature (default true); false frames the whole window statically.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "fps": {
+            "description": "Frames per second: 60, 30, 20, 15, 12 or 10 (default 30). Playback is real time.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "frames_dir": {
+            "description": "Also write every frame as PNG into this directory, to scrub through.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ghosts": {
+            "description": "Ghosts on each side. Default 3.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "height": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "Output MP4 (relative paths go under the session output directory).",
+            "type": "string"
+          },
+          "seconds": {
+            "description": "Simulated seconds of motion to show (the simulation is advanced, plus the look-ahead\nthe future ghosts need).",
+            "format": "float",
+            "type": "number"
+          },
+          "show": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "spacing_ticks": {
+            "description": "Ticks between ghosts. Default 5.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "width": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "seconds",
+          "path"
+        ],
+        "title": "OnionVideo",
+        "type": "object"
+      },
+      "summary": "Onion-skin clip: an MP4 (and optionally a PNG sequence to scrub) in which every frame shows the creature with its past and future ghosts."
+    },
+    {
+      "family": "render",
+      "id": "render.filmstrip",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "camera": true,
+          "cols": {
+            "description": "Tiles per row. Default: all in one row up to 12.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "events": {
+            "description": "Keyframes at motor events instead: prefixes such as `plant`, `step`, `backflip`, or\n`gait` for each gait change.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "every_ticks": {
+            "description": "Keyframes every N ticks (default 6), unless `events` is given.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ghosts": {
+            "description": "Ghosts each side of every tile (tiles layout only). Default 0.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "layout": {
+            "description": "`tiles` (one labelled tile per keyframe, the camera on the creature) or `chrono` (one\nimage from a fixed camera with every keyframe in it, the latest fully drawn).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_frames": {
+            "description": "At most this many keyframes (evenly thinned). Default 24.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seconds": {
+            "description": "Simulated seconds to capture (the simulation is advanced). Default 2.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "show": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "description": "Tile size in pixels (tiles) or image width (chrono). Default 320 / 1800.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "spacing_ticks": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Filmstrip",
+        "type": "object"
+      },
+      "summary": "Filmstrip of keyframes, every N ticks or at motor events (plant, step, gait changes, backflip): labelled tiles, optionally onion-skinned, or one chronophotograph from a fixed camera."
+    },
+    {
+      "family": "render",
+      "id": "render.review_sheet",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "cols": {
+            "description": "Tiles per row. Default 4.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data_path": {
+            "description": "Also write every captured tick as JSON here (events, centre of mass, contacts, and the\ndynamic trunk's forces, impulses, velocities, energy and balance).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "intent": {
+            "description": "What the motion is meant to be, in plain words. It is printed at the top, so a reviewer\n(a person or a model) can judge the motion against it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seconds": {
+            "description": "Simulated seconds to capture from now (the simulation is advanced). Default 2.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tiles": {
+            "description": "Keyframe tiles. Default 12.",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "width": {
+            "description": "Image width in pixels. Default 2000.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "ReviewSheet",
+        "type": "object"
+      },
+      "summary": "Motion review sheet: one image to hand a reviewer (a person or a model) to find what is wrong with a motion. The stated intent and measured facts (airborne spans with a ballistic check, hanging and sliding feet), keyframe tiles at motor events from a side camera at one fixed scale with every foot marked planted, hanging or in swing, a chronophotograph with the centre-of-mass path and footprints, and footfall, height and speed rows on the same clock with each tile marked."
+    },
+    {
+      "family": "reference",
+      "id": "reference.project",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          },
+          "targets": {
+            "description": "Names of 3D features to project: attachment names (nose_tip, crown, head_center, body_center, tail_tip) or bone names. Default: every attachment.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "view": {
+            "description": "View id within the set.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set",
+          "view"
+        ],
+        "title": "Project",
+        "type": "object"
+      },
+      "summary": "Project named 3D features (attachments or bones) of the rest-pose creature into a reference view, in pixels: the basis for 2D-3D landmark correspondences."
+    },
+    {
+      "family": "reference",
+      "id": "reference.load",
+      "params": {
+        "$defs": {
+          "LoadView": {
+            "properties": {
+              "camera": {
+                "description": "A named view (`front`, `side`, `rear`, `three_quarter`, `top`) framed orthographically on the\ncreature's rest bounds, or a full camera object. Default: the view id when it is a named view,\nelse `side`. Registered more precisely by `reference.register_camera`."
+              },
+              "id": {
+                "description": "View id, unique within the set (for example `side`).",
+                "type": "string"
+              },
+              "image": {
+                "description": "Reference image path (PNG or JPEG); relative paths resolve against the session root.",
+                "type": "string"
+              },
+              "mask": {
+                "description": "How the foreground is found: an object such as `{\"type\":\"alpha\",\"threshold\":8}`,\n`{\"type\":\"background\",\"color\":[255,255,255],\"tolerance\":12}`, `{\"type\":\"contour\",\"annotation\":\"id\"}`\nor `{\"type\":\"file\",\"path\":\"mask.png\"}`. Default alpha with threshold 8."
+              },
+              "opacity": {
+                "description": "Overlay opacity in [0, 1] (default 0.5).",
+                "format": "float",
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "image"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature whose rest bounds frame named cameras (default: the only loaded creature, if any).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Id for a new set (inline form).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "An existing reference set JSON file. Give this, or `id` with `views`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "save_path": {
+            "description": "Where to write the new set file (default `references/<id>.reference.json` under the output directory).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "views": {
+            "description": "The views of a new set (inline form).",
+            "items": {
+              "$ref": "#/$defs/LoadView"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "title": "Load",
+        "type": "object"
+      },
+      "summary": "Load a reference set file, or create one from images with named or full cameras, and watch it for edits."
+    },
+    {
+      "family": "reference",
+      "id": "reference.list",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "List loaded reference sets with their views and annotation counts."
+    },
+    {
+      "family": "reference",
+      "id": "reference.get",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set"
+        ],
+        "title": "SetRef",
+        "type": "object"
+      },
+      "summary": "The full JSON of a loaded reference set."
+    },
+    {
+      "family": "reference",
+      "id": "reference.annotate",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "annotation": {
+            "description": "The annotation: `{id, label, kind: {type: landmark|contour|guide|boundary|region, ...}}`. Coordinates are\npixels with the origin top-left. A landmark's `target` names an attachment or bone of the creature.\nAn annotation with an existing id replaces it."
+          },
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          },
+          "view": {
+            "description": "View id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set",
+          "view",
+          "annotation"
+        ],
+        "title": "Annotate",
+        "type": "object"
+      },
+      "summary": "Add or replace a vector annotation (landmark, contour, guide, boundary, region) on a view and save the set."
+    },
+    {
+      "family": "reference",
+      "id": "reference.remove_annotation",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "description": "Annotation id to remove.",
+            "type": "string"
+          },
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          },
+          "view": {
+            "description": "View id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set",
+          "view",
+          "id"
+        ],
+        "title": "RemoveAnnotation",
+        "type": "object"
+      },
+      "summary": "Remove an annotation from a view and save the set."
+    },
+    {
+      "family": "reference",
+      "id": "reference.set_view",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "camera": {
+            "description": "A named view framed on the creature's rest bounds, or a full camera object."
+          },
+          "creature": {
+            "description": "Creature that frames a named camera (default: the only loaded creature).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mask": {
+            "description": "A mask source object (see `reference.load`)."
+          },
+          "opacity": {
+            "description": "Overlay opacity in [0, 1].",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          },
+          "view": {
+            "description": "View id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set",
+          "view"
+        ],
+        "title": "SetView",
+        "type": "object"
+      },
+      "summary": "Change a view's opacity, mask source or camera and save the set."
+    },
+    {
+      "family": "reference",
+      "id": "reference.register_camera",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "auto": {
+            "description": "Refine position and scale automatically against the reference silhouette (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "camera": {
+            "description": "A named view or full camera object to start from (default: the view's current camera)."
+          },
+          "creature": {
+            "description": "Creature to register against (default: the only loaded creature).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "iterations": {
+            "description": "Maximum refinement iterations (default 5).",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          },
+          "view": {
+            "description": "View id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set",
+          "view"
+        ],
+        "title": "RegisterCamera",
+        "type": "object"
+      },
+      "summary": "Set a view camera and refine its position and scale so the rest-pose silhouette matches the reference bounding box. Does not solve rotation or lens."
+    },
+    {
+      "family": "reference",
+      "id": "reference.evaluate",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature to evaluate (default: the only loaded creature). Evaluated in its rest pose at the origin.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "description": "Output directory for the comparison images (default `reference/<set>`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          },
+          "views": {
+            "description": "View ids to evaluate (default: all views of the set).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "write_images": {
+            "description": "Write the comparison images (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "set"
+        ],
+        "title": "Evaluate",
+        "type": "object"
+      },
+      "summary": "Compare the rest-pose creature with a reference set: silhouette, proportions, regions, landmarks, colour, plus diagnostic images. Image agreement is not artistic quality."
+    },
+    {
+      "family": "reference",
+      "id": "reference.fit",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature to fit (default: the only loaded creature). It is never modified by this tool.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "description": "Output directory (default `reference/<set>/fit_<n>`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fit_cell_size": {
+            "description": "Meshing cell size in metres used while searching, coarser than the live creature for speed\n(default 0.0075, clamped to [0.004, 0.02]). The before/after renders use the definition's own cell size.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "initial_step": {
+            "description": "First step as a fraction of each parameter's range (default 0.2).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "max_evals": {
+            "description": "Maximum evaluations including the initial one (default 60, at most 400).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "min_step": {
+            "description": "The search stops when the step falls below this fraction (default 0.02).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "params": {
+            "description": "Parameter paths to tune: morphology `<part>.<param>` for part-based creatures, or `gen.genome.<trait>`\nfor generated ones (`gen.material.*` does not change the silhouette and is refused). Default: the\nsize-like parameters (length, width, height, thickness, radius and similar), at most 24 in definition\norder; for a generated creature, its `gen.genome.*` parameters with those names.",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          },
+          "views": {
+            "description": "View ids to fit against (default: all views).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "set"
+        ],
+        "title": "Fit",
+        "type": "object"
+      },
+      "summary": "Search bounded morphology parameters for better silhouette agreement. Stores a pending candidate and never changes the live creature."
+    },
+    {
+      "family": "reference",
+      "id": "reference.candidates",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "List fit candidates and their status."
+    },
+    {
+      "family": "reference",
+      "id": "reference.retain",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "candidate": {
+            "description": "Fit candidate id returned by `reference.fit` (for example `fit-1`).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate"
+        ],
+        "title": "Retain",
+        "type": "object"
+      },
+      "summary": "Apply a pending fit candidate to the live creature as a new revision."
+    },
+    {
+      "family": "reference",
+      "id": "reference.reject",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "candidate": {
+            "description": "Fit candidate id returned by `reference.fit`.",
+            "type": "string"
+          },
+          "reason": {
+            "description": "Why the candidate was rejected (kept in the record).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "candidate"
+        ],
+        "title": "Reject",
+        "type": "object"
+      },
+      "summary": "Reject a pending fit candidate; the live creature is untouched."
+    },
+    {
+      "family": "reference",
+      "id": "reference.compare_revisions",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "a": {
+            "description": "First revision: id or sequence number.",
+            "type": "string"
+          },
+          "b": {
+            "description": "Second revision: id or sequence number (default: the head).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "creature": {
+            "description": "Creature (default: the only loaded creature).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "description": "Output directory (default `reference/<set>/compare`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "set": {
+            "description": "Reference set id.",
+            "type": "string"
+          },
+          "views": {
+            "description": "View ids (default: all views).",
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "set",
+          "a"
+        ],
+        "title": "CompareRevisions",
+        "type": "object"
+      },
+      "summary": "Score two revisions of a creature against a reference set without changing the live creature."
+    },
+    {
+      "family": "asset",
+      "id": "asset.export_glb",
+      "params": {
+        "$defs": {
+          "ClipSpec": {
+            "properties": {
+              "kind": {
+                "description": "`idle` or `walk` bake the procedural motion in a private world; `current` records\nthe live creature's present pose as a two-frame static clip.",
+                "type": "string"
+              },
+              "name": {
+                "description": "Name of the clip inside the GLB.",
+                "type": "string"
+              },
+              "seconds": {
+                "description": "Length in seconds.",
+                "format": "float",
+                "type": "number"
+              }
+            },
+            "required": [
+              "name",
+              "seconds",
+              "kind"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "bake_look": {
+            "description": "Bake the procedural eye shading (iris, pupil, lids) into vertex colours (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "clips": {
+            "description": "Clips to bake (default: `idle` for 4 s and `walk` for 3 s).",
+            "items": {
+              "$ref": "#/$defs/ClipSpec"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "Output `.glb` path (relative paths go under the session output directory).",
+            "type": "string"
+          },
+          "sidecar": {
+            "description": "Also write `<name>.thrum.json` next to the GLB (default true). It carries everything\nglTF cannot: bone roles, joint limits, eye sockets and the procedural definition.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "textured": {
+            "description": "Generated creatures only: write the GLB through the generator's own exporter, with the\nbaked textures embedded (default false). That file has no animation clips and no sidecar,\nand is not meant for the Blender round trip or `asset.import_glb`; the default export is.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "ExportGlb",
+        "type": "object"
+      },
+      "summary": "Export a creature as a GLB (mesh, skeleton, baked idle/walk clips, baked eye colours) plus a .thrum.json sidecar with everything glTF cannot carry."
+    },
+    {
+      "family": "asset",
+      "id": "asset.validate_glb",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "path": {
+            "description": "GLB path (relative paths resolve against the repository root).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "ValidateGlb",
+        "type": "object"
+      },
+      "summary": "Read a GLB (and its sidecar if present) and report what Thrum would import. Changes nothing."
+    },
+    {
+      "family": "asset",
+      "id": "asset.import_glb",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "apply": {
+            "description": "Apply the imported geometry to the creature as an override (default true). When false\nonly the comparison is reported.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "creature": {
+            "description": "Target creature. Default: the creature whose id equals the asset id, else one created\nfrom the sidecar definition.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "GLB path (relative paths resolve against the repository root, then the output directory).",
+            "type": "string"
+          },
+          "sidecar": {
+            "description": "Sidecar path. Default: `<name>.thrum.json` next to the GLB, if present.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "ImportGlb",
+        "type": "object"
+      },
+      "summary": "Import a GLB, compare it with the live creature and (by default) apply its geometry as an override of the procedural surface."
+    },
+    {
+      "family": "asset",
+      "id": "asset.clear_override",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "ClearOverride",
+        "type": "object"
+      },
+      "summary": "Discard imported geometry and rebuild the creature's procedural surface."
+    },
+    {
+      "family": "asset",
+      "id": "blender.asset_updated",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "asset_id": {
+            "description": "Thrum asset id of the target creature, when the add-on knows it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "Path of the GLB the Blender add-on just exported.",
+            "type": "string"
+          },
+          "sidecar": {
+            "description": "Sidecar path. Default: auto-detected next to the GLB.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "AssetUpdated",
+        "type": "object"
+      },
+      "summary": "Notification from the Blender add-on that it exported a GLB: imports and applies it, and records a reload event."
+    },
+    {
+      "family": "asset",
+      "id": "blender.status",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Find Blender executables, the add-on and scripts, and whether a Blender MCP server is configured. Launches nothing."
+    },
+    {
+      "family": "asset",
+      "id": "blender.run_script",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "args": {
+            "additionalProperties": true,
+            "description": "The script's long option names without dashes, with string, number or boolean values.\n`true` becomes a bare flag, `false` is omitted. `report` is always set by Thrum.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "blender": {
+            "description": "Blender executable. Default: the first one `blender.status` finds.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "script": {
+            "description": "One of `import_validate`, `roundtrip`, `render_views`, `export_actions`.",
+            "type": "string"
+          },
+          "timeout_s": {
+            "description": "Kill Blender after this many seconds (default 300).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "script"
+        ],
+        "title": "RunScript",
+        "type": "object"
+      },
+      "summary": "Run one of Thrum's headless Blender scripts (import_validate, roundtrip, render_views, export_actions) and return its JSON report."
+    },
+    {
+      "family": "asset",
+      "id": "blender.roundtrip",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "amount": {
+            "description": "Strength of the edit (default 1).",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "apply": {
+            "description": "Apply the Blender result to the creature as a geometry override (default false).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "blender": {
+            "description": "Blender executable. Default: the first one `blender.status` finds.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "description": "Working directory under the output directory (default `blender/roundtrip`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "edit": {
+            "description": "Edit Blender applies before exporting: `none` (default), `scale_ears`, `fatten_tail`,\n`raise_head` or `recolor`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "Roundtrip",
+        "type": "object"
+      },
+      "summary": "Export a creature, push it through Blender (optionally editing it) and import the result back, reporting which stages succeeded."
+    },
+    {
+      "family": "diagnostics",
+      "id": "tools.list",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "family": {
+            "description": "Only tools of this family: inspect, modify, simulation, render, reference, asset, diagnostics.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schemas": {
+            "description": "Include each tool's JSON Schema for its parameters (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "title": "ToolsList",
+        "type": "object"
+      },
+      "summary": "The machine-readable catalogue of every tool with its parameter schema."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.logs",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "level": {
+            "description": "Minimum level: error, warn, info, debug.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "description": "Maximum lines, newest kept (default 100).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "since": {
+            "description": "Only lines with a sequence number greater than this.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "LogQuery",
+        "type": "object"
+      },
+      "summary": "Recent structured log lines."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.perf",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Measured performance: simulation tick time, render time, studio frame time, last build timings per artifact."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.validation",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Limit",
+        "type": "object"
+      },
+      "summary": "Recent validation failures: rejected edits, files and shaders, with their errors."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.dependencies",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "CreatureRef",
+        "type": "object"
+      },
+      "summary": "The artifact dependency graph of a creature and its invalidation log: what each edit caused to be rebuilt."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.hot_reload",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Limit",
+        "type": "object"
+      },
+      "summary": "Hot-reload events with status, errors, latency from file save to live, and what was rebuilt."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.shader_errors",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "The most recent shader compilation error, if the last shader reload was rejected."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.adapter",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "The GPU adapter and backend actually in use."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.tool_history",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "limit": {
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Limit",
+        "type": "object"
+      },
+      "summary": "Recent tool calls with parameters, outcome and duration."
+    },
+    {
+      "family": "diagnostics",
+      "id": "diag.bundle",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "dir": {
+            "description": "Output directory for the bundle (default `bundle`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "renders": {
+            "description": "Include multiview renders of each creature (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "title": "Bundle",
+        "type": "object"
+      },
+      "summary": "Export a complete reproducible diagnostic bundle: definitions, revisions, snapshot, recordings, trace, logs, performance, adapter, shaders, renders."
+    },
+    {
+      "family": "diagnostics",
+      "id": "watch.add",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "kind": {
+            "description": "creature, shader, lighting or reference. Guessed from the path when omitted.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "File or directory to watch.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "WatchAdd",
+        "type": "object"
+      },
+      "summary": "Watch a file or directory for hot reload (creature definitions, shaders, lighting, reference sets)."
+    },
+    {
+      "family": "diagnostics",
+      "id": "shader.reload",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "post_path": {
+            "description": "Path of a WGSL file to load as the post shader.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "post_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scene_path": {
+            "description": "Path of a WGSL file to load as the scene shader.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scene_source": {
+            "description": "Or WGSL source text directly.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "ShaderReload",
+        "type": "object"
+      },
+      "summary": "Compile and swap in WGSL shaders. An invalid shader is rejected with the compiler error and the previous pipelines keep running."
+    },
+    {
+      "family": "diagnostics",
+      "id": "eval.list",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "The built-in evaluation scenarios."
+    },
+    {
+      "family": "diagnostics",
+      "id": "eval.run",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "baseline": {
+            "description": "`compare` (default) compares against the stored baseline; `set` stores this run as the baseline; `none` skips baselines.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "capture": {
+            "description": "Capture a contact sheet of each scenario (default false).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "check_determinism": {
+            "description": "Run each scenario twice to verify determinism (default true).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "creature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dir": {
+            "description": "Directory for stored results (default `eval`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scenario": {
+            "description": "Scenario id, or omit to run the whole library.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "EvalRun",
+        "type": "object"
+      },
+      "summary": "Run evaluation scenarios headlessly: motion-quality metrics, expectations, scores, stored results and baseline comparison."
+    },
+    {
+      "family": "gen",
+      "id": "gen.schema",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "command": {
+            "description": "Narrow the catalogue to one command, by runtime name (for example `generate`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "SchemaParams",
+        "type": "object"
+      },
+      "summary": "The generator's own command catalogue: every command with its parameter schema, result description and the request envelope. Optional `command` narrows it to one command."
+    },
+    {
+      "family": "gen",
+      "id": "gen.command",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "name": {
+            "description": "Runtime command name, dotted, for example `inspect`, `event.apply` or `species.list`. See `gen.schema`.",
+            "type": "string"
+          },
+          "params": {
+            "default": null,
+            "description": "The command's parameters as a JSON object, named as in `gen.schema`. Omit for none."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "CommandParams",
+        "type": "object"
+      },
+      "summary": "Run any generator command by its runtime name with a JSON parameter object. Returns the command's result, or its error code, message and details."
+    },
+    {
+      "family": "gen",
+      "id": "gen.generate",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "out": {
+            "description": "Where to store the creature: a file path (relative paths resolve under the output directory) or `mem:<name>`. Omit to keep an in-session snapshot.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seed": {
+            "description": "Unsigned 64-bit genesis seed. Default 0.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "species": {
+            "description": "Species: a built-in name (`quadruped`, `biped`, `hexapod`, `serpent`), a name found in `assets/gen/species`, or a path to a species .json file.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "species"
+        ],
+        "title": "GenerateParams",
+        "type": "object"
+      },
+      "summary": "Generate a creature from a species and a numeric seed. Returns the creature summary and its handle."
+    },
+    {
+      "family": "gen",
+      "id": "gen.inspect",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature: a creature .json file, or a `mem:` / `live:` handle returned by an earlier `gen.*` call.",
+            "type": "string"
+          },
+          "section": {
+            "description": "Limit the output to one section: all, summary, traits, phenotype, development, anatomy, rig, material, animation, events, provenance, physics (total and per-segment mass, per-joint muscle limits and strength margins, settle and strength diagnostics). Default all, which leaves out physics (the physics section runs a settle simulation).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "creature"
+        ],
+        "title": "InspectParams",
+        "type": "object"
+      },
+      "summary": "Show a creature's identity, traits, phenotype, development, anatomy, rig, material, events and provenance, or one section of them."
+    },
+    {
+      "family": "gen",
+      "id": "gen.explain",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature: a creature .json file, or a `mem:` / `live:` handle.",
+            "type": "string"
+          },
+          "param": {
+            "description": "Phenotype parameter id (see `gen.inspect` with section `phenotype`).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "creature",
+          "param"
+        ],
+        "title": "ExplainParams",
+        "type": "object"
+      },
+      "summary": "Explain why a phenotype parameter has its value: its inputs, ledger contributions, causing events and milestones."
+    },
+    {
+      "family": "gen",
+      "id": "gen.timeline",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature: a creature .json file, or a `mem:` / `live:` handle.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "creature"
+        ],
+        "title": "CreatureOnlyParams",
+        "type": "object"
+      },
+      "summary": "List every developmental event with the phenotype changes and feature activations it caused."
+    },
+    {
+      "family": "gen",
+      "id": "gen.compare",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "a": {
+            "description": "First creature: a .json file or a `mem:` / `live:` handle.",
+            "type": "string"
+          },
+          "b": {
+            "description": "Second creature: a .json file or a `mem:` / `live:` handle.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "title": "CompareParams",
+        "type": "object"
+      },
+      "summary": "Compare two creatures or two branches: phenotype changes, topology, state and shared event prefix."
+    },
+    {
+      "family": "gen",
+      "id": "gen.replay",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature: a creature .json file, or a `mem:` / `live:` handle.",
+            "type": "string"
+          },
+          "geometry": {
+            "description": "Also regenerate mesh and rig and compare their hashes with the recorded ones.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "out": {
+            "description": "Where to store the replayed creature (file path under the output directory, or `mem:<name>`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verify": {
+            "description": "Fail with `replay.mismatch` unless everything reproduces.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "creature"
+        ],
+        "title": "ReplayParams",
+        "type": "object"
+      },
+      "summary": "Rebuild a creature from its species, seed and events alone and compare it with the recorded state."
+    },
+    {
+      "family": "gen",
+      "id": "gen.rewind",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature: a creature .json file, or a `mem:` / `live:` handle.",
+            "type": "string"
+          },
+          "out": {
+            "description": "Where to store the rewound creature (file path under the output directory, or `mem:<name>`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tick": {
+            "description": "Tick to rewind to. Must not be after the current tick.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "creature",
+          "tick"
+        ],
+        "title": "RewindParams",
+        "type": "object"
+      },
+      "summary": "Produce the creature as it was at an earlier tick."
+    },
+    {
+      "family": "gen",
+      "id": "gen.branch",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "at_tick": {
+            "description": "Branch point. Defaults to the current tick.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "creature": {
+            "description": "Creature: a creature .json file, or a `mem:` / `live:` handle.",
+            "type": "string"
+          },
+          "label": {
+            "description": "Branch label. The new creature id is `<id>~<label>`.",
+            "type": "string"
+          },
+          "out": {
+            "description": "Where to store the branch (file path under the output directory, or `mem:<name>`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "creature",
+          "label"
+        ],
+        "title": "BranchParams",
+        "type": "object"
+      },
+      "summary": "Start a new line of history that shares this creature's past up to a tick."
+    },
+    {
+      "family": "gen",
+      "id": "gen.advance",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "allow_reorder": {
+            "description": "Accepted for symmetry with `gen.event_append`; unused for time advances.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "creature": {
+            "description": "Creature: a creature .json file, or a `mem:` / `live:` handle.",
+            "type": "string"
+          },
+          "out": {
+            "description": "Where to store the advanced creature (file path under the output directory, or `mem:<name>`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ticks": {
+            "description": "Ticks to advance, 1 to 100000. Default 1.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "creature"
+        ],
+        "title": "AdvanceParams",
+        "type": "object"
+      },
+      "summary": "Advance a creature's simulated time by appending a time_advance event."
+    },
+    {
+      "family": "gen",
+      "id": "gen.event_append",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "allow_reorder": {
+            "description": "Allow events earlier than the current tick: they are inserted in order and history is replayed from genesis.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "creature": {
+            "description": "Creature: a creature .json file, or a `mem:` / `live:` handle.",
+            "type": "string"
+          },
+          "events": {
+            "description": "Inline events: one event object or an array, in the `ontogen.event/1` shape (only `type` and `params` are required). Give this or `input`."
+          },
+          "input": {
+            "description": "File with one event, an array of events, or NDJSON. Give this or `events`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "out": {
+            "description": "Where to store the resulting creature (file path under the output directory, or `mem:<name>`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "creature"
+        ],
+        "title": "EventAppendParams",
+        "type": "object"
+      },
+      "summary": "Validate and apply developmental events to a creature (the generator's `event.apply`). Give events inline or as a file."
+    },
+    {
+      "family": "gen",
+      "id": "gen.species_list",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "NoArgs",
+        "type": "object"
+      },
+      "summary": "List the known species: the built-in ones and `<name>.json` files in the species directory under the asset root."
+    },
+    {
+      "family": "gen",
+      "id": "gen.reset",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of tools that take none.",
+        "title": "NoParams",
+        "type": "object"
+      },
+      "summary": "Drop the generator session: every creature held in its memory is released. The next `gen.*` call starts from an empty session."
+    },
+    {
+      "family": "gen",
+      "id": "gen.export_package",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "Output directory, or a `.zip` file when `zip` is true (relative paths go under the session output directory).",
+            "type": "string"
+          },
+          "zip": {
+            "default": false,
+            "description": "Write one ZIP file instead of a directory (default false).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "ExportPackage",
+        "type": "object"
+      },
+      "summary": "Write a generated creature as a full interchange package (directory or ZIP): creature document, species, events, textured GLB and a hashed manifest."
+    },
+    {
+      "family": "gen",
+      "id": "gen.verify_package",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "path": {
+            "description": "Package directory or `.zip` (relative paths resolve against the repository root).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "VerifyPackage",
+        "type": "object"
+      },
+      "summary": "Verify an interchange package with the exporter's own checks: manifest, every file hash, creature, species and event consistency, and each GLB. Changes nothing."
+    },
+    {
+      "family": "gen",
+      "id": "gen.import_package",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "id": {
+            "description": "Id of the new creature. Default: the creature id recorded in the package.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "Package directory or `.zip` (relative paths resolve against the repository root).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "ImportPackage",
+        "type": "object"
+      },
+      "summary": "Read and verify an interchange package and create a generated creature from its creature document, through the same path as creature.create."
+    },
+    {
+      "family": "physics",
+      "id": "physics.inspect",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of `physics.inspect` and `physics.settle`.",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "PhysicsRef",
+        "type": "object"
+      },
+      "summary": "The creature's physical body: segments (mass, skin), joints (limits and muscle peak torque, speed and power), and in physics mode the live state: contacts, centre of mass, muscle power, balance scales and any skill playing."
+    },
+    {
+      "family": "physics",
+      "id": "physics.settle",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of `physics.inspect` and `physics.settle`.",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "PhysicsRef",
+        "type": "object"
+      },
+      "summary": "The body's strength check (can each joint hold its static share of the weight) and settle check (released at rest, does it stay standing), simulated on the first call and cached."
+    },
+    {
+      "family": "physics",
+      "id": "physics.learn",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of `physics.learn`.",
+        "properties": {
+          "budget": {
+            "description": "Rollouts the search may spend (default 240; each simulates the whole skill).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration": {
+            "description": "Length of the motion in seconds (default 2.5); one more second is simulated for the landing.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "goal": {
+            "description": "Goal: `flip`, `stand` or `reach=<segment>@x,y,z`. Default `flip`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyframes": {
+            "description": "Keyframes of the motion (default 4).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "population": {
+            "description": "Candidates per search generation (default: CMA-ES's own choice from the parameter count).",
+            "format": "uint",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "seed": {
+            "description": "Search seed (default 1). The same seed and budget learn the same skill.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "title": "Learn",
+        "type": "object"
+      },
+      "summary": "Learn a goal skill (flip, stand, reach=<segment>@x,y,z) on the creature's own physical body by a seeded search over keyframed muscle targets, store it in the creature's skill library (assets/skills/<id>.skills.json) and return what the body achieved. Synchronous: each rollout simulates the whole skill, so the default budget takes minutes in a release build and much longer in a debug build."
+    },
+    {
+      "family": "physics",
+      "id": "physics.skill",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "description": "Parameters of `physics.skill`.",
+        "properties": {
+          "creature": {
+            "description": "Creature id. Optional when exactly one creature is loaded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "goal": {
+            "description": "Goal: `flip`, `stand` or `reach=<segment>@x,y,z`. Default `flip`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "title": "SkillQuery",
+        "type": "object"
+      },
+      "summary": "The learnt skill for a goal on the creature's current body: its score, the score of lying still, and the achievement report; `skill` is null when none fits."
+    }
+  ],
+  "transport": {
+    "default_port": 7878,
+    "events": "ws://127.0.0.1:<port + 1>/ (JSON messages tagged by `type`: trace, tool, reload)",
+    "http": "POST http://127.0.0.1:<port>/rpc"
+  }
+}

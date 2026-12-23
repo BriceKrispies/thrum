@@ -1,0 +1,87 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.95"
+
+[workspace.dependencies]
+glam = { version = "0.34", features = ["serde", "bytemuck"] }
+sha2 = "0.11"
+jsonschema = { version = "0.61", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+bytemuck = { version = "1", features = ["derive"] }
+rayon = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+wgpu = "30"
+winit = "0.30"
+egui = { version = "0.37", features = ["default_fonts"] }
+egui-wgpu = "0.37"
+egui-winit = "0.37"
+pollster = "1"
+png = "0.18"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+clap = { version = "4", features = ["derive"] }
+gltf = "1.4"
+notify = "8"
+proptest = "1"
+
+thrum-core = { path = "crates/thrum-core" }
+thrum-morph = { path = "crates/thrum-morph" }
+thrum-rig = { path = "crates/thrum-rig" }
+thrum-mind = { path = "crates/thrum-mind" }
+thrum-motor = { path = "crates/thrum-motor" }
+thrum-sim = { path = "crates/thrum-sim" }
+thrum-physics = { path = "crates/thrum-physics" }
+thrum-render = { path = "crates/thrum-render" }
+thrum-stage = { path = "crates/thrum-stage" }
+thrum-reference = { path = "crates/thrum-reference" }
+thrum-gltf = { path = "crates/thrum-gltf" }
+thrum-live = { path = "crates/thrum-live" }
+thrum-tools = { path = "crates/thrum-tools" }
+thrum-eval = { path = "crates/thrum-eval" }
+thrum-gen = { path = "crates/thrum-gen" }
+thrum-gen-bridge = { path = "crates/thrum-gen-bridge" }
+thrum-gen-perform-bridge = { path = "crates/thrum-gen-perform-bridge" }
+thrum-gen-deform-bridge = { path = "crates/thrum-gen-deform-bridge" }
+thrum-gen-core = { path = "crates/thrum-gen-core" }
+thrum-gen-genetics = { path = "crates/thrum-gen-genetics" }
+thrum-gen-development = { path = "crates/thrum-gen-development" }
+thrum-gen-design = { path = "crates/thrum-gen-design" }
+thrum-gen-anatomy = { path = "crates/thrum-gen-anatomy" }
+thrum-gen-mesh = { path = "crates/thrum-gen-mesh" }
+thrum-gen-rig = { path = "crates/thrum-gen-rig" }
+thrum-gen-material = { path = "crates/thrum-gen-material" }
+thrum-gen-animation = { path = "crates/thrum-gen-animation" }
+thrum-gen-behaviour = { path = "crates/thrum-gen-behaviour" }
+thrum-gen-cli = { path = "crates/thrum-gen-cli" }
+thrum-gen-deform = { path = "crates/thrum-gen-deform" }
+thrum-gen-export = { path = "crates/thrum-gen-export" }
+thrum-gen-graph = { path = "crates/thrum-gen-graph" }
+thrum-gen-intent = { path = "crates/thrum-gen-intent" }
+thrum-gen-locomotion = { path = "crates/thrum-gen-locomotion" }
+thrum-gen-mind-demo = { path = "crates/thrum-gen-mind-demo" }
+thrum-gen-motion = { path = "crates/thrum-gen-motion" }
+thrum-gen-observe = { path = "crates/thrum-gen-observe" }
+thrum-gen-perform = { path = "crates/thrum-gen-perform" }
+thrum-gen-relate = { path = "crates/thrum-gen-relate" }
+thrum-gen-render = { path = "crates/thrum-gen-render" }
+thrum-gen-runtime = { path = "crates/thrum-gen-runtime" }
+thrum-gen-studio = { path = "crates/thrum-gen-studio" }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+debug = 1

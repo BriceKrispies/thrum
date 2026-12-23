@@ -1,0 +1,5 @@
+[
+  { "type": "conditioning", "params": { "behavior": "bold", "strength": 1.0 } },
+  { "type": "conditioning", "params": { "behavior": "bold", "strength": 1.0 } },
+  { "type": "conditioning", "params": { "behavior": "alert", "strength": 1.0 } }
+]
