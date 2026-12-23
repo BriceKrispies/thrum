@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#a9c0d4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Grow a creature from numbers: reshape it while it walks about, give it a nature, talk to it.">
+<link rel="icon" href="data:,">
+<title>Animals</title>
+<style>
+  :root { --ink: #1f1a14; --panel: rgba(252, 249, 243, .92); --line: rgba(31, 26, 20, .16); --go: #14713f; --pad: 14px; --t: calc(env(safe-area-inset-top) + 10px); --l: calc(env(safe-area-inset-left) + 12px); --r: calc(env(safe-area-inset-right) + 12px); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #a9c0d4; color: var(--ink); overscroll-behavior: none; font: 500 15px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+  #stage { position: fixed; inset: 0 var(--beside, 0px) var(--under, 0px) 0; }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  button, a.button { font: inherit; font-weight: 600; color: inherit; text-decoration: none; border: 1px solid var(--line); background: #fff; border-radius: 12px; min-height: 46px; padding: 0 14px; display: inline-grid; place-items: center; touch-action: manipulation; }
+  button:active { background: #ece4d6; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+  #top { position: fixed; top: var(--t); left: var(--l); right: calc(var(--r) + var(--beside, 0px)); display: flex; gap: 6px; pointer-events: none; }
+  #top > * { pointer-events: auto; background: var(--panel); min-height: 44px; }
+  #top .gap { flex: 1; background: none; pointer-events: none; }
+  #mind { position: fixed; top: calc(var(--t) + 56px); left: var(--l); padding: 5px 11px; border-radius: 14px; background: rgba(31, 26, 20, .7); color: #fff; font-size: 14px; pointer-events: none; }
+  #info { position: fixed; top: calc(var(--t) + 62px); right: calc(var(--r) + var(--beside, 0px)); font-size: 12px; font-variant-numeric: tabular-nums; opacity: .7; white-space: pre; text-align: right; pointer-events: none; }
+  #note { position: fixed; left: calc((100% - var(--beside, 0px)) / 2); bottom: calc(var(--under, 0px) + 30px); transform: translateX(-50%); width: max-content; max-width: min(88%, 420px); padding: 9px 14px; border-radius: 14px; background: rgba(31, 26, 20, .86); color: #fff; text-align: center; pointer-events: none; }
+  #panel { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 560px); background: var(--panel); border-radius: 20px 20px 0 0; padding: 12px var(--pad) calc(env(safe-area-inset-bottom) + 12px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .row { display: flex; gap: 8px; }
+  .kinds { flex: 1; display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 13px; background: rgba(31, 26, 20, .09); }
+  .kinds button { min-height: 42px; border: 0; background: transparent; }
+  .kinds button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+  .row .scroll { flex: 1; min-width: 0; margin-right: 0; }
+  #surprise { min-height: 48px; border: 0; background: var(--go); color: #fff; font-size: 16px; }
+  .scroll { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); touch-action: pan-x; --x: 0px; --y: 0px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--x), #000 calc(100% - var(--y)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--x), #000 calc(100% - var(--y)), transparent); }
+  .scroll::-webkit-scrollbar { display: none; }
+  .scroll.before { --x: 34px; } .scroll.after { --y: 34px; }
+  .scroll button { flex: none; white-space: nowrap; touch-action: pan-x; }
+  #all button { min-height: 42px; }
+  #all button[aria-pressed="true"] { color: var(--go); box-shadow: inset 0 0 0 2px var(--go); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0 8px; }
+  .chips button { min-height: 42px; padding: 0 12px; }
+  .chips button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .chips i { width: 18px; height: 18px; border-radius: 50%; margin-right: 8px; border: 1px solid rgba(31, 26, 20, .25); }
+  .chips button.dyed { display: inline-flex; align-items: center; }
+  #tabs button { min-height: 42px; border-color: transparent; background: transparent; padding: 0 12px; }
+  #tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+  #sheet { height: 210px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; overflow-y: auto; overscroll-behavior: contain; margin: 0 -6px; padding: 0 6px; }
+  label.slide { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; min-height: 42px; }
+  input[type=range] { width: 100%; height: 42px; margin: 0; accent-color: var(--go); touch-action: pan-y; }
+  .dye { display: grid; grid-template-columns: 62px 1fr; align-items: center; min-height: 52px; }
+  .dye .scroll { margin: 0 calc(-1 * var(--pad)) 0 0; padding: 4px var(--pad) 4px 4px; gap: 8px; }
+  .dye button { width: 42px; min-height: 42px; padding: 0; border-radius: 50%; border: 2px solid rgba(31, 26, 20, .2); }
+  .dye button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--panel), 0 0 0 6px var(--ink); }
+  form { display: flex; gap: 8px; margin-top: 2px; }
+  form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); padding: 0 14px; background: #fff; color: inherit; user-select: text; -webkit-user-select: text; }
+  form button { background: var(--ink); color: #fff; border: 0; min-height: 48px; }
+  #sheet p { margin: 8px 0 10px; }
+  .say { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .say button { min-height: 42px; padding: 0 12px; }
+  #cover { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; gap: 12px; padding: 28px; background: #a9c0d4; }
+  #cover p { margin: 0; max-width: 34ch; }
+  #bar { width: 220px; height: 6px; border-radius: 3px; background: var(--line); justify-self: center; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 0; background: var(--go); }
+  [hidden] { display: none !important; }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #panel { left: auto; right: 0; top: 0; transform: none; width: 340px; border-radius: 20px 0 0 20px; align-content: start; padding-right: calc(env(safe-area-inset-right) + var(--pad)); grid-template-rows: auto auto 1fr; }
+    #sheet { height: auto; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="view" aria-label="An animal in a meadow. Drag to look round it, pinch to zoom, tap the grass to throw a ball."></canvas></div>
+<div id="top" hidden>
+  <a class="button" href="./">Menu</a><button id="yard">To the yard</button><span class="gap"></span>
+  <button id="startle">Boo!</button><button id="share">Share</button>
+</div>
+<div id="mind" hidden></div>
+<div id="info" aria-live="off"></div>
+<div id="note" role="status" hidden></div>
+<div id="panel" hidden>
+  <div class="scroll" id="all" role="group" aria-label="Animal"></div>
+  <div class="row"><button id="surprise">Surprise me</button><div class="scroll" id="tabs" role="tablist" aria-label="What to change"></div></div>
+  <div id="sheet"></div>
+</div>
+<div id="cover" role="status"><p id="msg">Opening the gate…</p><div id="bar"><i></i></div></div>
+<script type="module" src="animals.js"></script>
+</body>
+</html>

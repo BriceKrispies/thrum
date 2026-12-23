@@ -1,3 +1,190 @@
+export class Paddock {
+    static __wrap(ptr) {
+        const obj = Object.create(Paddock.prototype);
+        obj.__wbg_ptr = ptr;
+        PaddockFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        PaddockFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_paddock_free(ptr, 0);
+    }
+    /**
+     * Do a move once. False if it has no such move.
+     * @param {string} name
+     * @returns {boolean}
+     */
+    act(name) {
+        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.paddock_act(this.__wbg_ptr, ptr0, len0);
+        return ret !== 0;
+    }
+    /**
+     * @param {HTMLCanvasElement} canvas
+     * @param {string} scene
+     * @param {number} seed
+     * @returns {Promise<Paddock>}
+     */
+    static create(canvas, scene, seed) {
+        const val2 = +seed;
+        const ptr0 = passStringToWasm0(scene, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.paddock_create(canvas, ptr0, len0, val2);
+        return ret;
+    }
+    /**
+     * Let in an animal in place of the one there is, with its proportions and its coat.
+     * @param {Uint8Array | number[]} glb
+     * @param {string} about
+     * @param {string} shape
+     * @param {string} coat
+     */
+    enter(glb, about, shape, coat) {
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3;
+        try {
+            ptr0 = passArray8ToWasm0(glb, wasm.__wbindgen_malloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(about, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(shape, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = passStringToWasm0(coat, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len3 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.paddock_enter(this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * Look at it from in front, a little to one side.
+     */
+    face() {
+        wasm.paddock_face(this.__wbg_ptr);
+    }
+    /**
+     * @param {number} seconds
+     */
+    frame(seconds) {
+        wasm.paddock_frame(this.__wbg_ptr, seconds);
+    }
+    /**
+     * @returns {string}
+     */
+    mood() {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const ret = wasm.paddock_mood(this.__wbg_ptr);
+            deferred1_0 = ret[0];
+            deferred1_1 = ret[1];
+            return getStringFromWasm0(ret[0], ret[1]);
+        } finally {
+            wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * @param {number} yaw
+     * @param {number} pitch
+     */
+    orbit(yaw, pitch) {
+        wasm.paddock_orbit(this.__wbg_ptr, yaw, pitch);
+    }
+    /**
+     * @param {number} width
+     * @param {number} height
+     */
+    resize(width, height) {
+        wasm.paddock_resize(this.__wbg_ptr, width, height);
+    }
+    /**
+     * @param {string} coat
+     */
+    set_coat(coat) {
+        const ptr0 = passStringToWasm0(coat, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.paddock_set_coat(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * @param {string} name
+     */
+    set_look(name) {
+        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.paddock_set_look(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * @param {string} nature
+     */
+    set_nature(nature) {
+        const ptr0 = passStringToWasm0(nature, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.paddock_set_nature(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    /**
+     * @param {string} shape
+     */
+    set_shape(shape) {
+        const ptr0 = passStringToWasm0(shape, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.paddock_set_shape(this.__wbg_ptr, ptr0, len0);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
+        }
+    }
+    startle() {
+        wasm.paddock_startle(this.__wbg_ptr);
+    }
+    /**
+     * Throw the ball to where the picture was tapped (0 to 1 across and down).
+     * @param {number} x
+     * @param {number} y
+     */
+    throw(x, y) {
+        wasm.paddock_throw(this.__wbg_ptr, x, y);
+    }
+    /**
+     * Ask it for something. False if it is no such thing.
+     * @param {string} what
+     * @returns {boolean}
+     */
+    wish(what) {
+        const ptr0 = passStringToWasm0(what, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.paddock_wish(this.__wbg_ptr, ptr0, len0);
+        return ret !== 0;
+    }
+    /**
+     * @param {number} factor
+     */
+    zoom(factor) {
+        wasm.paddock_zoom(this.__wbg_ptr, factor);
+    }
+}
+if (Symbol.dispose) Paddock.prototype[Symbol.dispose] = Paddock.prototype.free;
+
 export class Show {
     static __wrap(ptr) {
         const obj = Object.create(Show.prototype);
@@ -78,6 +265,40 @@ export class Show {
             return getStringFromWasm0(ret[0], ret[1]);
         } finally {
             wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * Have an animal come along (see `Pet::enter`): it starts out beside the player.
+     * @param {Uint8Array | number[]} glb
+     * @param {string} about
+     * @param {string} shape
+     * @param {string} coat
+     * @param {string} nature
+     */
+    bring_pet(glb, about, shape, coat, nature) {
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4;
+        try {
+            ptr0 = passArray8ToWasm0(glb, wasm.__wbindgen_malloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(about, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(shape, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = passStringToWasm0(coat, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len3 = WASM_VECTOR_LEN;
+            ptr4 = passStringToWasm0(nature, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len4 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.show_bring_pet(this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4);
+        if (ret[1]) {
+            throw takeFromExternrefTable0(ret[0]);
         }
     }
     /**
@@ -166,6 +387,9 @@ export class Show {
         var v1 = getArrayJsValueFromWasm0(ret[0], ret[1]);
         wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
         return v1;
+    }
+    send_pet_away() {
+        wasm.show_send_pet_away(this.__wbg_ptr);
     }
     /**
      * Have an actor played by this character from now on. Nothing else about the actor changes.
@@ -276,6 +500,17 @@ export class Show {
      */
     stick(right, forwards) {
         wasm.show_stick(this.__wbg_ptr, right, forwards);
+    }
+    /**
+     * What the animal is to do: `heel`, `stay` or `own`. False if it is none of these.
+     * @param {string} what
+     * @returns {boolean}
+     */
+    tell_pet(what) {
+        const ptr0 = passStringToWasm0(what, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.show_tell_pet(this.__wbg_ptr, ptr0, len0);
+        return ret !== 0;
     }
     /**
      * Turn the view by a drag, in radians.
@@ -923,6 +1158,10 @@ function __wbg_get_imports() {
             const ret = arg0.onSubmittedWorkDone();
             return ret;
         },
+        __wbg_paddock_new: function(arg0) {
+            const ret = Paddock.__wrap(arg0);
+            return ret;
+        },
         __wbg_popErrorScope_cc6d6ccf22baf4b0: function(arg0) {
             const ret = arg0.popErrorScope();
             return ret;
@@ -1562,23 +1801,23 @@ function __wbg_get_imports() {
             arg0.writeTexture(arg1, getArrayU8FromWasm0(arg2, arg3), arg4, arg5);
         }, arguments); },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 413, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 424, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__hc7b212cdac9b03ef);
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUDevice")], shim_idx: 349, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("GPUDevice")], shim_idx: 360, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h3893429207a44e13);
             return ret;
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("any")], shim_idx: 349, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_39);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("any")], shim_idx: 360, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_58);
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("undefined")], shim_idx: 349, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_40);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("undefined")], shim_idx: 360, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_59);
             return ret;
         },
         __wbindgen_generic_0000000000000005: function(arg0) {
@@ -1625,15 +1864,15 @@ function wasm_bindgen__convert__closures_____invoke__h3893429207a44e13(arg0, arg
     }
 }
 
-function wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_39(arg0, arg1, arg2) {
-    const ret = wasm.wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_39(arg0, arg1, arg2);
+function wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_58(arg0, arg1, arg2) {
+    const ret = wasm.wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_58(arg0, arg1, arg2);
     if (ret[1]) {
         throw takeFromExternrefTable0(ret[0]);
     }
 }
 
-function wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_40(arg0, arg1, arg2) {
-    const ret = wasm.wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_40(arg0, arg1, arg2);
+function wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_59(arg0, arg1, arg2) {
+    const ret = wasm.wasm_bindgen__convert__closures_____invoke__h3893429207a44e13_59(arg0, arg1, arg2);
     if (ret[1]) {
         throw takeFromExternrefTable0(ret[0]);
     }
@@ -1726,6 +1965,9 @@ const __wbindgen_enum_GpuVertexFormat = ["uint8", "uint8x2", "uint8x4", "sint8",
 
 
 const __wbindgen_enum_GpuVertexStepMode = ["vertex", "instance"];
+const PaddockFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_paddock_free(ptr, 1));
 const ShowFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_show_free(ptr, 1));

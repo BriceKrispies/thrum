@@ -4,6 +4,8 @@ import init, { Show } from "./pkg/thrum_web.js";
 import { $, button, canvasSize, edges, fail, file, frames, gestures, get, obstacle, press, progress, swipes } from "./page.js";
 import { paintsOf, partsOf } from "./look.js";
 import { addOwn, CAST, character } from "./cast.js";
+import { LOOKS } from "./looks.js";
+import * as pet from "./pet.js";
 
 const NAMES = { you: "You", mara: "Mara", bram: "Bram" };
 const ROLES = { player: "You steer", worker: "Works", guard: "Keeps watch", companion: "Follows you" };
@@ -71,6 +73,27 @@ async function main() {
   // The things about the yard are painted under their materials' own names.
   await Promise.all([...["props", "metal", "furniture", "cloth"].map((t) => texture(`trim_${t}`, 0, [1, 1, 1], `trim_${t}`)), cast("you", "yours"), cast("mara", "farmer"), cast("bram", "smith")]);
 
+  // ---- the animal that comes along: the one made last on its own page, or any as the artist made it
+  const animals = await pet.animals();
+  const mine = pet.kept(animals);
+  const PET_ROLES = { heel: "Follows you", stay: "Stays there", own: "Does as it likes" };
+  // `yes` for one's own, `no`, or the name of another.
+  let petIs = localStorage.getItem("pet") ?? "yes", petDoes = "heel", petAsked = 0;
+  const bringPet = async (which) => {
+    petIs = which;
+    localStorage.setItem("pet", which);
+    const turn = ++petAsked;
+    if (which === "no") return show.send_pet_away();
+    const me = which === "yes" ? mine ?? pet.fresh(animals, "Husky") : pet.fresh(animals, pet.known(animals, which) ? which : "Husky");
+    const a = pet.known(animals, me.id), glb = await pet.model(a);
+    if (turn !== petAsked) return;
+    show.bring_pet(glb, JSON.stringify(a), pet.shape(me), pet.coat(animals, me), pet.nature(me));
+    show.tell_pet(petDoes);
+    fresh();
+  };
+  // The yard is no worse a place without it.
+  await bringPet(petIs).catch((e) => console.error(e));
+
   // ---- who is who
   const actors = Object.keys(NAMES);
   const roles = () => { const r = show.roles(), o = {}; for (let i = 0; i < r.length; i += 2) o[r[i]] = r[i + 1]; return o; };
@@ -87,13 +110,15 @@ async function main() {
     // One's own come first.
     const rank = ([id, c]) => (id === "yours" ? 0 : c.own ? 1 : 2);
     row("looks", Object.entries(CAST).sort((a, b) => rank(a) - rank(b)).map(([id, c]) => [c.label, playing[who] === id, () => { cast(who, id).catch((e) => fail(`Could not change: ${e.message || e}`)); people(); }]));
+    row("pets", [[mine ? "The one you made" : "Husky", "yes"], ["None", "no"], ...animals.filter((a) => mine || a.id !== "Husky").map((a) => [a.label, a.id])].map(([label, id]) => [label, petIs === id, () => { bringPet(id).catch((e) => fail(`Could not bring it: ${e.message || e}`)); people(); }]));
+    row("petRoles", petIs === "no" ? [] : Object.entries(PET_ROLES).map(([k, label]) => [label, petDoes === k, () => { petDoes = k; show.tell_pet(k); people(); }]));
     // Someone has to be steered: hand the reins over by taking up another.
     row("roles", Object.entries(ROLES).filter(([k]) => r[who] !== "player" || k === "player").map(([k, label]) => [label, r[who] === k, () => { show.set_role(who, k); people(); }]));
   };
   const sheet = (on) => { $("sheet").hidden = !on; $("play").hidden = on; if (on) people(); else release(); };
   press($("people"), () => sheet($("sheet").hidden));
   press($("done"), () => sheet(false));
-  for (const id of ["who", "looks", "roles"]) swipes($(id));
+  for (const id of ["who", "looks", "roles", "pets", "petRoles"]) swipes($(id));
 
   // ---- the thumbstick, and keys for a computer
   const pad = $("stick"), knob = $("knob");
@@ -132,8 +157,6 @@ async function main() {
   addEventListener("blur", () => { keys.clear(); release(); });
 
   // ---- the look of it all
-  const LOOKS = [["painted", "Painted"], ["storybook", "Storybook"], ["cartoon", "Cartoon"], ["grim", "Grim"], ["ps1", "PS1"],
-    ["ink", "Ink wash"], ["moebius", "Moebius"], ["paper", "Paper theatre"], ["glass", "Stained glass"], ["woodcut", "Woodcut"], ["clay", "Claymation"], ["tapestry", "Tapestry"], ["voxel", "Microvoxel"], ["game_boy", "Game Boy"], ["noir", "Noir"], ["plain", "Original"]];
   let look = Math.max(0, LOOKS.findIndex(([id]) => id === localStorage.getItem("look")));
   let soon = 0;
   const flip = (by) => {

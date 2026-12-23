@@ -1,0 +1,10 @@
+{
+  "land": { "hills": 1.6, "scale": 7.5, "seed": 11, "level": 10.0, "half": 24.0 },
+  "kinds": { "tree": { "round": 0.24, "top": 4.0 } },
+  "things": [
+    { "kind": "tree", "at": [13.5, -8.0] }, { "kind": "tree", "at": [15.5, 4.5] }, { "kind": "tree", "at": [9.0, 14.5] }, { "kind": "tree", "at": [-6.0, 16.0] },
+    { "kind": "tree", "at": [-15.0, 8.5] }, { "kind": "tree", "at": [-16.5, -4.0] }, { "kind": "tree", "at": [-10.5, -14.0] }, { "kind": "tree", "at": [2.5, -16.5] }, { "kind": "tree", "at": [18.0, -15.0] }
+  ],
+  "spots": [],
+  "actors": []
+}

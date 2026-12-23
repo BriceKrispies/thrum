@@ -70,9 +70,10 @@ async function download(url, onPart) {
   return all;
 }
 // The big ones are kept compressed, and unpacked here: not every host does that on the way.
-export const get = async (name, onPart = () => {}) => {
-  if (!/\.(bin|glb)$/.test(name)) return download(`characters/${name}`, onPart);
-  const packed = await download(`characters/${name}.gz`, onPart);
+export const get = (name, onPart) => fetched(`characters/${name}`, onPart);
+export const fetched = async (path, onPart = () => {}) => {
+  if (!/\.(bin|glb)$/.test(path)) return download(path, onPart);
+  const packed = await download(`${path}.gz`, onPart);
   return new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
 };
 
@@ -112,13 +113,15 @@ export function frames(canvas, viewer, draw, onRate = () => "") {
 }
 
 // Drags and pinches on the canvas.
-export function gestures(canvas, onDrag, onPinch) {
+// A touch that neither moves nor stays is a tap, told where it was (0 to 1 across and down).
+export function gestures(canvas, onDrag, onPinch, onTap = null) {
   const touches = new Map();
   const spread = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-  let apart = 0;
+  let apart = 0, moved = 0, began = 0;
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId);
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touches.size === 1) { moved = 0; began = performance.now(); } else moved = 99;
     if (touches.size === 2) apart = spread();
   };
   canvas.onpointermove = (e) => {
@@ -126,9 +129,15 @@ export function gestures(canvas, onDrag, onPinch) {
     if (!t) return;
     const dx = e.clientX - t.x, dy = e.clientY - t.y;
     t.x = e.clientX; t.y = e.clientY;
-    if (touches.size === 1) onDrag(dx, dy);
+    moved += Math.hypot(dx, dy);
+    if (touches.size === 1 && (!onTap || moved > 8)) onDrag(dx, dy);
     else if (touches.size === 2) { const now = spread(); if (now > 0 && apart > 0) onPinch(apart / now); apart = now; }
   };
-  canvas.onpointerup = canvas.onpointercancel = (e) => touches.delete(e.pointerId);
+  canvas.onpointercancel = (e) => touches.delete(e.pointerId);
+  canvas.onpointerup = (e) => {
+    if (!touches.delete(e.pointerId) || !onTap || moved > 8 || performance.now() - began > 400) return;
+    const r = canvas.getBoundingClientRect();
+    onTap((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+  };
   canvas.addEventListener("wheel", (e) => { e.preventDefault(); onPinch(Math.exp(e.deltaY * 0.001)); }, { passive: false });
 }
