@@ -1,0 +1,13 @@
+[package]
+name = "thrum-beast"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Animals made by an artist and varied by code. Nothing here draws.
+[dependencies]
+thrum-core.workspace = true
+thrum-gltf.workspace = true
+thrum-stage.workspace = true
+serde.workspace = true
+serde_json.workspace = true

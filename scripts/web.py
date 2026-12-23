@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out" / "web"
 SITE, CERT = OUT / "site", OUT / "cert"
 CHARACTERS = ROOT / "out" / "characters"
+ANIMALS = ROOT / "out" / "animals"
 PACK = {".wasm", ".glb", ".bin", ".js", ".json", ".html"}
 
 
@@ -48,15 +49,13 @@ def build():
     tool = str(local) if local.exists() else "wasm-bindgen"
     SITE.mkdir(parents=True, exist_ok=True)
     wasm = ROOT / "target" / "wasm32-unknown-unknown" / "release" / "thrum_web.wasm"
-    for name, features in (("thrum_web", []), ("thrum_creatures", ["--features", "creatures"])):
-        subprocess.run(["cargo", "build", "--release", "-p", "thrum-web", "--target", "wasm32-unknown-unknown", *features], cwd=ROOT, env=env, check=True)
-        subprocess.run([tool, "--target", "web", "--no-typescript", "--remove-name-section", "--remove-producers-section", "--out-name", name, "--out-dir", str(SITE / "pkg"), str(wasm)], check=True)
+    subprocess.run(["cargo", "build", "--release", "-p", "thrum-web", "--target", "wasm32-unknown-unknown"], cwd=ROOT, env=env, check=True)
+    subprocess.run([tool, "--target", "web", "--no-typescript", "--remove-name-section", "--remove-producers-section", "--out-name", "thrum_web", "--out-dir", str(SITE / "pkg"), str(wasm)], check=True)
     shutil.copytree(ROOT / "crates" / "thrum-web" / "www", SITE, dirs_exist_ok=True)
     publish_characters()
     shutil.copytree(ROOT / "crates" / "thrum-stage" / "scenes", SITE / "scenes", dirs_exist_ok=True)
-    (SITE / "creatures").mkdir(exist_ok=True)
-    for name in ("quill", "tansy_parts"):
-        shutil.copy2(ROOT / "creatures" / f"{name}.json", SITE / "creatures" / f"{name}.json")
+    if ANIMALS.exists():
+        shutil.copytree(ANIMALS, SITE / "animals", dirs_exist_ok=True)
     squeeze(SITE)
 
 

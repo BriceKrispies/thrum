@@ -59,10 +59,10 @@ target\debug\thrum.exe --url http://127.0.0.1:7878/rpc call creature.inspect "{\
 ![The same moment in Moebius, woodcut and microvoxels](examples/looks.webp)
 
 * **The yard**: walk, run, jump, roll and chain sword blows among people with errands of their own. Anyone can be given another body, another job, or be steered. The whole scene can be drawn in sixteen looks, from ink wash to microvoxels.
-* **Creatures**: grow a bird or a puppy from numbers. There is no model and no animation in it: body, skeleton, skin, mind and gait are made from its definition, again at every move of a slider. Give it a nature, throw it a ball, tell it to sneak up on it.
+* **Animals**: fifteen by an artist, from a fox to a T. rex, each made one of a kind by code: other proportions with the same animation refitted to them (`crates/thrum-beast`), coats and markings, a nature. Throw it a ball, tell it what to do, and take it along to the yard.
 * **Wardrobe**: dress a human and try every move.
 
-What happens in the yard is decided in `crates/thrum-stage`, which knows nothing of drawing; `crates/thrum-web` shows it, with the looks in `assets/shaders`. `python scripts/web.py` builds the pages and serves them over HTTPS to devices on the local network. It needs the `wasm32-unknown-unknown` target, a `wasm-bindgen` matching `Cargo.lock`, and `openssl`. The bodies, clothes, props and animations are by [Quaternius](https://quaternius.com) (CC0); `scripts/characters/prepare.py` lists the downloads and converts them. `scripts/characters/kit.py` makes a Blender file to start a character of your own from, and `own.py` puts it in the yard.
+What happens in the yard is decided in `crates/thrum-stage`, which knows nothing of drawing; `crates/thrum-web` shows it, with the looks in `assets/shaders`. `python scripts/web.py` builds the pages and serves them over HTTPS to devices on the local network. It needs the `wasm32-unknown-unknown` target, a `wasm-bindgen` matching `Cargo.lock`, and `openssl`. The bodies, clothes, props, animals and animations are by [Quaternius](https://quaternius.com) (CC0); `scripts/characters/prepare.py` and `animals.py` list the downloads and convert them. `scripts/characters/kit.py` makes a Blender file to start a character of your own from, and `own.py` puts it in the yard.
 
 ## Repository layout
 

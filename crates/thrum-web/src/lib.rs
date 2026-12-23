@@ -6,20 +6,19 @@
 //! cross-faded, and nothing is added to them. `scripts/characters/prepare.py` makes the files and
 //! `scripts/web.py` builds and serves the page.
 #![cfg(target_arch = "wasm32")]
-mod clip;
-#[cfg(feature = "creatures")]
-mod nursery;
+mod paddock;
 mod performer;
+mod pet;
 mod scenery;
 mod screen;
 mod show;
 mod sight;
 mod wardrobe;
 
-use clip::{length, mix, sample};
 use screen::Screen;
 use sight::{field_of_view, FirstPerson};
 use std::collections::BTreeMap;
+use thrum_beast::clip::{length, mix, sample};
 use thrum_core::camera::Camera;
 use thrum_core::skeleton::{Pose, Skeleton};
 use thrum_core::{Mat4, Quat, Vec3};

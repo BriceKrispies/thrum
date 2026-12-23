@@ -627,4 +627,5 @@ def main():
     print(f"{sum(f.stat().st_size for f in out.iterdir()) / 1e6:.0f} MB in all")
 
 
-main()
+if __name__ == "__main__":
+    main()

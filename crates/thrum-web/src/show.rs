@@ -1,12 +1,14 @@
 //! A scene with characters in it, on a canvas. `thrum-stage` decides what happens; this shows it,
 //! and turns the page's thumbstick and buttons into what the player wants.
 use crate::performer::{Body, Cast, Performer};
+use crate::pet::{self, Pet};
 use crate::scenery;
 use crate::screen::Screen;
 use crate::sight::{field_of_view, FirstPerson};
 use crate::{js, wardrobe};
 use std::collections::BTreeMap;
 use std::rc::Rc;
+use thrum_beast::{Leader, Wish};
 use thrum_core::camera::Camera;
 use thrum_core::glam::Vec2;
 use thrum_core::math::{wrap_angle, Xf};
@@ -48,6 +50,11 @@ pub struct Show {
     inside: bool,
     first_person: FirstPerson,
     camera: Camera,
+    pet: Pet,
+    /// How far down the view looks to see over it (rad).
+    over: f32,
+    /// What the player was doing when last looked at, for the animal to join in as it begins.
+    was: Option<&'static str>,
 }
 
 #[wasm_bindgen]
@@ -58,12 +65,7 @@ impl Show {
         let stage = Stage::new(&d).map_err(js)?;
         let mut screen = Screen::create(canvas).await?;
         let land = d.land;
-        screen.renderer.set_ground(&scenery::ground_lines(&land), &|x, z| {
-            let h = |x: f32, z: f32| land.height(Vec2::new(x, z));
-            let e = 0.1;
-            let n = Vec3::new(h(x - e, z) - h(x + e, z), 2.0 * e, h(x, z - e) - h(x, z + e)).normalize_or(Vec3::Y);
-            (h(x, z), n, scenery::ground_tint(&land, Vec2::new(x, z)))
-        });
+        scenery::lay(&mut screen.renderer, &land);
         let placed: Vec<(String, Xf)> = (d.things.iter())
             .map(|t| {
                 let p = Vec2::from(t.at);
@@ -104,6 +106,9 @@ impl Show {
             inside: false,
             first_person: FirstPerson::default(),
             camera: Camera::default(),
+            pet: Pet::new(Vec2::ZERO, 1),
+            over: 0.0,
+            was: None,
         })
     }
 
@@ -139,6 +144,34 @@ impl Show {
         self.players[i] = Some(Performer::new(actor, cast));
         self.first_person.reset();
         Ok(())
+    }
+
+    /// Have an animal come along (see `Pet::enter`): it starts out beside the player.
+    pub fn bring_pet(&mut self, glb: &[u8], about: &str, shape: &str, coat: &str, nature: &str) -> Result<(), JsValue> {
+        let new = self.pet.body().is_none();
+        self.pet.enter(&mut self.screen.renderer, glb, about, shape, coat).map_err(js)?;
+        self.pet.set_nature(nature).map_err(js)?;
+        if let Some(a) = self.stage.player().map(|p| &self.stage.actors[p]).filter(|_| new) {
+            let beside = a.flat() + a.ahead().perp() * 1.6 + a.ahead() * 0.8;
+            self.pet.mind.at = self.stage.world.push_out(beside, a.pos.y, 1.5, 0.4);
+            self.pet.mind.yaw = wrap_angle(a.yaw + 0.5);
+        }
+        Ok(())
+    }
+
+    pub fn send_pet_away(&mut self) {
+        self.pet.leave(&mut self.screen.renderer);
+    }
+
+    /// What the animal is to do: `heel`, `stay` or `own`. False if it is none of these.
+    pub fn tell_pet(&mut self, what: &str) -> bool {
+        self.pet.mind.wish = match what {
+            "heel" => Wish::Heel,
+            "stay" => Wish::Stay,
+            "own" => Wish::Own,
+            _ => return false,
+        };
+        true
     }
 
     /// Put someone else in charge of an actor: `player`, `companion` or one of the scene's rounds.
@@ -209,13 +242,7 @@ impl Show {
     pub fn set_look(&mut self, name: &str) -> Result<(), JsValue> {
         let look = Look::parse(name).ok_or_else(|| js(format!("no look `{name}`")))?;
         self.lighting = scenery::daylight(look).ok_or_else(|| js("no daylight"))?;
-        // Twice the big pixels or stitches of the looks that have them (post.wgsl).
-        self.screen.set_short_side(match look {
-            Look::Ps1 => Some(480),
-            Look::Tapestry => Some(340),
-            Look::GameBoy => Some(320),
-            _ => None,
-        });
+        self.screen.set_short_side(look.short_side());
         Ok(())
     }
 
@@ -293,11 +320,15 @@ impl Show {
         if let Some(i) = me {
             self.aim(i, &places[i], dt);
         }
+        let pet = self.live_pet(me, dt);
         self.camera.fov_y = field_of_view(self.screen.aspect(), self.inside, 0.75);
         let still = [Mat4::IDENTITY];
         let mut creatures: Vec<CreatureDraw> = self.still.iter().map(|k| CreatureDraw { key: k, joints: &still, eyes: &[] }).collect();
         for p in self.players.iter().flatten() {
             creatures.extend(p.drawn.keys().map(|k| CreatureDraw { key: k, joints: &p.joints, eyes: &[] }));
+        }
+        if let Some(joints) = &pet {
+            creatures.push(CreatureDraw { key: pet::KEY, joints, eyes: &[] });
         }
         // The shadows cover what is ahead of the player rather than behind the view.
         let view = Vec3::new(self.heading.sin(), 0.0, self.heading.cos());
@@ -316,6 +347,39 @@ impl Show {
             reach: 6.0,
         };
         self.screen.show(&scene);
+    }
+
+    /// How steeply to look down at the player for the animal not to hide them.
+    fn look_over(&self, at: Vec3) -> f32 {
+        let Some(b) = self.pet.body() else { return 0.0 };
+        let (from, back) = (Vec2::new(at.x, at.z), -Vec2::new(self.heading.sin(), self.heading.cos()));
+        let mind = &self.pet.mind;
+        let ahead = Vec2::new(mind.yaw.sin(), mind.yaw.cos());
+        let top = self.stage.world.ground(mind.at) + b.height * 0.95 - (at.y - 0.35);
+        (0..=6)
+            .map(|k| mind.at + ahead * (b.middle + b.long * (k as f32 / 6.0 - 0.5) * 0.9) - from)
+            // Behind the player, and across the line of sight.
+            .filter(|p| p.dot(back) > 0.3 && p.dot(back) < self.distance && p.perp_dot(back).abs() < 0.3 + b.long * 0.13)
+            .map(|p| (top / p.dot(back)).atan())
+            .fold(0.0, f32::max)
+            .min(1.05)
+    }
+
+    /// The animal goes with whoever is steered, and joins in what they do.
+    fn live_pet(&mut self, me: Option<usize>, dt: f32) -> Option<Vec<Mat4>> {
+        self.pet.mind.leader = me.map(|i| {
+            let a = &self.stage.actors[i];
+            let doing = match &a.doing {
+                Doing::Air => Some("jump"),
+                Doing::Once { asked, .. } if asked == "attack" => Some("attack"),
+                _ => None,
+            };
+            let deed = doing.filter(|_| doing != self.was);
+            self.was = doing;
+            Leader { at: a.flat(), yaw: a.yaw, speed: a.vel.length(), deed }
+        });
+        let hold = if self.lighting.look == Look::Clay { 1.0 / 12.0 } else { 0.0 };
+        self.pet.live(&self.stage.world, dt, hold).map(|(_, joints)| joints)
     }
 
     /// Point the camera: from inside the player, or from behind and above.
@@ -338,7 +402,9 @@ impl Show {
         let want = place.t + Vec3::Y * 1.25;
         let at = self.follow.map_or(want, |f| f + (want - f) * (1.0 - (-dt / 0.07).exp()));
         self.follow = Some(at);
-        let full = Camera { target: at, yaw: behind, pitch: self.pitch, distance: self.distance, ..base };
+        // Look over the animal when it has got in between.
+        self.over += (self.look_over(at) - self.over) * (1.0 - (-dt / 0.22).exp());
+        let full = Camera { target: at, yaw: behind, pitch: self.pitch.max(self.over), distance: self.distance, ..base };
         // Come in front of whatever is in between: at once, and back out slowly.
         let room = self.distance * self.stage.world.sight(at, full.eye());
         self.room = if room < self.room { room } else { self.room + (room - self.room) * (1.0 - (-dt / 0.3).exp()) };

@@ -3758,6 +3758,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "thrum-beast"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thrum-core",
+ "thrum-gltf",
+ "thrum-stage",
+]
+
+[[package]]
 name = "thrum-cli"
 version = "0.1.0"
 dependencies = [
@@ -4402,12 +4413,12 @@ dependencies = [
  "bytemuck",
  "console_error_panic_hook",
  "image",
+ "serde",
  "serde_json",
+ "thrum-beast",
  "thrum-core",
  "thrum-gltf",
- "thrum-mind",
  "thrum-render",
- "thrum-sim",
  "thrum-stage",
  "wasm-bindgen",
  "wasm-bindgen-futures",

@@ -43,6 +43,7 @@ thrum-sim = { path = "crates/thrum-sim" }
 thrum-physics = { path = "crates/thrum-physics" }
 thrum-render = { path = "crates/thrum-render" }
 thrum-stage = { path = "crates/thrum-stage" }
+thrum-beast = { path = "crates/thrum-beast" }
 thrum-reference = { path = "crates/thrum-reference" }
 thrum-gltf = { path = "crates/thrum-gltf" }
 thrum-live = { path = "crates/thrum-live" }

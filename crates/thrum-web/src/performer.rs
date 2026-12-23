@@ -2,11 +2,11 @@
 //!
 //! The stage says "airborne" or "at a spot: chop"; the character has a clip for that name. A
 //! character without one just stands there, so any character can play any actor.
-use crate::clip::{length, mix, sample};
 use crate::wardrobe::Wardrobe;
 use serde_json::Value;
 use std::collections::BTreeMap;
 use std::rc::Rc;
+use thrum_beast::clip::{length, mix, sample};
 use thrum_core::glam::Vec2;
 use thrum_core::math::{smoothstep, two_bone_mid, Xf};
 use thrum_core::skeleton::{Pose, Skeleton};

@@ -165,6 +165,16 @@ impl Look {
             Look::Voxel => "voxel",
         }
     }
+    /// The short side of the picture to draw, for looks that have big pixels or stitches: twice as
+    /// many as post.wgsl makes of it.
+    pub fn short_side(self) -> Option<u32> {
+        match self {
+            Look::Ps1 => Some(480),
+            Look::Tapestry => Some(340),
+            Look::GameBoy => Some(320),
+            _ => None,
+        }
+    }
     pub fn parse(s: &str) -> Option<Look> {
         Look::ALL.into_iter().find(|l| l.name() == s)
     }

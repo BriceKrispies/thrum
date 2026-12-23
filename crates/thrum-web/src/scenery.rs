@@ -4,7 +4,7 @@ use thrum_core::math::{smoothstep, Xf};
 use thrum_core::mesh::{SkinnedMesh, Vertex};
 use thrum_core::rng::noise3;
 use thrum_core::{Quat, Vec3};
-use thrum_render::{Lighting, Look};
+use thrum_render::{Lighting, Look, Renderer};
 use thrum_stage::{Description, Land};
 
 /// The light a look is seen in, out of doors.
@@ -129,6 +129,16 @@ pub fn daylight(look: Look) -> Option<Lighting> {
 
 /// The ground goes on this far past the fence (m).
 pub const BEYOND: f32 = 30.0;
+
+/// Lay the ground of a scene.
+pub fn lay(renderer: &mut Renderer, land: &Land) {
+    renderer.set_ground(&ground_lines(land), &|x, z| {
+        let h = |x: f32, z: f32| land.height(Vec2::new(x, z));
+        let e = 0.1;
+        let n = Vec3::new(h(x - e, z) - h(x + e, z), 2.0 * e, h(x, z - e) - h(x, z + e)).normalize_or(Vec3::Y);
+        (h(x, z), n, ground_tint(land, Vec2::new(x, z)))
+    });
+}
 
 /// Where the corners of the ground go: close together inside the fence, far apart in the woods.
 pub fn ground_lines(land: &Land) -> Vec<f32> {
